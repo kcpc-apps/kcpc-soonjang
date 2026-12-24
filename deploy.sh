@@ -24,12 +24,13 @@ live_name() { [ "$1" = "Code.gs" ] && echo "Code.js" || echo "$1"; }
 echo "== 1단계: 라이브 코드 백업 + diff =="
 TMP=$(mktemp -d)
 pull_live "$TMP"
-mkdir -p "$WORK/backups-live/$STAMP"
+BACKUP_DIR=~/workspace/clasp-soonjang-backups-live
+mkdir -p "$BACKUP_DIR/$STAMP"
 for f in $CODE_FILES; do
   lf=$(live_name "$f")
-  [ -f "$TMP/$lf" ] && cp "$TMP/$lf" "$WORK/backups-live/$STAMP/$lf"
+  [ -f "$TMP/$lf" ] && cp "$TMP/$lf" "$BACKUP_DIR/$STAMP/$lf"
 done
-echo "백업 저장: backups-live/$STAMP/"
+echo "백업 저장: clasp-soonjang-backups-live/$STAMP/ (프로젝트 폴더 밖에 둔다. 안에 두면 clasp push가 중복 파일로 인식해 실패한다)"
 CHANGED=0
 for f in $CODE_FILES; do
   lf=$(live_name "$f")
@@ -39,8 +40,8 @@ for f in $CODE_FILES; do
     CHANGED=1
   fi
 done
-if [ "$CHANGED" = "0" ]; then
-  echo "차이 없음 — 배포할 변경이 없습니다."
+if [ "$CHANGED" = "0" ] && [ "${4:-}" != "--force" ]; then
+  echo "차이 없음 — 배포할 변경이 없습니다. 내용이 같아도 재배포하려면 --force 를 붙이세요."
   exit 0
 fi
 if [ "$PUSH" != "--push" ]; then
