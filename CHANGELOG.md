@@ -7,5 +7,7 @@
 - 저장소를 개인 계정에서 GitHub 조직 kcpc-apps로 이전하고 이어받기 패키지(START-HERE, SOP, AI-INSTRUCTIONS, CHANGELOG)를 추가
 - 기준 상태: 라이브 배포 버전 68 (콘텐츠: 주보 2026-12-20, 설교 12/20 류응렬 "하나님은 왜 사람이 되셨는가?", 송구영신예배 공지 반영)
 - 플랜 반영: 2026-12-24 앱 리뷰와 교회 홈페이지 클릭 실측, 개선 우선순위(입구 이원화, 해설서 게시, 폰 실측)를 plan/PLAN.md에 기록
+- 배포 스크립트 deploy.sh와 시트 스냅샷 snapshot.sh 추가 (안수집사회 대시보드와 운영 조건 통일). 매일 점검에 스냅샷 단계 연결
+- 인수인계 패키지 완성: HANDOVER.md(인계 체크리스트, 배포 계정 결정 A/B/C안)와 DAILY-CHECK.md(매일 점검 절차 전문)를 추가하고, START-HERE와 SOP를 현재 상태에 맞게 갱신
 
 © 2026 Young Ma Studio

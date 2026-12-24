@@ -23,9 +23,13 @@
 ## 파일 구성
 
 - `START-HERE.md` — 이어받기 안내 (처음 맡은 사람용)
+- `HANDOVER.md` — 인수인계 체크리스트 (운영을 다른 사람에게 넘길 때의 전체 목록과 당일 순서)
 - `SOP.md` — 운영 절차 (일상 운영, 배포, 백업과 복원, 장애 대응)
+- `DAILY-CHECK.md` — 매일 콘텐츠 점검 절차 (자동화 지시문을 겸하는 운영 핵심 문서)
 - `AI-INSTRUCTIONS.md` — AI 도구로 작업할 때의 결정과 규칙
 - `CHANGELOG.md` — 변경 기록
+- `deploy.sh` — 배포 스크립트 (1단계 백업+diff, --push 시 배포+검증+GitHub 동기화)
+- `snapshot.sh` — 시트 일일 스냅샷 스크립트 (5개 탭 CSV, 30일 보관)
 - `Code.gs` — 서버 로직 (게이트, 가입·승인, 백업 등)
 - `index.html` — 메인 대시보드 (순장 홈·목사님 뷰·목양사역원 대시보드)
 - `gate.html`, `gateclient.html` — 접속 게이트와 클라이언트
@@ -36,7 +40,7 @@
 
 ## 배포 절차
 
-배포는 이 저장소가 아니라 로컬 소스 폴더에서 clasp로 합니다.
+배포는 이 저장소가 아니라 로컬 소스 폴더에서 합니다. `deploy.sh vNN "변경 설명"` (1단계: 라이브 백업+diff) 후 `--push` 를 붙이면 아래 절차 전체와 GitHub 동기화까지 수행합니다. 스크립트 없이 손으로 할 때는:
 
 1. `clasp push --force`
 2. `clasp create-version`
