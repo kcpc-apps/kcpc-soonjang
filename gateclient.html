@@ -1,0 +1,2075 @@
+<style>
+  .ym-userbar{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    margin:10px 0 0;padding:9px 14px;border-radius:8px;
+    background:var(--surface2,#EEF0F8);border:1px solid var(--line,#E3E6F2);
+    font-size:13px;color:var(--muted,#565D75);
+  }
+  .ym-userbar b{color:var(--text,#141830)}
+  .ym-test-badge{
+    background:#FF8A00;color:#fff;font-weight:800;font-size:11px;
+    border-radius:999px;padding:2px 8px;
+  }
+  .ym-preview-banner{
+    margin:0 0 14px;padding:12px 16px;border-radius:8px;
+    background:#FFF4E5;border:1.5px dashed #FF8A00;color:#7A4A00;
+    font-size:13.5px;line-height:1.6;font-weight:600;
+  }
+  #view-leader.ym-preview .board-tools button,
+  #view-leader.ym-preview .send-btn,
+  #view-leader.ym-preview .hide-btn,
+  #view-leader.ym-preview .show-btn,
+  #view-leader.ym-preview .show-all-btn,
+  #view-leader.ym-preview a[href*="forms.gle"],
+  #view-leader.ym-preview a[href*="docs.google.com/forms"]{
+    pointer-events:none;opacity:.5;
+  }
+  .ym-appr-card{margin:0 0 14px}
+  .ym-appr-list{display:flex;flex-direction:column}
+  .ym-appr-row{
+    display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;
+    padding:12px 18px;border-top:1px solid var(--line2,#EDF0F7);
+  }
+  .ym-appr-info{min-width:220px;flex:1}
+  .ym-appr-info b{font-size:14.5px}
+  .ym-appr-meta{font-size:12.5px;color:var(--muted,#565D75);line-height:1.6;margin-top:2px}
+  .ym-appr-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .ym-appr-ctl select{
+    font:inherit;font-size:13px;padding:7px 9px;border:1px solid var(--line,#E3E6F2);
+    border-radius:6px;background:var(--surface,#fff);color:var(--text,#141830);
+  }
+  .ym-appr-btn{
+    border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:800;
+    border-radius:999px;padding:8px 14px;
+  }
+  .ym-appr-btn.ok{background:#0D1333;color:#fff}
+  .ym-appr-btn.no{background:#fff;color:#D43A2F;border:1px solid #EFC5C1}
+  .ym-appr-btn:disabled{opacity:.5;cursor:wait}
+  .ym-appr-empty{padding:14px 18px;font-size:13.5px;color:var(--muted,#565D75)}
+  .ym-appr-msg{padding:10px 18px;font-size:13px;color:#1E7A46;display:none}
+  .ym-note-body{padding:2px 18px 16px}
+  .ym-note-ta{
+    width:100%;box-sizing:border-box;font:inherit;font-size:13.5px;line-height:1.6;
+    padding:10px 12px;border:1px solid var(--line,#E3E6F2);border-radius:8px;
+    background:var(--surface,#fff);color:var(--text,#141830);min-height:84px;resize:vertical;
+  }
+  .ym-note-send{margin-top:10px}
+  .ym-note-item{padding:12px 18px;border-top:1px solid var(--line2,#EDF0F7)}
+  .ym-note-meta{font-size:12.5px;color:var(--muted,#565D75);margin-bottom:4px;line-height:1.6}
+  .ym-note-content{font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+  .ym-note-replybox{
+    margin-top:8px;padding:10px 12px;border-radius:8px;background:var(--surface2,#EEF0F8);
+    font-size:13.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word;
+  }
+  .ym-chip{
+    display:inline-block;font-size:11px;font-weight:800;border-radius:999px;
+    padding:2px 8px;margin-left:6px;vertical-align:middle;
+  }
+  .ym-chip.open{background:#FFF4E5;color:#A85B00}
+  .ym-chip.done{background:#E5F4EC;color:#1E7A46}
+  .ym-appr-btn.sub{background:#fff;color:var(--text,#141830);border:1px solid var(--line,#E3E6F2)}
+  .ym-comm-select{
+    font:inherit;font-size:13px;padding:7px 9px;border:1px solid var(--line,#E3E6F2);
+    border-radius:6px;background:var(--surface,#fff);color:var(--text,#141830);
+    display:block;margin:0 0 10px;
+  }
+  .ym-backup-status{font-size:13.5px;line-height:1.7;color:var(--muted,#565D75)}
+  .ym-backup-status b{color:var(--text,#141830)}
+  .ym-btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .ym-viewas-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 14px; padding: 10px 12px; border: 1px solid #d8c49a; background: #fdf6e0; border-radius: 12px; }
+  .ym-viewas-bar label { font-size: 13px; font-weight: 700; color: #6b5310; }
+  .ym-viewas-bar select { font: inherit; font-size: 13px; padding: 7px 10px; border: 1px solid #c9b578; border-radius: 9px; background: #fff; max-width: 100%; }
+  .ym-viewas-badge { font-size: 12.5px; font-weight: 700; color: #7a2d12; background: #fde8d8; border: 1px solid #e8b08c; border-radius: 999px; padding: 4px 10px; }
+  .ym-viewas-back { font: inherit; font-size: 12.5px; font-weight: 700; color: #1a56a8; background: #eaf2fd; border: 1px solid #b6cfee; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+
+  .ym-userbar .ym-profile-btn{margin-left:auto}
+  .ym-chg-title{padding:14px 18px 4px;font-weight:800;font-size:14px}
+  .ym-modal{position:fixed;inset:0;background:rgba(13,19,51,.48);display:none;z-index:300;overflow:auto;padding:22px 10px}
+  .ym-modal.open{display:block}
+  .ym-modal-card{background:#fff;border-radius:10px;max-width:620px;margin:0 auto;padding:24px 22px;box-shadow:0 8px 32px rgba(13,19,51,.25)}
+  .ym-modal-card h3{font-size:18px;color:#0D1333;margin-bottom:6px}
+  .ym-pf fieldset{border:0;border-top:1px solid #E3E6F2;padding:14px 0 2px;margin-top:14px}
+  .ym-pf legend{font-size:13.5px;font-weight:800;color:#0D1333}
+  .ym-pf .frow{margin-bottom:12px}
+  .ym-pf label.lb{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px}
+  .ym-pf .hint{font-size:12.5px;color:#5F6B7A;line-height:1.5;margin-bottom:8px}
+  .ym-pf input[type="text"],.ym-pf input[type="tel"],.ym-pf input[type="time"],.ym-pf input[type="number"],.ym-pf select{width:100%;font:inherit;font-size:15px;color:#1B2140;border:1px solid #C9CFDF;border-radius:6px;padding:9px 11px;background:#FFF}
+  .ym-pf select:disabled{background:#F1F3F9;color:#8A93A6}
+  .ym-pf .inline{display:flex;gap:8px;flex-wrap:wrap}
+  .ym-pf .inline>*{flex:1 1 110px}
+  .ym-pf .radios,.ym-pf .checks{display:flex;gap:14px;flex-wrap:wrap}
+  .ym-pf .radios label,.ym-pf .checks label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:14.5px}
+  .ym-pf .week-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .ym-pf .week-row .wk{width:44px;font-size:13.5px;font-weight:700;flex:none}
+  .ym-pf .week-row select{flex:1}
+  .ym-pf .break-set{border:1px solid #E3E6F2;border-radius:8px;padding:12px;margin-bottom:10px}
+  .ym-pf .bs-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .ym-pf .bs-lab{display:flex;align-items:center;font-size:13px;font-weight:700;flex:0 0 34px}
+  .ym-pf .mini-btn{border:1px solid #C9CFDF;background:#FFF;color:#0D1333;font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:7px 14px;cursor:pointer}
+  .ym-pf .mini-btn.danger{color:#D43A2F;border-color:#EFC5C1}
+  .ym-pf-pending{display:none;background:#FFF8E6;border:1px solid #EBD9A0;border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.55;margin-bottom:12px}
+  .ym-pf-msg{display:none;font-size:13.5px;margin-top:12px;line-height:1.55}
+  .ym-pf-msg.ok{color:#1E7A46}
+  .ym-pf-msg.err{color:#8F231B}
+  .ym-pf-actions{display:flex;gap:8px;margin-top:18px}
+  .ym-pf-actions .save{flex:1;background:#0D1333;color:#fff;border:0;border-radius:999px;padding:13px;font:inherit;font-weight:700;cursor:pointer}
+  .ym-pf-actions .close{background:#fff;border:1px solid #C9CFDF;border-radius:999px;padding:13px 20px;font:inherit;font-weight:700;cursor:pointer}
+</style>
+<script>
+(function () {
+  var BOOT = window.__BOOT__ || null;
+  if (!BOOT || !BOOT.role) return;
+  var pendingCache = [];
+  var changeCache = [];
+
+  function en() { return (typeof currentLang !== 'undefined' && currentLang === 'en'); }
+  function L(ko, enT) { return en() ? enT : ko; }
+  function roleLabel(r) {
+    if (r === 'admin') return L('관리자', 'Admin');
+    if (r === 'pastor') return L('담당자 (목사님 뷰)', 'Pastor view');
+    return L('순장', 'Leader');
+  }
+
+  /* ---------- 사용자 표시줄 ---------- */
+  function renderUserBar() {
+    var bar = document.getElementById('ymUserBar');
+    if (!bar) return;
+    bar.innerHTML = '';
+    var b = document.createElement('b');
+    b.textContent = BOOT.name || '';
+    var rest = document.createElement('span');
+    rest.textContent = ' · ' + roleLabel(BOOT.role) + (BOOT.community ? ' · ' + BOOT.community : '') + ' · ' + (BOOT.email || '');
+    bar.appendChild(b); bar.appendChild(rest);
+    if (BOOT.test) {
+      var badge = document.createElement('span');
+      badge.className = 'ym-test-badge'; badge.textContent = 'UAT testas';
+      bar.appendChild(badge);
+    }
+    if (BOOT.role === 'leader') {
+      var pbtn = document.createElement('button');
+      pbtn.type = 'button'; pbtn.className = 'ym-appr-btn ym-profile-btn'; pbtn.id = 'ymProfileBtn';
+      pbtn.textContent = L('내 정보 수정', 'Edit my info');
+      pbtn.addEventListener('click', openProfileModal);
+      bar.appendChild(pbtn);
+    }
+  }
+  function renderProfileTexts() {
+    var b = document.getElementById('ymProfileBtn');
+    if (b) b.textContent = L('내 정보 수정', 'Edit my info');
+  }
+  (function insertUserBar() {
+    var sw = document.getElementById('viewSwitcher');
+    if (!sw || !sw.parentNode) return;
+    var bar = document.createElement('div');
+    bar.className = 'ym-userbar'; bar.id = 'ymUserBar';
+    sw.parentNode.insertBefore(bar, sw.nextSibling);
+    renderUserBar();
+  })();
+
+  /* ---------- 목사님 뷰: 담당자 기준 파라미터화 + 관리자 view-as ---------- */
+  /* 담당 배정은 교회 공식 공동체 구성표 기준 (2026-10-14 실측). 순 개수·총무·명단은
+     교회 홈페이지 공동체 안내 기준이다. 제4·제6·제8A는 앱 안에 정적 명단 블록이 있고,
+     나머지 공동체는 2026-11-08에 공식 페이지에서 확인한 명단을 rosterList로 적재했다.
+     제9A·제9B는 공식 페이지에 공동체 총무 표기가 없어 비워 뒀고, 제11(KCPC ON)은
+     공동체 디렉터리에 안내 페이지가 없어 전부 비워 뒀다 (지어내지 않음). */
+  var PASTORS = [
+    { name: '최정호', communities: ['제1A'] },
+    { name: '이대경', communities: ['제1B'] },
+    { name: '박상근', communities: ['제2A'] },
+    { name: '문소운', communities: ['제2B'] },
+    { name: '유희성', communities: ['제3A'] },
+    { name: '한정민', communities: ['제3B'] },
+    { name: '오영수', communities: ['제4'] },
+    { name: '배명훈', communities: ['제5'] },
+    { name: '마성흠', nameEn: 'Sung-Heum Ma', communities: ['제6', '제8A'] },
+    { name: '오준석', communities: ['제7'] },
+    { name: '김명선', title: '워십디렉터', titleEn: 'Worship Director', communities: ['제8B'] },
+    { name: '문다윗', communities: ['제9A'] },
+    { name: '권혁찬', communities: ['제9B'] },
+    { name: 'KCPC ON', plain: true, communities: ['제11'] }
+  ];
+  var COMM_DATA = {
+    '제1A': { region: '씨니어 (Senior)', groups: 31, secretary: '김경애3', roster: null, page: 'https://main.kcpc.org/제1-공동체/', rosterList: [{ n: '월돌프', d: '시니어 · 일 저녁 · 순장 변성림' }, { n: '레갑', d: '부부 · 요일미정 날짜미정 · 순장 이영철1' }, { n: '예수띠앗', d: '시니어 · 일 오전 · 순장 임기숙' }, { n: '만나', d: '시니어 · 토 저녁 · 순장 김재석2' }, { n: '새늘', d: '시니어 · 월 오후 · 순장 오기수' }, { n: '샬롬2', d: '시니어 · 금 오후 · 순장 구영자' }, { n: '민들레1', d: '시니어 · 목 오후 · 순장 김경애3' }, { n: '흰돌', d: '시니어 · 일 저녁 · 순장 조성목' }, { n: '가을별장', d: '여성시니어 · 요일미정 날짜미정 · 순장 권형인' }, { n: '샘', d: '시니어 · 토 오전 · 순장 박거훈' }, { n: '늘푸른', d: '부부 · 토 오전 · 순장 이영진3' }, { n: '물샘', d: '시니어 · 토 오후 · 순장 안운자' }, { n: '밀알1', d: '시니어 · 토 오전 · 순장 김성숙7' }, { n: '에바다', d: '시니어 · 토 오전 · 순장 황규호' }, { n: '예수사랑', d: '시니어 · 목 오후 · 순장 박영대1' }, { n: '사랑충만', d: '여성 · 목 오전 · 순장 홍영순' }, { n: '헤세드2', d: '여성시니어 · 금 오후 · 순장 김영주1' }, { n: '야베스', d: '여성시니어 · 금 저녁 · 순장 황홍순' }, { n: '언약', d: '시니어 · 요일미정 날짜미정 · 순장 양회상' }, { n: '물댄동산', d: '시니어 · 목 오전 · 순장 김영숙1' }, { n: '새생명2', d: '여성시니어 · 일 오후 · 순장 정수진4' }, { n: '온유', d: '여성시니어 · 토 오후 · 순장 문경운' }, { n: '참소망', d: '여성시니어 · 금 오후 · 순장 차종구' }, { n: '울타리', d: '여성시니어 · 토 오전 · 순장 주상은' }, { n: '블레싱', d: '시니어 · 금 저녁 · 순장 김병직2' }, { n: '김운홍', d: '시니어 · 요일미정 날짜미정 · 순장 김운홍' }, { n: '새싹', d: '시니어 · 일 오후 · 순장 박하수' }, { n: '나무다리', d: '시니어 · 토 저녁 · 순장 이호주1' }, { n: '하은', d: '시니어 · 금 저녁 · 순장 김경미8' }, { n: '반석', d: '시니어 · 토 오후 · 순장 이규수' }, { n: '해돋이', d: '시니어 · 일 오후 · 순장 최준호2' }], form: 'https://forms.gle/x5KGeoECff3zYpw58' },
+    '제1B': { region: '씨니어 (Senior)', groups: 32, secretary: '백성구', roster: null, page: 'https://main.kcpc.org/제1b공동체-이대경-목사/', rosterList: [{ n: 'Ivy', d: '시니어 · 요일미정 날짜미정 · 순장 송섭1' }, { n: '작은등대', d: '시니어 · 토 오전 · 순장 정상기1' }, { n: '사랑', d: '시니어 · 금 저녁 · 순장 노세웅' }, { n: '청2', d: '시니어 · 일 오후 · 순장 이규환1' }, { n: '세굴라', d: '시니어 · 수 오전 · 순장 박창희' }, { n: '호박꽃', d: '시니어 · 토 오후 · 순장 김인자3' }, { n: '소망', d: '시니어 · 토 오전 · 순장 이선옥1' }, { n: '젊은', d: '시니어 · 요일미정 날짜미정 · 순장 박성일' }, { n: '소나무', d: '시니어 · 토 오후 · 순장 한영환' }, { n: '여호수아', d: '시니어 · 일 오후 · 순장 백성구' }, { n: 'Shalom3', d: '시니어 · 토 오후 · 순장 장현식' }, { n: '뷰티플 랜딩', d: '시니어 · 일 오후 · 순장 강정임' }, { n: '장', d: '시니어 · 금 저녁 · 순장 유치원' }, { n: '디딤돌', d: '시니어 · 금 저녁 · 순장 이석1' }, { n: '삶이 기쁜 샘', d: '시니어 · 일 오후 · 순장 원영웅' }, { n: '브리스토', d: '시니어 · 토 저녁 · 순장 민병택' }, { n: '바울', d: '시니어 · 금 오후 · 순장 배성훈1' }, { n: '은혜', d: '시니어 · 목 저녁 · 순장 김제홍' }, { n: '아.주.노', d: '시니어 · 일 오후 · 순장 남두희' }, { n: '옹달샘2', d: '시니어 · 토 오전 · 순장 (미정)' }, { n: '지체', d: '시니어 · 화 오후 · 순장 (미정)' }, { n: '산소망', d: '시니어 · 금 오전 · 순장 김남순1' }, { n: '헤세드', d: '시니어 · 금 오후 · 순장 임경순3' }, { n: '참사랑', d: '시니어 · 수 오후 · 순장 정동희' }, { n: '리브가', d: '여성시니어 · 일 오후 · 순장 정영숙1' }, { n: '매일 은혜', d: '여성시니어 · 토 오전 · 순장 이정옥4' }, { n: '은혜의 강', d: '시니어 · 토 시간미정 · 순장 조혜정2' }, { n: '주사랑2', d: '여성시니어 · 토 오후 · 순장 김사라4' }, { n: '한나', d: '여성시니어 · 수 오전 · 순장 김정자3' }, { n: '함께하는', d: '시니어 · 토 날짜미정 · 순장 김재국' }, { n: '향기', d: '여성시니어 · 토 오전 · 순장 이봉선' }, { n: '에스더', d: '여성 · 일 오후 · 순장 오성희2' }], form: 'https://forms.gle/wvCQmqg6BUP7cGX79' },
+    '제2A': { region: 'Centreville 20121', groups: 13, secretary: '강민식', roster: null, page: 'https://main.kcpc.org/제2a-공동체/', rosterList: [{ n: '보듬', d: '부부 · 금 저녁 · 순장 한종건' }, { n: '새생명', d: '여성 · 수 오전 · 순장 최영숙2' }, { n: '감사로', d: '부부 · 금 저녁 · 순장 서태석' }, { n: '양떼', d: '부부 · 금 저녁 · 순장 강민식' }, { n: '에벤에셀', d: '부부 · 토 저녁 · 순장 홍남원' }, { n: '여삼마', d: '여성 · 목 저녁 · 순장 박현숙5' }, { n: '빵굽는', d: '부부 · 금 저녁 · 순장 이승열' }, { n: '벧엘', d: '여성 · 토 오후 · 순장 최미경2' }, { n: '생명샘2', d: '부부 · 금 저녁 · 순장 김창희6' }, { n: '예기', d: '부부 · 토 저녁 · 순장 한상범' }, { n: '오감', d: '부부 · 금 저녁 · 순장 남상혁' }, { n: '오순도순', d: '부부 · 금 저녁 · 순장 김연왕' }, { n: '위로', d: '부부 · 금 저녁 · 순장 신철우' }], form: 'https://forms.gle/NxRz2bdoq4g2iji3A' },
+    '제2B': { region: 'Centreville 20120 · Chantilly 20151', groups: 20, secretary: '홍영우', roster: null, page: 'https://main.kcpc.org/제2b-공동체/', rosterList: [{ n: '백향목', d: '부부 · 토 저녁 · 순장 오정환' }, { n: '실로암', d: 'Bilingual Family · 금 저녁 · 순장 김민아2' }, { n: '씨앗', d: '부부 · 금 저녁 · 순장 김성진3' }, { n: '연한', d: '부부 · 금 저녁 · 순장 김주동' }, { n: '햇살누림', d: '여성 · 금 저녁 · 순장 박진경3' }, { n: '채움', d: '부부 · 금 저녁 · 순장 김요섭2' }, { n: '긍휼방주', d: '부부 · 토 저녁 · 순장 제철오' }, { n: '마라나타', d: '부부 · 일 오후 · 순장 김형근2' }, { n: '세겹줄', d: '여성 · 금 저녁 · 순장 김정선1' }, { n: '열매', d: '부부 · 토 저녁 · 순장 김진휘' }, { n: '조에', d: '여성 · 토 오전 · 순장 조현숙4' }, { n: 'Clay', d: '부부 · 금 저녁 · 순장 이재성6' }, { n: 'Salt & Light', d: 'Bilingual Family · 금 저녁 · 순장 박진혁' }, { n: '사랑하는 우리', d: '부부 · 금 저녁 · 순장 홍영우' }, { n: '새열매', d: '부부 · 금 저녁 · 순장 신동의' }, { n: '생명샘1', d: '부부 · 금 저녁 · 순장 이병준2' }, { n: '잼', d: '부부 · 금 저녁 · 순장 오영호1' }, { n: 'Beloved', d: '여성 · 금 저녁 · 순장 서지수' }, { n: 'The Way', d: '여성 · 금 저녁 · 순장 김성안' }, { n: 'Vine', d: 'Bilingual Family · 금 저녁 · 순장 정형윤' }], form: 'https://forms.gle/4YeXT6rbbVwTSGUk7' },
+    '제3A': { region: 'Fairfax 22030 · Clifton', groups: 14, secretary: '권순민', roster: null, page: 'https://main.kcpc.org/제3a-공동체/', rosterList: [{ n: '갈대상자', d: '부부 · 일 오후 · 순장 김정기3' }, { n: '꿈이 있는', d: '부부 · 금 저녁 · 순장 박응석' }, { n: '사계절', d: '남성(Men) · 토 저녁 · 순장 박우진' }, { n: '예사', d: '부부 · 금 저녁 · 순장 정일웅' }, { n: '존샷', d: '부부 · 금 저녁 · 순장 여경미' }, { n: '천사모', d: '여성 · 금 오후 · 순장 이정은2' }, { n: '하나 됨', d: '부부 · 금 저녁 · 순장 권순민' }, { n: 'Better Together', d: '부부 · 금 저녁 · 순장 권기범' }, { n: '디아코니아', d: '여성 · 금 오전 · 순장 이금홍' }, { n: '믿음직한', d: '남성(Men) · 금 저녁 · 순장 서성의' }, { n: '다정한', d: '부부 · 요일미정 날짜미정 · 순장 장세권' }, { n: '사랑2', d: '부부 · 금 저녁 · 순장 박성춘' }, { n: '샘솟는', d: '부부 · 토 저녁 · 순장 진평한' }, { n: '주닮', d: '여성 · 금 저녁 · 순장 정제시카' }], form: 'https://forms.gle/61v2o21BZYJmF6LW6' },
+    '제3B': { region: 'Fairfax 22031 · 22032 · 22033', groups: 17, secretary: '김계정', roster: null, page: 'https://main.kcpc.org/제3b-공동체/', rosterList: [{ n: '겨자씨', d: '여성 · 금 저녁 · 순장 정은순2' }, { n: '예그리나', d: '부부 · 금 저녁 · 순장 박동원' }, { n: '옥합향유', d: '여성 · 금 저녁 · 순장 천정현' }, { n: '윤슬', d: '부부 · 금 저녁 · 순장 최병석' }, { n: '태멘', d: '부부 · 금 저녁 · 순장 김진국' }, { n: '하나', d: '여성 · 금 오후 · 순장 박성혜3' }, { n: '해뜰', d: '부부 · 토 저녁 · 순장 최근호' }, { n: '153', d: '부부 · 금 저녁 · 순장 김상겸' }, { n: '민들레2', d: '여성 · 금 오전 · 순장 박예숙' }, { n: '사계절2', d: '부부 · 일 저녁 · 순장 박윤민1' }, { n: '선한', d: '부부 · 금 저녁 · 순장 이주한' }, { n: '샬롬', d: '부부 · 금 저녁 · 순장 이종철2' }, { n: '익투스', d: '부부 · 금 저녁 · 순장 김계정' }, { n: '꿈넘어 꿈꾸는', d: '부부 · 금 저녁 · 순장 서진우1' }, { n: '무명', d: '부부 · 금 저녁 · 순장 연태흠' }, { n: '은혜뜰', d: '부부 · 금 저녁 · 순장 장승현' }, { n: '한사람', d: '부부 · 금 저녁 · 순장 이태영3' }], form: 'https://forms.gle/1Taf67DHYtRCCBX99' },
+    '제4': { region: 'Aldie · South Riding · Ashburn · Chantilly 20152 · Sterling · Leesburg · Reston · Herndon · Winchester', groups: 17, secretary: '장병선', roster: 'clone', page: 'https://main.kcpc.org/제4-공동체/', form: 'https://forms.gle/xHfZEzLwHWn52m9E6' },
+    '제5': { region: 'Manassas · Gainesville · Bristow · Hay Market · Warrenton · Culpeper · Bealeton', groups: 30, secretary: '오수민1', roster: null, page: 'https://main.kcpc.org/제5-공동체/', rosterList: [{ n: '김로리', d: '부부 · 금 저녁 · 순장 김로리2' }, { n: '나춘영', d: '부부 · 금 저녁 · 순장 나춘영' }, { n: '이진리', d: '부부 · 금 오후 · 순장 이진리2' }, { n: '산돌', d: '부부 · 금 오후 · 순장 임한필' }, { n: '코이노니아', d: '여성 · 금 저녁 · 순장 김미라6' }, { n: 'CS', d: '부부 · 금 저녁 · 순장 최상도' }, { n: 'RU', d: '부부 · 금 저녁 · 순장 문희두' }, { n: '가까운', d: '부부 · 금 저녁 · 순장 이상민7' }, { n: '더예순', d: '여성 · 수 오전 · 순장 최혜영3' }, { n: '둥지', d: '부부 · 토 오후 · 순장 김영덕3' }, { n: '순종', d: '부부 · 금 저녁 · 순장 조인국' }, { n: '알곡', d: '여성 · 수 오전 · 순장 소성희' }, { n: '희망', d: '여성 · 목 저녁 · 순장 주진숙' }, { n: '고마은', d: '부부 · 토 오후 · 순장 김근덕' }, { n: '앨라야', d: '여성 · 토 오후 · 순장 봉혜원' }, { n: '으라차차', d: '부부 · 토 오후 · 순장 임재윤1' }, { n: '우리', d: '부부 · 금 저녁 · 순장 장엄한' }, { n: '우리는', d: '부부 · 금 저녁 · 순장 김근창' }, { n: '이상', d: '여성 · 수 오전 · 순장 오수민1' }, { n: '더블레싱', d: '여성 · 금 오전 · 순장 하수연' }, { n: '문삼경', d: '여성 · 요일미정 날짜미정 · 순장 문삼경' }, { n: '박수윤', d: '여성 · 수 오전 · 순장 박수윤2' }, { n: '블레싱조이', d: '여성 · 일 오후 · 순장 김옥주2' }, { n: '솔라그라티아', d: '여성 · 금 오전 · 순장 박영주6' }, { n: '고윤호', d: 'Bilingual Family · 토 오후 · 순장 고윤호' }, { n: '샘물', d: '부부 · 금 저녁 · 순장 이경훈2' }, { n: '예수아이들', d: '부부 · 금 저녁 · 순장 조원만' }, { n: '은혜가 넘치는', d: '부부 · 토 저녁 · 순장 류충렬' }, { n: 'Pace', d: '부부 · 일 오후 · 순장 강상용' }, { n: '박성연', d: '요일미정 날짜미정 · 순장 박성연' }], form: 'https://forms.gle/qV7fn1GQNd1YHhVe7' },
+    '제6': { region: 'Vienna · Oakton · Great Falls · McLean · Tysons Corner · Falls Church · Arlington · DC · MD', groups: 15, secretary: '이혜리', roster: 'inplace', page: 'https://main.kcpc.org/제6-공동체/', form: 'https://forms.gle/7uS1taYaEmCTYeX96' },
+    '제7': { region: 'Fairfax Station · Burke · Springfield · Annandale · Alexandria · Lorton · Strafford · Richmond · Woodbridge · Montclair', groups: 17, secretary: '정요셉2', roster: null, page: 'https://main.kcpc.org/제7-공동체/', rosterList: [{ n: '나눔', d: '부부 · 일 저녁 · 순장 김호진4' }, { n: '드림', d: '부부 · 토 오후 · 순장 김운수' }, { n: '소금', d: '부부 · 토 저녁 · 순장 노웅수' }, { n: '예수사랑2', d: '부부 · 일 오후 · 순장 김정한4' }, { n: '우아한', d: '부부 · 금 저녁 · 순장 윤병도' }, { n: '정금', d: '여성 · 토 오후 · 순장 이대경1' }, { n: '김다윗', d: '요일미정 날짜미정 · 순장 김다윗1' }, { n: '기쁨2', d: '여성 · 일 저녁 · 순장 유세영' }, { n: '전신갑주', d: '여성 · 토 오후 · 순장 우주영' }, { n: '동행', d: '남성(Men) · 금 저녁 · 순장 유승학' }, { n: '에클레시아', d: '부부 · 금 저녁 · 순장 조경민' }, { n: '이신전심', d: '부부 · 금 저녁 · 순장 김아식' }, { n: '믿음', d: '여성 · 토 오후 · 순장 김선덕' }, { n: '순다운', d: '부부 · 금 저녁 · 순장 정요셉2' }, { n: '뿌리깊은', d: '부부 · 금 저녁 · 순장 이강준' }, { n: '예동', d: '부부 · 토 오후 · 순장 김하영5' }, { n: '이심전심2', d: '부부 · 금 저녁 · 순장 김형주3' }], form: 'https://forms.gle/BNwEViKH5mSH8W6N8' },
+    '제8A': { region: '신혼', groups: 8, secretary: '임예찬', roster: 'inplace', page: 'https://main.kcpc.org/제8a-공동체/', form: 'https://forms.gle/fA2QrGSQNDTtRjKt8' },
+    '제8B': { region: '장년 싱글', groups: 4, secretary: '정현선', roster: null, page: 'https://main.kcpc.org/제8b-공동체/', rosterList: [{ n: '박지숙', d: '미혼 · 일 오후 · 순장 박지숙' }, { n: '윤설', d: '미혼 · 일 오후 · 순장 윤설' }, { n: '정현선', d: '미혼 · 일 오후 · 순장 정현선' }, { n: '정조세핀', d: '미혼 · 일 오후 · 순장 정조세핀' }], form: 'https://forms.gle/gGNHdcngfs6DedFJA' },
+    '제9A': { region: 'English Congregation', groups: 26, secretary: null, roster: null, page: 'https://main.kcpc.org/제9a-공동체/', rosterList: [{ n: 'Beloved & Blessed', d: 'English · 토 오후 · 순장 현영철' }, { n: 'Coram Deo', d: 'English · 토 오후 · 순장 신선수' }, { n: 'Dan Soon', d: 'English · 목 저녁 · 순장 김정재' }, { n: 'Open', d: 'English · 금 저녁 · 순장 김의융' }, { n: 'Philia', d: 'English · 토 저녁 · 순장 김마크1' }, { n: 'Saved by Grace', d: 'English · 토 오후 · 순장 서창진' }, { n: 'STILL', d: 'English · 토 오후 · 순장 오진웅' }, { n: 'Family in Christ', d: 'English · 토 오후 · 순장 장톰' }, { n: 'Together in Christ', d: 'English · 토 오후 · 순장 리우닉' }, { n: 'Women of Grace', d: 'English · 목 저녁 · 순장 이혜진1' }, { n: 'Wed & Led', d: 'English · 금 저녁 · 순장 한영민' }, { n: 'Renewal', d: 'English · 일 저녁 · 순장 이윤장' }, { n: 'Global Evangelical Missions', d: 'English · 금 저녁 · 순장 람데이빗' }, { n: 'B3', d: 'English · 목 저녁 · 순장 서강은' }, { n: 'Soon Day', d: 'English · 목 저녁 · 순장 오예석' }, { n: 'Chantilly House of Prayer', d: 'English · 목 저녁 · 순장 정영진' }, { n: 'ArlingTON of Fellowship', d: 'English · 목 저녁 · 순장 윤다빈' }, { n: 'Centered in Christ', d: 'English · 월 저녁 · 순장 고주영' }, { n: 'CGesus', d: 'English · 목 저녁 · 순장 임대현' }, { n: 'Prayer…Always', d: 'English · 수 저녁 · 순장 김임마뉴엘' }, { n: 'Steadfast Love', d: 'English · 토 저녁 · 순장 정대환' }, { n: 'Propoke', d: 'English · 일 오후 · 순장 권지혜6' }, { n: 'five&two', d: 'English · 목 저녁 · 순장 유다정' }, { n: 'Yada Yada', d: 'English · 수 저녁 · 순장 조예연' }, { n: 'STREAMS', d: 'English · 토 오후 · 순장 추정일' }, { n: 'Doolos Comm', d: 'English · 화 저녁 · 순장 김두련' }], form: 'https://forms.gle/4ojCNU9ac5x2RY6Z8' },
+    '제9B': { region: 'DC Congregation', groups: 9, secretary: null, roster: null, page: 'https://main.kcpc.org/제9b-공동체-2/', rosterList: [{ n: 'Gainesville', d: 'English · 목 오후 · 순장 연준호' }, { n: 'Fairfax', d: 'English · 수 저녁 · 순장 엄현우' }, { n: 'Alexandria', d: 'English · 일 오후 · 순장 조민경1' }, { n: 'Arlington', d: 'English · 목 저녁 · 순장 김천윤' }, { n: 'Centreville', d: 'English · 수 저녁 · 순장 장진우3' }, { n: 'Arlington', d: 'English · 목 저녁 · 순장 이대원2' }, { n: 'Alexandria/Arlington', d: 'English · 수 저녁 · 순장 이병훈' }, { n: 'Arlington/DC', d: 'English · 목 저녁 · 순장 신브라이언' }, { n: 'DC/MD', d: 'English · 요일미정 저녁 · 순장 신조엔' }], form: 'https://forms.gle/Xsmfqn1VqvXpXFFs9' },
+    '제11': { region: 'KCPC ON (온라인)', groups: null, secretary: null, roster: null, page: null, form: 'https://forms.gle/deb64jUA6WUpnjcy7' }
+  };
+  var pastorDisplay = null;   // 관리자가 선택해 보고 있는 담당자 (표시 기준)
+  var pastorViewAs = false;   // view-as 중에는 웰컴 쓰기를 잠근다
+
+  /* ---------- 역할별 탭 게이트 ---------- */
+  function hideTab(id) { var t = document.getElementById(id); if (t) t.style.display = 'none'; }
+
+  if (BOOT.role === 'leader') {
+    hideTab('tabPastor'); hideTab('tabPastoral');
+    if (typeof showView === 'function') showView('leader');
+  } else if (BOOT.role === 'pastor') {
+    hideTab('tabPastoral');
+    setupPreview();
+    pinPastorHero();
+    if (typeof showView === 'function') showView('pastor');
+  } else if (BOOT.role === 'admin') {
+    setupApprovals();
+    setupPastorViewAs();
+  }
+  pinLeaderHero();
+
+  /* ---------- 목사님: 순장 홈 읽기 전용 미리보기 ---------- */
+  function setupPreview() {
+    var sec = document.getElementById('view-leader');
+    if (!sec) return;
+    sec.classList.add('ym-preview');
+    var banner = document.createElement('div');
+    banner.className = 'ym-preview-banner'; banner.id = 'ymPreviewBanner';
+    sec.insertBefore(banner, sec.firstChild);
+    renderPreviewBanner();
+    applyPreviewDisabled();
+    // 목업 initBoards가 DOMContentLoaded에 만드는 드래그 손잡이 등 뒤늦게 생기는
+    // 컨트롤까지 잡기 위해 문서 로드 완료 후 한 번 더 적용한다.
+    document.addEventListener('DOMContentLoaded', applyPreviewDisabled);
+  }
+  /* 미리보기에서는 CSS로 클릭만 막지 말고 실제 disabled 상태를 부여한다 */
+  function applyPreviewDisabled() {
+    if (BOOT.role !== 'pastor') return;
+    var sec = document.getElementById('view-leader');
+    if (!sec) return;
+    sec.querySelectorAll('button, input, select, textarea').forEach(function (el) { el.disabled = true; });
+    sec.querySelectorAll('a[href]').forEach(function (a) {
+      a.setAttribute('aria-disabled', 'true'); a.setAttribute('tabindex', '-1');
+    });
+    sec.querySelectorAll('.check, .care').forEach(function (el) {
+      el.setAttribute('aria-disabled', 'true'); el.setAttribute('tabindex', '-1');
+    });
+  }
+  /* 목사님 뷰 표시 기준은 현재 페르소나 (목사님 본인 / 관리자가 고른 담당자) */
+  function pinPastorHero() {
+    var p = currentPersona();
+    if (p) applyPastorPersona(p);
+  }
+  /* 리더 홈 인사와 소속 공동체 표기는 로그인한 회원 본인 이름으로 고정한다
+     (정적 목업의 샘플 이름이 본인인 것처럼 보이는 문제 방지).
+     목사님 미리보기에서는 대표 순장이 그 화면의 본인이라 그 이름을 쓴다. */
+  function pinLeaderHero() {
+    var name = (BOOT.role === 'pastor' && BOOT.rep && BOOT.rep.name) ? BOOT.rep.name : (BOOT.name || '');
+    if (!name) return;
+    var h = document.querySelector('#heroLeader h2');
+    if (h) {
+      var ko = '안녕하세요, <span>' + name + ' 순장님</span>';
+      var enT = 'Welcome, <span>' + name + '</span>';
+      h.setAttribute('data-ko', ko);
+      h.setAttribute('data-en', enT);
+      h.innerHTML = en() ? enT : ko;
+    }
+    var sub = document.querySelector('[data-card-id="community"] .hsub');
+    if (sub) {
+      var koS = '알디 · 사우스 라이딩 · 첸틀리 20152 등 — ' + name + ' 순장님의 소속 공동체입니다.';
+      var enS = 'Aldie · South Riding · Chantilly 20152 — ' + name + "'s community.";
+      sub.setAttribute('data-ko', koS);
+      sub.setAttribute('data-en', enS);
+      sub.textContent = en() ? enS : koS;
+    }
+  }
+  function pastorCall(p) { return p.plain ? p.name : (p.name + ' ' + (p.title || '목사님')); }
+  function pastorCallEn(p) {
+    if (p.plain) return p.name;
+    if (p.nameEn) return (p.titleEn || 'Pastor') + ' ' + p.nameEn;
+    return (p.titleEn || 'Pastor') + ' ' + p.name;
+  }
+  function commFull(c) { return c + ' 공동체'; }
+  function commFullEn(c) { return 'Community ' + c.replace('제', ''); }
+  function commNote(c) { return c === '제8A' ? ' (신혼)' : ''; }
+  function commNoteEn(c) { return c === '제8A' ? ' (Newlyweds)' : ''; }
+  function defaultPastor() {
+    for (var i = 0; i < PASTORS.length; i++) if (PASTORS[i].name === '마성흠') return PASTORS[i];
+    return PASTORS[0];
+  }
+  function ownPastor() {
+    if (BOOT.role !== 'pastor') return null;
+    var map = { '8A': '제8A', '8B': '제8B' };
+    var c = map[BOOT.community] || BOOT.community || '';
+    for (var i = 0; i < PASTORS.length; i++) {
+      if (PASTORS[i].communities.indexOf(c) >= 0) return PASTORS[i];
+    }
+    return null;
+  }
+  function currentPersona() {
+    if (BOOT.role === 'admin') return pastorDisplay || defaultPastor();
+    if (BOOT.role === 'pastor') return ownPastor();
+    return null;
+  }
+  function personaPilotComm(p) {
+    if (!p) return null;
+    if (p.communities.indexOf('제8A') >= 0) return '8A';
+    if (p.communities.indexOf('제8B') >= 0) return '8B';
+    return null;
+  }
+
+  function renderPastorHero(p) {
+    var h = document.querySelector('#heroPastor h2');
+    if (h) {
+      var ko = '안녕하세요, <span>' + pastorCall(p) + '</span>';
+      var enT = 'Welcome, <span>' + pastorCallEn(p) + '</span>';
+      h.setAttribute('data-ko', ko); h.setAttribute('data-en', enT);
+      h.innerHTML = en() ? enT : ko;
+    }
+    var hp = document.querySelector('#heroPastor p');
+    if (hp) {
+      var short = p.communities.join(' · ');
+      var shortEn = p.communities.map(function (c) { return c.replace('제', ''); }).join(' · ');
+      var koP = '명단에 담당 공동체로 등록된 ' + short + ' 공동체 소속 순장만 모아 보여주는 읽기 중심 화면입니다. 다른 공동체의 순장은 이 화면에 표시되지 않습니다.';
+      var enP = 'A read-first view limited to leaders in your assigned communities — ' + shortEn + ' — as registered on the roster. Leaders from other communities never appear here.';
+      hp.setAttribute('data-ko', koP); hp.setAttribute('data-en', enP);
+      hp.textContent = en() ? enP : koP;
+    }
+  }
+  function setKpi(idx, labKo, labEn, strKo, strEn, pKo, pEn, small) {
+    var arts = document.querySelectorAll('#view-pastor .kpis .kpi');
+    var a = arts[idx]; if (!a) return;
+    var badge = a.querySelector('.phase-badge'); if (badge) badge.parentNode.removeChild(badge);
+    a.classList.remove('ph2');
+    var lab = a.querySelector('label');
+    if (lab) { lab.setAttribute('data-ko', labKo); lab.setAttribute('data-en', labEn); lab.textContent = en() ? labEn : labKo; }
+    var st = a.querySelector('strong');
+    if (st) { st.setAttribute('data-ko', strKo); st.setAttribute('data-en', strEn); st.innerHTML = en() ? strEn : strKo; st.style.fontSize = small ? '20px' : ''; st.style.color = ''; }
+    var pp = a.querySelector('p');
+    if (pp) { pp.setAttribute('data-ko', pKo); pp.setAttribute('data-en', pEn); pp.textContent = en() ? pEn : pKo; }
+  }
+  function renderPastorKpis(p) {
+    var comms = p.communities;
+    var shortEn = comms.map(function (c) { return c.replace('제', ''); }).join(' · ');
+    setKpi(0, '담당 공동체', 'MY COMMUNITIES', String(comms.length), String(comms.length),
+      comms.join(' · ') + ' 공동체 (교회 구성표 기준' + (comms.length > 1 ? ' · 겸임 포함' : '') + ')',
+      'Communities ' + shortEn + ' (per the church directory' + (comms.length > 1 ? ' · includes an also-served community' : '') + ')', false);
+    var known = comms.filter(function (c) { return COMM_DATA[c] && COMM_DATA[c].groups != null; });
+    if (known.length === comms.length) {
+      var total = comms.reduce(function (s, c) { return s + COMM_DATA[c].groups; }, 0);
+      setKpi(1, '담당 순', 'GROUPS IN MY CARE', String(total), String(total),
+        comms.map(function (c) { return c + ' ' + COMM_DATA[c].groups + '개'; }).join(' · ') + ' — 교회 공동체 안내 기준',
+        comms.map(function (c) { return commFullEn(c) + ': ' + COMM_DATA[c].groups + ' groups'; }).join(' · ') + ' — per the church community guide', false);
+    } else {
+      setKpi(1, '담당 순', 'GROUPS IN MY CARE', '—', '—',
+        '순 개수가 게시되지 않은 공동체라 표시하지 않습니다',
+        'Group counts are not published for these communities', false);
+    }
+    var secs = comms.filter(function (c) { return COMM_DATA[c] && COMM_DATA[c].secretary; });
+    if (secs.length) {
+      var names = secs.map(function (c) { return COMM_DATA[c].secretary; }).join(' · ');
+      setKpi(2, '공동체 총무', 'COMMUNITY SECRETARIES', names, names,
+        secs.map(function (c) { return c + ' ' + COMM_DATA[c].secretary; }).join(' · '),
+        secs.map(function (c) { return commFullEn(c) + ' secretary'; }).join(' · '), names.length > 5);
+    } else {
+      setKpi(2, '공동체 총무', 'COMMUNITY SECRETARIES', '—', '—',
+        '총무 정보가 앱에 아직 없습니다', 'Secretary info is not in the app yet', false);
+    }
+    setKpi(3, '다음 순장반', "NEXT LEADERS' CLASS", '6회', 'Session 6',
+      '11/29(일) · 전체 모임 / 연합순별 모임', 'Sun, Nov 29 · Full meeting / united groups', false);
+  }
+  function renderPastorCommunity(p) {
+    var card = document.querySelector('#view-pastor [data-card-id="pastorcommunity"]');
+    if (!card) return;
+    var desc = document.getElementById('pastorCommDesc');
+    if (desc) {
+      var koD = '교회 공동체 구성표 기준, ' + pastorCall(p) + '의 담당 공동체는 ' +
+        p.communities.map(function (c) { return commFull(c) + commNote(c); }).join(' · ') + '입니다.';
+      var enD = 'Per the church community directory, ' + pastorCallEn(p) + ' serves ' +
+        p.communities.map(function (c) { return commFullEn(c) + commNoteEn(c); }).join(' and ') + '.';
+      desc.setAttribute('data-ko', koD); desc.setAttribute('data-en', enD);
+      desc.textContent = en() ? enD : koD;
+    }
+    var sum = document.getElementById('pastorCommSummary');
+    if (sum) {
+      sum.innerHTML = '';
+      p.communities.forEach(function (c, i) {
+        var row = document.createElement('div'); row.className = 'hrow';
+        var b = document.createElement('b');
+        var bKo = commFull(c) + commNote(c), bEn = commFullEn(c) + commNoteEn(c);
+        b.setAttribute('data-ko', bKo); b.setAttribute('data-en', bEn);
+        b.textContent = en() ? bEn : bKo;
+        var s = document.createElement('span');
+        var sKo = '담당 ' + pastorCall(p) + (p.communities.length > 1 && i > 0 ? ' · 겸임' : '');
+        var sEn = pastorCallEn(p) + (p.communities.length > 1 && i > 0 ? ' · also serves' : '');
+        s.setAttribute('data-ko', sKo); s.setAttribute('data-en', sEn);
+        s.textContent = en() ? sEn : sKo;
+        row.appendChild(b); row.appendChild(s); sum.appendChild(row);
+      });
+    }
+    var counts = document.getElementById('pastorCommCounts');
+    if (counts) {
+      var known = p.communities.filter(function (c) { return COMM_DATA[c] && COMM_DATA[c].groups != null; });
+      var koC, enC;
+      if (known.length === p.communities.length) {
+        koC = p.communities.map(function (c) { return commFull(c) + ' ' + COMM_DATA[c].groups + '개 순'; }).join(' · ') +
+          ' — 출처는 교회 홈페이지 공동체 안내에 공개 게시된 명단입니다.';
+        enC = p.communities.map(function (c) { return commFullEn(c) + ' has ' + COMM_DATA[c].groups + ' groups'; }).join(' · ') +
+          ' — the rosters are publicly posted on the church website\u2019s community guide.';
+      } else if (known.length) {
+        koC = known.map(function (c) { return commFull(c) + ' ' + COMM_DATA[c].groups + '개 순'; }).join(' · ') +
+          ' · 그 밖의 공동체 순 명단은 아직 앱에 담기지 않았습니다.';
+        enC = known.map(function (c) { return commFullEn(c) + ' has ' + COMM_DATA[c].groups + ' groups'; }).join(' · ') +
+          ' · The other communities\u2019 rosters are not in the app yet.';
+      } else {
+        koC = '이 공동체의 순 명단은 아직 앱에 담기지 않았습니다. 교회 홈페이지 공동체 안내에 공개 게시된 명단을 확인해 주세요.';
+        enC = 'This community\u2019s group roster is not in the app yet. Please check the roster posted on the church website\u2019s community guide.';
+      }
+      counts.setAttribute('data-ko', koC); counts.setAttribute('data-en', enC);
+      counts.textContent = en() ? enC : koC;
+    }
+    card.querySelectorAll('[data-roster]').forEach(function (el) {
+      el.style.display = p.communities.indexOf(el.getAttribute('data-roster')) >= 0 ? '' : 'none';
+    });
+    // rosterList 적재 공동체(공식 페이지 확인 명단)는 동적 블록으로 그린다
+    card.querySelectorAll('.ym-gen-roster').forEach(function (el) { el.remove(); });
+    var fbAnchor = document.getElementById('pastorCommFallback');
+    p.communities.forEach(function (c) {
+      var cd = COMM_DATA[c];
+      if (!cd || !cd.rosterList || !fbAnchor || !fbAnchor.parentNode) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'ym-gen-roster';
+      var sub = document.createElement('p'); sub.className = 'scroll-subhead';
+      var subKo = commFull(c) + ' 순 명단', subEn = commFullEn(c) + ' Group Roster';
+      sub.setAttribute('data-ko', subKo); sub.setAttribute('data-en', subEn);
+      sub.textContent = en() ? subEn : subKo;
+      wrap.appendChild(sub);
+      var rows = document.createElement('div'); rows.className = 'hrows';
+      cd.rosterList.forEach(function (g) {
+        var r = document.createElement('div'); r.className = 'hrow';
+        var b = document.createElement('b'); b.textContent = g.n;
+        var sp = document.createElement('span'); sp.textContent = g.d;
+        r.appendChild(b); r.appendChild(sp); rows.appendChild(r);
+      });
+      wrap.appendChild(rows);
+      fbAnchor.parentNode.insertBefore(wrap, fbAnchor);
+    });
+    var fb = document.getElementById('pastorCommFallback');
+    if (fb) {
+      var missing = p.communities.filter(function (c) { return !(COMM_DATA[c] && (COMM_DATA[c].roster || COMM_DATA[c].rosterList)); });
+      fb.innerHTML = '';
+      if (!missing.length) { fb.style.display = 'none'; }
+      else {
+        fb.style.display = '';
+        missing.forEach(function (c) {
+          var sub = document.createElement('p'); sub.className = 'scroll-subhead';
+          var subKo = commFull(c) + ' 순 명단', subEn = commFullEn(c) + ' Group Roster';
+          sub.setAttribute('data-ko', subKo); sub.setAttribute('data-en', subEn);
+          sub.textContent = en() ? subEn : subKo;
+          fb.appendChild(sub);
+          var rows = document.createElement('div'); rows.className = 'hrows';
+          var r1 = document.createElement('div'); r1.className = 'hrow';
+          var b1 = document.createElement('b');
+          b1.setAttribute('data-ko', '담당'); b1.setAttribute('data-en', 'Pastor');
+          b1.textContent = en() ? 'Pastor' : '담당';
+          var s1 = document.createElement('span'); s1.textContent = pastorCall(p);
+          r1.appendChild(b1); r1.appendChild(s1); rows.appendChild(r1);
+          var r2 = document.createElement('div'); r2.className = 'hrow';
+          var b2 = document.createElement('b');
+          b2.setAttribute('data-ko', '지역'); b2.setAttribute('data-en', 'Area');
+          b2.textContent = en() ? 'Area' : '지역';
+          var s2 = document.createElement('span'); s2.textContent = COMM_DATA[c] ? COMM_DATA[c].region : '';
+          r2.appendChild(b2); r2.appendChild(s2); rows.appendChild(r2);
+          fb.appendChild(rows);
+          var note = document.createElement('p'); note.className = 'rest-p'; note.style.marginTop = '10px';
+          var nKo = '이 공동체의 순 명단은 아직 앱에 담기지 않았습니다. 교회 홈페이지 공동체 안내에 공개 게시된 명단을 확인해 주세요.';
+          var nEn = 'This community\u2019s group roster is not in the app yet. Please check the roster posted on the church website\u2019s community guide.';
+          note.setAttribute('data-ko', nKo); note.setAttribute('data-en', nEn);
+          note.textContent = en() ? nEn : nKo;
+          fb.appendChild(note);
+          var lp = document.createElement('p'); lp.style.cssText = 'margin:0;font-size:12px';
+          var a = document.createElement('a');
+          a.className = 'link'; a.href = 'https://main.kcpc.org/공동체/';
+          a.target = '_blank'; a.rel = 'noopener';
+          var aKo = '출처: 교회 공동체 구성표 →', aEn = 'Source: Community directory →';
+          a.setAttribute('data-ko', aKo); a.setAttribute('data-en', aEn);
+          a.textContent = en() ? aEn : aKo;
+          lp.appendChild(a); fb.appendChild(lp);
+        });
+      }
+    }
+  }
+  function renderPastorReport(p) {
+    var box = document.getElementById('pastorReportLinks');
+    if (!box) return;
+    box.innerHTML = '';
+    p.communities.forEach(function (c) {
+      var d = COMM_DATA[c]; if (!d) return;
+      var a = document.createElement('a');
+      a.className = 'qlink'; a.href = d.form; a.target = '_blank'; a.rel = 'noopener';
+      var main = document.createElement('span'); main.className = 'qmain';
+      var lab = document.createElement('span'); lab.className = 'qlabel';
+      var lKo = commFull(c) + ' 순모임 보고서', lEn = commFullEn(c) + ' Group Report';
+      lab.setAttribute('data-ko', lKo); lab.setAttribute('data-en', lEn);
+      lab.textContent = en() ? lEn : lKo;
+      var desc = document.createElement('span'); desc.className = 'qdesc';
+      desc.textContent = d.region;
+      main.appendChild(lab); main.appendChild(desc);
+      var arrow = document.createElement('span'); arrow.className = 'qarrow'; arrow.textContent = '→';
+      a.appendChild(main); a.appendChild(arrow); box.appendChild(a);
+    });
+  }
+  function renderPastorScope(p) {
+    var noteEl = document.querySelector('#view-pastor [data-card-id="scopenote"]');
+    if (!noteEl) return;
+    var spans = noteEl.querySelectorAll('span[data-ko]');
+    if (spans.length < 2) return;
+    var short = p.communities.join(' · ');
+    var shortEn = p.communities.map(function (c) { return c.replace('제', ''); }).join(' · ');
+    var ko1 = '담당 공동체(' + short + ') 소속 순장만 표시되는 읽기 중심 화면입니다.';
+    var en1 = 'A read-first view showing only the leaders in your communities (' + shortEn + ').';
+    spans[0].setAttribute('data-ko', ko1); spans[0].setAttribute('data-en', en1);
+    spans[0].textContent = en() ? en1 : ko1;
+    var ko2 = '목사님 뷰는 새 데이터를 입력하는 화면이 아니라 기존 기록(출석·보고서·돌봄 기록)을 요약해 보여주는 읽기 중심 화면입니다. 표시 범위는 명단에 담당 공동체로 등록된 ' + short + ' 공동체 소속 순장으로 제한되며, 다른 공동체의 순장은 이 화면에 내려오지 않습니다.';
+    var en2 = 'The Pastor View is a read-first screen that summarizes existing records (attendance, reports, care notes) — not a place to enter new data. Its scope is limited to leaders in Communities ' + shortEn + ', registered as your communities on the roster; leaders from other communities never appear here.';
+    spans[1].setAttribute('data-ko', ko2); spans[1].setAttribute('data-en', en2);
+    spans[1].textContent = en() ? en2 : ko2;
+  }
+  function applyPastorPersona(p) {
+    if (!p) return;
+    renderPastorHero(p);
+    renderPastorKpis(p);
+    renderPastorCommunity(p);
+    renderPastorReport(p);
+    renderPastorScope(p);
+  }
+
+  /* 관리자 view-as: 드롭다운으로 담당자를 고르면 그 목사님 화면으로 미리 본다.
+     view-as 중에는 배지를 고정하고 웰컴 쓰기를 잠근다 (읽기는 전부 가능). */
+  function setupPastorViewAs() {
+    var view = document.getElementById('view-pastor');
+    if (!view) return;
+    var bar = document.createElement('div');
+    bar.className = 'ym-viewas-bar'; bar.id = 'ymViewAsBar';
+    var lab = document.createElement('label');
+    lab.id = 'ymViewAsLabel'; lab.setAttribute('for', 'ymPastorAsSel');
+    var sel = document.createElement('select');
+    sel.id = 'ymPastorAsSel'; sel.setAttribute('aria-label', '목사님 선택');
+    PASTORS.forEach(function (pp, i) {
+      var op = document.createElement('option');
+      op.value = String(i);
+      op.textContent = pastorCall(pp) + ' · ' + pp.communities.join('·');
+      sel.appendChild(op);
+    });
+    sel.value = String(PASTORS.indexOf(defaultPastor()));
+    sel.addEventListener('change', function () {
+      pastorDisplay = PASTORS[Number(sel.value)] || defaultPastor();
+      pastorViewAs = true;
+      applyPastorPersona(pastorDisplay);
+      lockWelcomeEditor(true);
+      renderViewAsBar();
+    });
+    var badge = document.createElement('span');
+    badge.className = 'ym-viewas-badge'; badge.id = 'ymViewAsBadge'; badge.hidden = true;
+    var back = document.createElement('button');
+    back.type = 'button'; back.className = 'ym-viewas-back'; back.id = 'ymViewAsBack'; back.hidden = true;
+    back.addEventListener('click', function () {
+      pastorViewAs = false;
+      lockWelcomeEditor(false);
+      renderViewAsBar();
+    });
+    bar.appendChild(lab); bar.appendChild(sel); bar.appendChild(badge); bar.appendChild(back);
+    view.insertBefore(bar, view.firstChild);
+    renderViewAsBar();
+    applyPastorPersona(currentPersona());
+  }
+  function renderViewAsBar() {
+    var lab = document.getElementById('ymViewAsLabel');
+    if (lab) lab.textContent = L('목사님으로 보기', 'View as pastor');
+    var badge = document.getElementById('ymViewAsBadge');
+    if (badge) {
+      badge.hidden = !pastorViewAs;
+      if (pastorViewAs) badge.textContent = L('관리자로 미리 보는 중: ', 'Admin preview: ') + pastorCall(currentPersona());
+    }
+    var back = document.getElementById('ymViewAsBack');
+    if (back) { back.hidden = !pastorViewAs; back.textContent = L('내 화면으로 돌아가기', 'Back to my view'); }
+  }
+  function lockWelcomeEditor(on) {
+    var ta = document.getElementById('pastorMsg');
+    if (ta) ta.disabled = on;
+    ['pastorSendBtn', 'pastorClearBtn'].forEach(function (id) {
+      var b = document.getElementById(id); if (b) b.disabled = on;
+    });
+    var sel = document.getElementById('ymWelcomeComm');
+    if (sel) sel.style.display = on ? 'none' : '';
+    if (on) loadWelcomeReadonly(); else loadWelcomeForEdit();
+  }
+  function loadWelcomeReadonly() {
+    var ta = document.getElementById('pastorMsg');
+    var st = document.getElementById('pastorSendStatus');
+    var comm = personaPilotComm(pastorDisplay);
+    if (!comm) {
+      if (ta) ta.value = '';
+      if (st) {
+        st.hidden = false; st.classList.remove('warn');
+        st.textContent = L('미리보기 (읽기 전용) — 이 공동체는 파일럿 공동체가 아니라 저장된 한마디가 없습니다.',
+                           'Preview (read-only) — this community is not in the pilot, so there is no saved message.');
+      }
+      return;
+    }
+    google.script.run
+      .withSuccessHandler(function (r) {
+        if (!pastorViewAs) return;
+        if (ta) ta.value = (r && r.content) ? r.content : '';
+        if (st) {
+          st.hidden = false; st.classList.remove('warn');
+          st.textContent = L('미리보기 (읽기 전용) — ' + comm + ' 공동체에 저장된 이번 주 메시지를 보여줍니다. 저장·지우기는 할 수 없습니다.',
+                             'Preview (read-only) — showing the saved message for Community ' + comm + '. Saving and deleting are disabled.');
+        }
+      })
+      .withFailureHandler(function () {})
+      .getWelcomeForEdit(comm);
+  }
+
+  function renderPreviewBanner() {
+    var banner = document.getElementById('ymPreviewBanner');
+    if (!banner) return;
+    var rep = BOOT.rep;
+    if (rep && rep.name) {
+      banner.textContent = L(
+        '👀 미리보기 (읽기 전용) — 대표 순장 ' + rep.name + ' (' + rep.community + ' 공동체' + (rep.group_name ? ' · ' + rep.group_name + ' 순' : '') + ')의 순장 홈입니다. 제출·관리 버튼은 비활성화되어 있습니다.',
+        '👀 Preview (read-only) — Leader Home of the representative leader ' + rep.name + ' (Community ' + rep.community + (rep.group_name ? ' · ' + rep.group_name : '') + '). Action buttons are disabled.');
+    } else {
+      banner.textContent = L(
+        '👀 미리보기 (읽기 전용) — 순장 홈 미리보기입니다. 아직 이 공동체에 승인된 순장이 없어 대표 순장이 지정되지 않았습니다. 제출·관리 버튼은 비활성화되어 있습니다.',
+        '👀 Preview (read-only) — Leader Home preview. No approved leader in this community yet, so no representative leader is set. Action buttons are disabled.');
+    }
+  }
+
+  /* ---------- 관리자: 가입 승인 카드 ---------- */
+  function setupApprovals() {
+    var view = document.getElementById('view-pastoral');
+    var board = view ? view.querySelector('[data-board="pastoral"]') : null;
+    if (!view || !board) return;
+    var card = document.createElement('article');
+    card.className = 'card ym-appr-card'; card.id = 'ymApprovalCard';
+    card.innerHTML =
+      '<div class="card-h"><div><h3>📝 <span id="ymApprTitle"></span> <span id="ymApprCount" style="font-size:13px;color:var(--muted)"></span></h3>' +
+      '<p id="ymApprDesc"></p></div></div>' +
+      '<div class="ym-appr-msg" id="ymApprMsg"></div>' +
+      '<div class="ym-appr-list" id="ymApprList"></div>' +
+      '<div id="ymChangeBox" style="display:none;border-top:1px solid var(--line2,#EDF0F7)">' +
+      '<div class="ym-chg-title">🔁 <span id="ymChangeTitle"></span> <span id="ymChangeCount" style="font-size:12.5px;color:var(--muted)"></span></div>' +
+      '<div class="ym-appr-list" id="ymChangeList"></div></div>';
+    board.parentNode.insertBefore(card, board);
+    renderApprovalTexts();
+    loadPending();
+    loadChanges();
+  }
+  function renderApprovalTexts() {
+    var t = document.getElementById('ymApprTitle');
+    if (t) t.textContent = L('가입 승인', 'Sign-up approvals');
+    var d = document.getElementById('ymApprDesc');
+    if (d) d.textContent = L('가입 신청을 명단과 대조해 승인하거나 반려합니다. 승인하면 신청자에게 이메일로 안내가 갑니다.',
+                              'Check each request against the roster, then approve or decline. The applicant is emailed the result.');
+    renderPendingList();
+    renderChangeTexts();
+  }
+  function loadPending() {
+    var list = document.getElementById('ymApprList');
+    if (list) list.innerHTML = '<div class="ym-appr-empty">' + L('불러오는 중…', 'Loading…') + '</div>';
+    google.script.run
+      .withSuccessHandler(function (rows) { pendingCache = rows || []; renderPendingList(); })
+      .withFailureHandler(function () {
+        var l = document.getElementById('ymApprList');
+        if (l) l.innerHTML = '<div class="ym-appr-empty">' + L('목록을 불러오지 못했습니다.', 'Failed to load the list.') + '</div>';
+      })
+      .getPendingList();
+  }
+  function roleTextOf(m) {
+    var base = '순장';
+    var extra = [];
+    if (m.role_extra) {
+      if (String(m.role_extra).indexOf('연합순장') >= 0) extra.push('연합순장 겸임');
+      if (String(m.role_extra).indexOf('총무') >= 0) extra.push('총무 겸임');
+    }
+    return extra.length ? base + ' · ' + extra.join(' · ') : base;
+  }
+  function renderPendingList() {
+    var list = document.getElementById('ymApprList');
+    if (!list) return;
+    var cnt = document.getElementById('ymApprCount');
+    if (cnt) cnt.textContent = pendingCache.length ? '(' + pendingCache.length + ')' : '';
+    list.innerHTML = '';
+    if (!pendingCache.length) {
+      var e = document.createElement('div');
+      e.className = 'ym-appr-empty';
+      e.textContent = L('승인 대기 중인 신청이 없습니다.', 'No sign-up requests are waiting.');
+      list.appendChild(e);
+      return;
+    }
+    pendingCache.forEach(function (m) {
+      var row = document.createElement('div'); row.className = 'ym-appr-row';
+      var info = document.createElement('div'); info.className = 'ym-appr-info';
+      var b = document.createElement('b'); b.textContent = m.name + (m.name_en ? ' (' + m.name_en + ')' : '');
+      var meta = document.createElement('div'); meta.className = 'ym-appr-meta';
+      meta.textContent = m.community + ' 공동체' + (m.group_name ? ' · ' + m.group_name + ' 순' : '') +
+        (m.serving_status ? ' · ' + m.serving_status : '') + ' · ' + roleTextOf(m) +
+        ' · 섬김 시작 ' + (m.service_start || '-') + ' · 신청 ' + (m.created_at || '') + ' · ' + m.email;
+      info.appendChild(b); info.appendChild(meta);
+
+      var ctl = document.createElement('div'); ctl.className = 'ym-appr-ctl';
+      var sel = document.createElement('select');
+      sel.setAttribute('aria-label', '역할 지정');
+      [['leader', '순장'], ['pastor', '담당자(목사님)'], ['admin', '관리자']].forEach(function (pair) {
+        var op = document.createElement('option');
+        op.value = pair[0]; op.textContent = pair[1];
+        sel.appendChild(op);
+      });
+      var okBtn = document.createElement('button');
+      okBtn.type = 'button'; okBtn.className = 'ym-appr-btn ok'; okBtn.textContent = L('승인', 'Approve');
+      var noBtn = document.createElement('button');
+      noBtn.type = 'button'; noBtn.className = 'ym-appr-btn no'; noBtn.textContent = L('반려', 'Decline');
+      okBtn.addEventListener('click', function () { decide(m.id, 'approve', sel.value, okBtn, noBtn); });
+      noBtn.addEventListener('click', function () { decide(m.id, 'reject', '', okBtn, noBtn); });
+      ctl.appendChild(sel); ctl.appendChild(okBtn); ctl.appendChild(noBtn);
+
+      row.appendChild(info); row.appendChild(ctl);
+      list.appendChild(row);
+    });
+  }
+  function decide(id, decision, role, okBtn, noBtn) {
+    okBtn.disabled = true; noBtn.disabled = true;
+    google.script.run
+      .withSuccessHandler(function () {
+        var msg = document.getElementById('ymApprMsg');
+        if (msg) {
+          msg.textContent = decision === 'approve' ? L('승인했습니다. 신청자에게 이메일이 발송되었습니다.', 'Approved. The applicant has been emailed.')
+                                                   : L('반려했습니다. 신청자에게 이메일이 발송되었습니다.', 'Declined. The applicant has been emailed.');
+          msg.style.display = 'block';
+        }
+        loadPending();
+      })
+      .withFailureHandler(function (err) {
+        okBtn.disabled = false; noBtn.disabled = false;
+        var msg = document.getElementById('ymApprMsg');
+        if (msg) {
+          msg.textContent = L('처리에 실패했습니다: ', 'Failed: ') + (err && err.message ? err.message : '');
+          msg.style.display = 'block';
+        }
+      })
+      .decideSignup(id, decision, role);
+  }
+
+  /* ---------- 웰컴 메시지 (messages 탭 연동) ---------- */
+  var welcomeCache = null;
+  var welcomeComm = null;
+  var welcomeSeq = 0;
+  var welcomeLoaded = false;
+  try { localStorage.removeItem('ym14-pastor-word'); } catch (e) {}
+  (function () { var s = document.getElementById('pastorVerse'); if (s) s.hidden = true; })();
+
+  function refreshWelcome() {
+    var seq = ++welcomeSeq;
+    google.script.run
+      .withSuccessHandler(function (r) {
+        if (seq !== welcomeSeq) return; // 더 최근 호출이 나가 있으면 그쪽 결과를 따른다
+        welcomeLoaded = true;
+        welcomeCache = r || { content: '' };
+        renderWelcomeSlot();
+      })
+      .withFailureHandler(function () {
+        if (seq !== welcomeSeq) return;
+        // 실패는 최종 상태로 굳히지 않는다: welcomeLoaded를 올리지 않아
+        // 로드 완료·뷰 재진입 같은 다음 기회에 다시 불러오게 한다.
+        welcomeCache = { content: '' };
+        renderWelcomeSlot();
+      })
+      .getWelcomeMessage(BOOT.community || '');
+  }
+  function renderWelcomeSlot() {
+    var slot = document.getElementById('pastorVerse');
+    var txt = document.getElementById('pastorVerseText');
+    if (!slot || !txt) return;
+    if (!welcomeCache || !welcomeCache.content) { slot.hidden = true; return; }
+    txt.textContent = welcomeCache.content;
+    var who = slot.querySelector('.verse-who');
+    if (who) {
+      var koLabel, enLabel;
+      if (welcomeCache.source === 'all') { koLabel = '목양사역원'; enLabel = 'Pastoral Ministry Team'; }
+      else if (welcomeCache.author_name) { koLabel = welcomeCache.author_name + ' 담당자'; enLabel = welcomeCache.author_name; }
+      else { koLabel = '담당자'; enLabel = 'Your pastor'; }
+      who.textContent = en() ? enLabel : koLabel;
+      who.setAttribute('data-ko', koLabel);
+      who.setAttribute('data-en', enLabel);
+    }
+    slot.hidden = false;
+  }
+  // index.html의 로컬 저장 시범 함수를 시트 연동으로 교체
+  renderPastorWord = function () { renderWelcomeSlot(); };
+
+  function setupWelcomeEditor() {
+    var ta = document.getElementById('pastorMsg');
+    if (!ta) return;
+    if (BOOT.role === 'admin') {
+      // 관리자용 대상 선택(전체 공용 ALL/훈련부/8B/8A): 목사님 한마디 카드 상단에 둔다.
+      // 재진입 시 중복 삽입을 막기 위해 이미 있으면 그 값을 이어 쓴다.
+      var sel = document.getElementById('ymWelcomeComm');
+      if (!sel) {
+        sel = document.createElement('select');
+        sel.className = 'ym-comm-select'; sel.id = 'ymWelcomeComm';
+        sel.setAttribute('aria-label', '메시지 대상 공동체');
+        [['ALL', '전체 공용 (기본 메시지)'], ['훈련부', '훈련부'], ['8B', '8B 공동체'], ['8A', '8A 공동체']].forEach(function (pair) {
+          var op = document.createElement('option');
+          op.value = pair[0]; op.textContent = pair[1];
+          sel.appendChild(op);
+        });
+        sel.value = 'ALL';
+        sel.addEventListener('change', function () { welcomeComm = sel.value; loadWelcomeForEdit(); });
+        ta.parentNode.insertBefore(sel, ta);
+      }
+      welcomeComm = sel.value || 'ALL';
+    } else {
+      welcomeComm = BOOT.community || '';
+    }
+    sendPastorWord = function (btn) {
+      if (pastorViewAs) return;
+      var ta2 = document.getElementById('pastorMsg');
+      var st = document.getElementById('pastorSendStatus');
+      if (!ta2 || !st) return;
+      var text = ta2.value.replace(/^\s+|\s+$/g, '');
+      if (!text) {
+        st.hidden = false; st.classList.add('warn');
+        st.textContent = L('보낼 한마디를 먼저 입력해 주세요.', 'Please write a message first.');
+        ta2.focus(); return;
+      }
+      st.classList.remove('warn');
+      btn.disabled = true;
+      var oldLabel = L('순장 홈에 보내기', 'Send to Leader Home');
+      btn.textContent = L('보내는 중…', 'Sending…');
+      google.script.run
+        .withSuccessHandler(function () {
+          btn.disabled = false;
+          btn.textContent = L('✓ 순장 홈에 보냄', '✓ Sent to Leader Home');
+          st.hidden = false;
+          st.textContent = L('저장했습니다. 순장 홈 “오늘의 한 줄”에 이번 주 메시지로 표시됩니다.', 'Saved. It now appears as this week’s line on Leader Home.');
+          refreshWelcome();
+        })
+        .withFailureHandler(function (err) {
+          btn.disabled = false; btn.textContent = oldLabel;
+          st.hidden = false; st.classList.add('warn');
+          st.textContent = L('저장에 실패했습니다: ', 'Failed to save: ') + (err && err.message ? err.message : '');
+        })
+        .saveWelcomeMessage(text, welcomeComm);
+    };
+    clearPastorWord = function () {
+      if (pastorViewAs) return;
+      var st = document.getElementById('pastorSendStatus');
+      google.script.run
+        .withSuccessHandler(function () {
+          var ta3 = document.getElementById('pastorMsg'); if (ta3) ta3.value = '';
+          var btn = document.getElementById('pastorSendBtn');
+          if (btn) { btn.disabled = false; btn.textContent = L('순장 홈에 보내기', 'Send to Leader Home'); }
+          if (st) {
+            st.hidden = false; st.classList.remove('warn');
+            st.textContent = L('지웠습니다 · 순장 홈 표시가 갱신됩니다.', 'Deleted · Leader Home display updated.');
+          }
+          refreshWelcome();
+        })
+        .withFailureHandler(function (err) {
+          if (st) {
+            st.hidden = false; st.classList.add('warn');
+            st.textContent = L('삭제에 실패했습니다: ', 'Failed to delete: ') + (err && err.message ? err.message : '');
+          }
+        })
+        .saveWelcomeMessage('', welcomeComm);
+    };
+    resetPastorSend = function () {
+      var btn = document.getElementById('pastorSendBtn');
+      if (btn) { btn.disabled = false; btn.textContent = L('순장 홈에 보내기', 'Send to Leader Home'); }
+      var st = document.getElementById('pastorSendStatus');
+      if (st) { st.hidden = true; st.textContent = ''; }
+    };
+    loadWelcomeForEdit();
+  }
+  var welcomeEditSeq = 0;
+  function loadWelcomeForEdit() {
+    var ta = document.getElementById('pastorMsg');
+    if (!ta || !welcomeComm) return;
+    var comm = welcomeComm;
+    var seq = ++welcomeEditSeq;
+    ta.setAttribute('placeholder', L('이번 주 순장들에게 전할 한 줄을 적어 주세요.', 'Write this week’s line for the leaders.'));
+    google.script.run
+      .withSuccessHandler(function (r) {
+        // 대상을 바꾼 뒤에 도착한 이전 대상의 (느린) 응답이 입력칸을 덮지 않게 한다.
+        if (seq !== welcomeEditSeq || comm !== welcomeComm) return;
+        ta.value = (r && r.content) ? r.content : '';
+        var st = document.getElementById('pastorSendStatus');
+        if (st && r && r.content) {
+          st.hidden = false; st.classList.remove('warn');
+          st.textContent = L('이번 주 메시지가 저장되어 있습니다 (' + (r.updated_at || '') + '). 고쳐서 다시 보내면 갱신됩니다.',
+                             'This week’s message is saved (' + (r.updated_at || '') + '). Edit and send again to update it.');
+        } else if (st) { st.hidden = true; st.textContent = ''; }
+      })
+      .withFailureHandler(function () {})
+      .getWelcomeForEdit(comm);
+  }
+
+  /* ---------- 순장: 관리자에게 쪽지 ---------- */
+  var myNotesCache = null;
+  function setupMyNotes() {
+    var view = document.getElementById('view-leader');
+    if (!view) return;
+    var card = document.createElement('article');
+    card.className = 'card ym-appr-card'; card.id = 'ymNoteCard';
+    card.innerHTML =
+      '<div class="card-h"><div><h3>✉️ <span id="ymNoteTitle"></span></h3><p id="ymNoteDesc"></p></div></div>' +
+      '<div class="ym-note-body">' +
+        '<textarea class="ym-note-ta" id="ymNoteInput" maxlength="2000"></textarea>' +
+        '<div class="ym-note-send"><button type="button" class="ym-appr-btn ok" id="ymNoteSend"></button></div>' +
+      '</div>' +
+      '<div class="ym-appr-msg" id="ymNoteMsg"></div>' +
+      '<div id="ymMyNotes"></div>';
+    var verse = document.getElementById('pastorVerse');
+    if (verse && verse.parentNode === view) view.insertBefore(card, verse.nextSibling);
+    else view.insertBefore(card, view.children[2] || null);
+    renderNoteTexts();
+    document.getElementById('ymNoteSend').addEventListener('click', sendNote);
+    loadMyNotes();
+  }
+  function renderNoteTexts() {
+    var t = document.getElementById('ymNoteTitle');
+    if (t) t.textContent = L('관리자에게 쪽지', 'Note to the admins');
+    var d = document.getElementById('ymNoteDesc');
+    if (d) d.textContent = L('목양사역원 관리자에게만 갑니다. 답장은 이 카드와 이메일로 함께 도착합니다.',
+                             'Goes only to the Pastoral Ministry admins. Replies arrive here and by email.');
+    var ta = document.getElementById('ymNoteInput');
+    if (ta) ta.setAttribute('placeholder', L('궁금한 점이나 도움이 필요한 일을 적어 주세요.', 'Write a question or anything you need help with.'));
+    var b = document.getElementById('ymNoteSend');
+    if (b && !b.disabled) b.textContent = L('쪽지 보내기', 'Send note');
+    renderMyNotes();
+  }
+  function sendNote() {
+    var ta = document.getElementById('ymNoteInput');
+    var btn = document.getElementById('ymNoteSend');
+    var msg = document.getElementById('ymNoteMsg');
+    if (!ta || !btn) return;
+    var text = ta.value.replace(/^\s+|\s+$/g, '');
+    if (!text) {
+      if (msg) { msg.textContent = L('쪽지 내용을 먼저 입력해 주세요.', 'Please write your note first.'); msg.style.display = 'block'; }
+      ta.focus(); return;
+    }
+    btn.disabled = true; btn.textContent = L('보내는 중…', 'Sending…');
+    google.script.run
+      .withSuccessHandler(function () {
+        btn.disabled = false; btn.textContent = L('쪽지 보내기', 'Send note');
+        ta.value = '';
+        if (msg) { msg.textContent = L('쪽지를 보냈습니다. 관리자에게 알림 메일이 갔습니다.', 'Sent. The admins have been notified by email.'); msg.style.display = 'block'; }
+        loadMyNotes();
+      })
+      .withFailureHandler(function (err) {
+        btn.disabled = false; btn.textContent = L('쪽지 보내기', 'Send note');
+        if (msg) { msg.textContent = L('전송에 실패했습니다: ', 'Failed to send: ') + (err && err.message ? err.message : ''); msg.style.display = 'block'; }
+      })
+      .submitNote(text);
+  }
+  function loadMyNotes() {
+    google.script.run
+      .withSuccessHandler(function (rows) { myNotesCache = rows || []; renderMyNotes(); })
+      .withFailureHandler(function () { myNotesCache = []; renderMyNotes(); })
+      .getMyNotes();
+  }
+  function renderMyNotes() {
+    var box = document.getElementById('ymMyNotes');
+    if (!box) return;
+    box.innerHTML = '';
+    if (myNotesCache === null) return;
+    if (!myNotesCache.length) {
+      var e = document.createElement('div');
+      e.className = 'ym-appr-empty';
+      e.textContent = L('아직 보낸 쪽지가 없습니다.', 'You have not sent any notes yet.');
+      box.appendChild(e);
+      return;
+    }
+    myNotesCache.forEach(function (n) {
+      var item = document.createElement('div'); item.className = 'ym-note-item';
+      var meta = document.createElement('div'); meta.className = 'ym-note-meta';
+      meta.textContent = n.created_at || '';
+      var chip = document.createElement('span');
+      chip.className = 'ym-chip ' + (n.status === 'open' ? 'open' : 'done');
+      chip.textContent = n.status === 'open' ? L('답장 대기', 'Waiting') : L('답장 완료', 'Answered');
+      meta.appendChild(chip);
+      var body = document.createElement('div'); body.className = 'ym-note-content';
+      body.textContent = n.content;
+      item.appendChild(meta); item.appendChild(body);
+      if (n.reply) {
+        var rb = document.createElement('div'); rb.className = 'ym-note-replybox';
+        rb.textContent = (n.reply_by_name ? n.reply_by_name + ' · ' : '') + (n.replied_at || '') + '\n' + n.reply;
+        item.appendChild(rb);
+      }
+      box.appendChild(item);
+    });
+  }
+
+  /* ---------- 관리자: 쪽지 목록·답장 ---------- */
+  var adminNotesCache = null;
+  function setupAdminNotes() {
+    var view = document.getElementById('view-pastoral');
+    var board = view ? view.querySelector('[data-board="pastoral"]') : null;
+    if (!view || !board) return;
+    var card = document.createElement('article');
+    card.className = 'card ym-appr-card'; card.id = 'ymAdminNotesCard';
+    card.innerHTML =
+      '<div class="card-h"><div><h3>✉️ <span id="ymAdminNotesTitle"></span> <span id="ymAdminNotesCount" style="font-size:13px;color:var(--muted)"></span></h3>' +
+      '<p id="ymAdminNotesDesc"></p></div></div>' +
+      '<div class="ym-appr-msg" id="ymAdminNotesMsg"></div>' +
+      '<div id="ymAdminNotesList"></div>';
+    board.parentNode.insertBefore(card, board);
+    renderAdminNotesTexts();
+    loadAdminNotes();
+  }
+  function renderAdminNotesTexts() {
+    var t = document.getElementById('ymAdminNotesTitle');
+    if (t) t.textContent = L('쪽지', 'Notes');
+    var d = document.getElementById('ymAdminNotesDesc');
+    if (d) d.textContent = L('순장이 보낸 쪽지입니다. 답장하면 여기에 저장되고 보낸 순장에게 이메일로도 갑니다.',
+                             'Notes from leaders. Replies are saved here and also emailed to the leader.');
+    renderAdminNotesList();
+  }
+  function loadAdminNotes() {
+    var list = document.getElementById('ymAdminNotesList');
+    if (list) list.innerHTML = '<div class="ym-appr-empty">' + L('불러오는 중…', 'Loading…') + '</div>';
+    google.script.run
+      .withSuccessHandler(function (rows) { adminNotesCache = rows || []; renderAdminNotesList(); })
+      .withFailureHandler(function () {
+        var l = document.getElementById('ymAdminNotesList');
+        if (l) l.innerHTML = '<div class="ym-appr-empty">' + L('목록을 불러오지 못했습니다.', 'Failed to load the list.') + '</div>';
+      })
+      .getNotesForAdmin();
+  }
+  function renderAdminNotesList() {
+    var list = document.getElementById('ymAdminNotesList');
+    if (!list) return;
+    var openCount = 0;
+    (adminNotesCache || []).forEach(function (n) { if (n.status === 'open') openCount++; });
+    var cnt = document.getElementById('ymAdminNotesCount');
+    if (cnt) cnt.textContent = openCount ? L('(미답장 ' + openCount + '건)', '(' + openCount + ' unanswered)') : '';
+    list.innerHTML = '';
+    if (adminNotesCache === null) return;
+    if (!adminNotesCache.length) {
+      var e = document.createElement('div');
+      e.className = 'ym-appr-empty';
+      e.textContent = L('받은 쪽지가 없습니다.', 'No notes received.');
+      list.appendChild(e);
+      return;
+    }
+    adminNotesCache.forEach(function (n) {
+      var item = document.createElement('div'); item.className = 'ym-note-item';
+      var meta = document.createElement('div'); meta.className = 'ym-note-meta';
+      var who = (n.from_name || n.from_email) +
+        (n.community ? ' · ' + n.community + ' 공동체' : '') +
+        (n.group_name ? ' · ' + n.group_name + ' 순' : '');
+      meta.textContent = who + ' · ' + (n.created_at || '');
+      var chip = document.createElement('span');
+      chip.className = 'ym-chip ' + (n.status === 'open' ? 'open' : 'done');
+      chip.textContent = n.status === 'open' ? L('미답장', 'Unanswered') : L('답장 완료', 'Answered');
+      meta.appendChild(chip);
+      var body = document.createElement('div'); body.className = 'ym-note-content';
+      body.textContent = n.content;
+      item.appendChild(meta); item.appendChild(body);
+
+      var ta = document.createElement('textarea');
+      ta.className = 'ym-note-ta'; ta.maxLength = 2000;
+      ta.setAttribute('aria-label', '답장 입력');
+      ta.setAttribute('placeholder', L('답장을 적어 주세요.', 'Write a reply.'));
+      if (n.reply) ta.value = n.reply;
+      var btnRow = document.createElement('div'); btnRow.className = 'ym-note-send';
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'ym-appr-btn ok';
+      btn.textContent = n.reply ? L('답장 다시 보내기', 'Resend reply') : L('답장 보내기', 'Send reply');
+      btn.addEventListener('click', function () { replyToNote(n.id, ta, btn); });
+      btnRow.appendChild(btn);
+      item.appendChild(ta); item.appendChild(btnRow);
+      list.appendChild(item);
+    });
+  }
+  function replyToNote(id, ta, btn) {
+    var msg = document.getElementById('ymAdminNotesMsg');
+    var text = ta.value.replace(/^\s+|\s+$/g, '');
+    if (!text) {
+      if (msg) { msg.textContent = L('답장 내용을 먼저 입력해 주세요.', 'Please write a reply first.'); msg.style.display = 'block'; }
+      ta.focus(); return;
+    }
+    btn.disabled = true; btn.textContent = L('보내는 중…', 'Sending…');
+    google.script.run
+      .withSuccessHandler(function () {
+        if (msg) { msg.textContent = L('답장을 저장하고 순장에게 이메일로 보냈습니다.', 'Reply saved and emailed to the leader.'); msg.style.display = 'block'; }
+        loadAdminNotes();
+      })
+      .withFailureHandler(function (err) {
+        btn.disabled = false;
+        btn.textContent = L('답장 보내기', 'Send reply');
+        if (msg) { msg.textContent = L('답장에 실패했습니다: ', 'Failed to reply: ') + (err && err.message ? err.message : ''); msg.style.display = 'block'; }
+      })
+      .replyNote(id, text);
+  }
+
+  /* ---------- 관리자: 백업 ---------- */
+  var backupStatusCache = null;
+  function setupBackupCard() {
+    var view = document.getElementById('view-pastoral');
+    var board = view ? view.querySelector('[data-board="pastoral"]') : null;
+    if (!view || !board) return;
+    var card = document.createElement('article');
+    card.className = 'card ym-appr-card'; card.id = 'ymBackupCard';
+    card.innerHTML =
+      '<div class="card-h"><div><h3>💾 <span id="ymBackupTitle"></span></h3><p id="ymBackupDesc"></p></div></div>' +
+      '<div class="ym-note-body">' +
+        '<div class="ym-backup-status" id="ymBackupStatus"></div>' +
+        '<div class="ym-btn-row">' +
+          '<button type="button" class="ym-appr-btn ok" id="ymBackupEnable"></button>' +
+          '<button type="button" class="ym-appr-btn sub" id="ymBackupRun"></button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ym-appr-msg" id="ymBackupMsg"></div>';
+    board.parentNode.insertBefore(card, board);
+    renderBackupTexts();
+    document.getElementById('ymBackupEnable').addEventListener('click', enableBackupUi);
+    document.getElementById('ymBackupRun').addEventListener('click', runBackupUi);
+    loadBackupStatus();
+  }
+  function renderBackupTexts() {
+    var t = document.getElementById('ymBackupTitle');
+    if (t) t.textContent = L('백업', 'Backup');
+    var d = document.getElementById('ymBackupDesc');
+    if (d) d.textContent = L('운영 시트를 홈 베이스의 백업 폴더에 복사합니다. 자동 백업은 매일 1회, 데이터가 바뀐 날만 복사하고, 실패하면 관리자에게 이메일로 알립니다.',
+                             'Copies the data sheet into the home-base backup folder. Runs once a day, only on days the data changed; failures are emailed to the admins.');
+    var eb = document.getElementById('ymBackupEnable');
+    if (eb && !eb.disabled) eb.textContent = L('백업 켜기', 'Turn on backup');
+    var rb = document.getElementById('ymBackupRun');
+    if (rb && !rb.disabled) rb.textContent = L('지금 백업 실행', 'Run backup now');
+    renderBackupStatus();
+  }
+  function loadBackupStatus() {
+    google.script.run
+      .withSuccessHandler(function (s) { backupStatusCache = s || null; renderBackupStatus(); })
+      .withFailureHandler(function () { backupStatusCache = null; renderBackupStatus(); })
+      .getBackupStatus();
+  }
+  function renderBackupStatus() {
+    var box = document.getElementById('ymBackupStatus');
+    if (!box) return;
+    var eb = document.getElementById('ymBackupEnable');
+    if (!backupStatusCache) {
+      box.textContent = L('상태를 불러오지 못했습니다.', 'Could not load the status.');
+      return;
+    }
+    var lines = [];
+    lines.push(L('자동 백업: ', 'Automatic backup: ') + (backupStatusCache.trigger_active ? L('켜짐 (매일 1회)', 'On (daily)') : L('꺼짐', 'Off')));
+    if (backupStatusCache.last_backed_at) {
+      lines.push(L('마지막 백업: ', 'Last backup: ') + backupStatusCache.last_backed_at +
+                 (backupStatusCache.last_result === 'failed' ? L(' (실패)', ' (failed)') : ''));
+    } else {
+      lines.push(L('아직 백업 기록이 없습니다.', 'No backups yet.'));
+    }
+    box.innerHTML = '';
+    lines.forEach(function (line, i) {
+      if (i) box.appendChild(document.createElement('br'));
+      box.appendChild(document.createTextNode(line));
+    });
+    if (eb && backupStatusCache.trigger_active) {
+      eb.disabled = true;
+      eb.textContent = L('✓ 자동 백업 켜짐', '✓ Backup on');
+    }
+  }
+  function enableBackupUi() {
+    var btn = document.getElementById('ymBackupEnable');
+    var msg = document.getElementById('ymBackupMsg');
+    btn.disabled = true; btn.textContent = L('켜는 중…', 'Turning on…');
+    google.script.run
+      .withSuccessHandler(function (s) {
+        backupStatusCache = s || null;
+        btn.disabled = false;
+        renderBackupTexts();
+        if (msg) { msg.textContent = L('자동 백업을 켰습니다. 이 관리자 계정으로 매일 1회 실행됩니다.', 'Automatic backup is on. It runs daily under this admin account.'); msg.style.display = 'block'; }
+      })
+      .withFailureHandler(function (err) {
+        btn.disabled = false; btn.textContent = L('백업 켜기', 'Turn on backup');
+        if (msg) { msg.textContent = L('백업 켜기에 실패했습니다: ', 'Failed to turn on: ') + (err && err.message ? err.message : ''); msg.style.display = 'block'; }
+      })
+      .enableBackup();
+  }
+  function runBackupUi() {
+    var btn = document.getElementById('ymBackupRun');
+    var msg = document.getElementById('ymBackupMsg');
+    btn.disabled = true; btn.textContent = L('백업 중…', 'Backing up…');
+    google.script.run
+      .withSuccessHandler(function (r) {
+        btn.disabled = false; btn.textContent = L('지금 백업 실행', 'Run backup now');
+        if (r && r.status) backupStatusCache = r.status;
+        renderBackupStatus();
+        if (msg) { msg.textContent = L('백업이 완료되었습니다.', 'Backup completed.'); msg.style.display = 'block'; }
+      })
+      .withFailureHandler(function (err) {
+        btn.disabled = false; btn.textContent = L('지금 백업 실행', 'Run backup now');
+        if (msg) { msg.textContent = L('백업에 실패했습니다: ', 'Backup failed: ') + (err && err.message ? err.message : ''); msg.style.display = 'block'; }
+        loadBackupStatus();
+      })
+      .runBackupNow();
+  }
+
+  /* ---------- 사역원 뷰 카드 확장안 (2026-11-08) ----------
+     휴직 현황판·복귀 챙김·장기 휴직 안부·이번 달 챙길 분들·장소/시간대 분포는
+     서버(getMinistryInsights)가 돌려준 가입 명단 실데이터로만 그린다. 데이터가
+     없으면 지어내지 않고 빈 상태를 표시한다. 지역 분포·공동체 균형표는 공식
+     공동체 안내(COMM_DATA)와 가입 명단을 함께 쓴다. 휴직 사유는 표시하지 않는다. */
+  var insightsCache = null;
+
+  function insEsc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function ymIdx(ym) {
+    var m = /^(\d{4})-(\d{2})/.exec(String(ym || ''));
+    return m ? (+m[1]) * 12 + (+m[2] - 1) : null;
+  }
+  function ymLabel(ym) {
+    var m = /^(\d{4})-(\d{2})/.exec(String(ym || ''));
+    if (!m) return String(ym || '');
+    return en() ? (m[1] + '-' + m[2]) : (m[1] + '년 ' + (+m[2]) + '월');
+  }
+  function insRow(b, s) {
+    return '<div class="hrow"><b>' + insEsc(b) + '</b><span>' + insEsc(s) + '</span></div>';
+  }
+  function insEmpty(id, bKo, bEn, sKo, sEn) {
+    var el = document.getElementById(id);
+    if (el) el.innerHTML = insRow(L(bKo, bEn), L(sKo, sEn));
+  }
+  function insSet(id, rows, emptyArgs) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (!rows.length) { insEmpty(id, emptyArgs[0], emptyArgs[1], emptyArgs[2], emptyArgs[3]); return; }
+    el.innerHTML = rows.join('');
+  }
+  function openBreakOf(m) {
+    var open = null;
+    (m.breaks || []).forEach(function (b) { if (b.end_ym === '진행 중') open = b; });
+    return open;
+  }
+  function lastClosedBreakOf(m) {
+    var best = null;
+    (m.breaks || []).forEach(function (b) {
+      if (b.end_ym && b.end_ym !== '진행 중' && /^\d{4}-\d{2}$/.test(b.end_ym)) {
+        if (!best || b.end_ym > best.end_ym) best = b;
+      }
+    });
+    return best;
+  }
+
+  function renderInsights() {
+    if (!insightsCache) return;
+    var members = insightsCache.members || [];
+    var now = new Date();
+    var todayYm = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2);
+    var curIdx = ymIdx(todayYm);
+    var failArgs = ['불러오지 못했습니다', 'Could not load', '잠시 후 다시 확인해 주세요.', 'Please check again shortly.'];
+    if (insightsCache.failed) {
+      ['insLeaveBoard', 'insReturnCare', 'insLongLeave', 'insPlaceDist', 'insMonthCare', 'insTimeDist']
+        .forEach(function (id) { insEmpty(id, failArgs[0], failArgs[1], failArgs[2], failArgs[3]); });
+      renderCommBalance();
+      return;
+    }
+
+    /* 휴직 현황판: 휴직 중 명단 · 쉰 기간 · 복귀 예정 · 예정 경과 시 확인 대상 */
+    var leaveRows = [];
+    members.filter(function (m) { return m.serving_status === '휴직 중'; }).forEach(function (m) {
+      var ob = openBreakOf(m);
+      var startYm = ob ? ob.start_ym : '';
+      var dur = (startYm && curIdx != null && ymIdx(startYm) != null) ? (curIdx - ymIdx(startYm)) : null;
+      var parts = [];
+      if (m.group_name) parts.push(m.group_name);
+      if (m.community) parts.push(m.community);
+      if (startYm) parts.push(L(ymLabel(startYm) + '부터 휴직', 'on leave since ' + ymLabel(startYm)));
+      if (dur != null) parts.push(L(dur + '개월째', dur + ' mo'));
+      if (m.return_plan === '있음' && m.return_ym) {
+        var overdue = ymIdx(m.return_ym) != null && ymIdx(m.return_ym) < curIdx;
+        parts.push(L('복귀 예정 ' + ymLabel(m.return_ym), 'return planned ' + ymLabel(m.return_ym)));
+        if (overdue) parts.push(L('⚠ 복귀 예정 경과 — 확인 대상', '⚠ return date passed — check in'));
+      } else if (m.return_plan === '미정') {
+        parts.push(L('복귀 예정 미정', 'return not yet decided'));
+      }
+      leaveRows.push(insRow((m.name || '') + L(' 순장', ''), parts.join(' · ')));
+    });
+    insSet('insLeaveBoard', leaveRows,
+      ['현재 휴직 중인 순장이 없습니다', 'No leader is currently on leave',
+       '가입 명단에 휴직 상태가 기록되면 여기에 표시됩니다.', 'Leaders recorded as on leave in the signup roster appear here.']);
+
+    /* 복귀 챙김: 복귀 예정 30일 이내(연월 단위 겹침) + 복귀 후 3개월 이내 */
+    var retRows = [];
+    var in30 = new Date(now.getTime() + 30 * 86400000);
+    members.forEach(function (m) {
+      if (m.serving_status === '휴직 중' && m.return_plan === '있음' && /^\d{4}-\d{2}$/.test(m.return_ym || '')) {
+        var rp = m.return_ym.split('-');
+        var mStart = new Date(+rp[0], +rp[1] - 1, 1);
+        var mEnd = new Date(+rp[0], +rp[1], 0);
+        if (mStart <= in30 && mEnd >= now) {
+          retRows.push({ k: m.return_ym, html: insRow((m.name || '') + L(' 순장', ''),
+            L('복귀 예정 ' + ymLabel(m.return_ym), 'return planned ' + ymLabel(m.return_ym)) +
+            (m.group_name ? ' · ' + m.group_name : '') + (m.community ? ' · ' + m.community : '')) });
+        }
+      }
+      if (m.serving_status === '활동 중') {
+        var cb = lastClosedBreakOf(m);
+        if (cb && ymIdx(cb.end_ym) != null && curIdx != null) {
+          var since = curIdx - ymIdx(cb.end_ym);
+          if (since >= 0 && since <= 3) {
+            retRows.push({ k: cb.end_ym, html: insRow((m.name || '') + L(' 순장', ''),
+              L('복귀 ' + since + '개월 차 (복귀 ' + ymLabel(cb.end_ym) + ')', since + ' mo since return (' + ymLabel(cb.end_ym) + ')') +
+              (m.group_name ? ' · ' + m.group_name : '') + (m.community ? ' · ' + m.community : '')) });
+          }
+        }
+      }
+    });
+    retRows.sort(function (a, b) { return a.k < b.k ? -1 : (a.k > b.k ? 1 : 0); });
+    insSet('insReturnCare', retRows.map(function (r) { return r.html; }),
+      ['지금 챙길 복귀 일정이 없습니다', 'No returns to look after right now',
+       '복귀 예정이나 최근 복귀가 기록되면 여기에 표시됩니다.', 'Upcoming or recent returns appear here once recorded.']);
+
+    /* 장기 휴직 안부: 열린 휴직 6개월 이상. 안부 연락 여부만 함께 표시한다 */
+    var longRows = [];
+    members.filter(function (m) { return m.serving_status === '휴직 중'; }).forEach(function (m) {
+      var ob = openBreakOf(m);
+      if (!ob || ymIdx(ob.start_ym) == null || curIdx == null) return;
+      var dur = curIdx - ymIdx(ob.start_ym);
+      if (dur < 6) return;
+      var contact = m.contact_ok === '예' ? L('안부 연락 가능', 'open to check-in contact')
+        : (m.contact_ok === '아니요' ? L('안부 연락 원하지 않음', 'prefers no check-in contact')
+        : L('안부 연락 여부 미확인', 'check-in preference not recorded'));
+      longRows.push(insRow((m.name || '') + L(' 순장', ''),
+        ymLabel(ob.start_ym) + L('부터 휴직 · ', ' on leave · ') + dur + L('개월째 · ', ' mo · ') + contact +
+        (m.group_name ? ' · ' + m.group_name : '') + (m.community ? ' · ' + m.community : '')));
+    });
+    insSet('insLongLeave', longRows,
+      ['6개월 이상 휴직 중인 분이 없습니다', 'No one has been on leave for 6 months or more',
+       '장기 휴직이 기록되면 안부 연락용으로 여기에 표시됩니다.', 'Long-term leaves appear here for check-in calls once recorded.']);
+
+    /* 이번 달 챙길 분들: 복귀 예정 · 섬김 시작 기념 · 제자훈련 3년 기한 (날짜순) */
+    var monthRows = [];
+    members.forEach(function (m) {
+      if (m.serving_status === '휴직 중' && m.return_plan === '있음' && m.return_ym === todayYm) {
+        monthRows.push({ k: todayYm + '-1', html: insRow(ymLabel(todayYm),
+          L('복귀 예정 · ', 'Return planned · ') + (m.name || '') + L(' 순장', '') +
+          (m.group_name ? ' · ' + m.group_name : '') + (m.community ? ' · ' + m.community : '')) });
+      }
+      var sm = /^(\d{4})-(\d{2})/.exec(m.service_start || '');
+      if (sm) {
+        var startYm = sm[1] + '-' + sm[2];
+        var years = now.getFullYear() - (+sm[1]);
+        if (sm[2] === todayYm.slice(5) && years >= 1) {
+          monthRows.push({ k: todayYm + '-2', html: insRow(ymLabel(todayYm),
+            L('섬김 ' + years + '주년 · ', years + '-year serving anniversary · ') + (m.name || '') + L(' 순장', '') +
+            L(' (시작 ', ' (since ') + ymLabel(startYm) + ')' +
+            (m.community ? ' · ' + m.community : '')) });
+        }
+        var dlIdx = ymIdx(startYm) != null ? ymIdx(startYm) + 36 : null;
+        if (dlIdx != null && dlIdx === curIdx && m.training_status && m.training_status !== '수료') {
+          monthRows.push({ k: todayYm + '-3', html: insRow(ymLabel(todayYm),
+            L('제자훈련 3년 기한 · ', 'Discipleship-training 3-year deadline · ') + (m.name || '') + L(' 순장', '') +
+            ' (' + m.training_status + ')' + (m.community ? ' · ' + m.community : '')) });
+        }
+      }
+    });
+    monthRows.sort(function (a, b) { return a.k < b.k ? -1 : (a.k > b.k ? 1 : 0); });
+    insSet('insMonthCare', monthRows.map(function (r) { return r.html; }),
+      ['이번 달에 챙길 일정이 없습니다', 'Nothing to check on this month',
+       '복귀 예정·기념일·기한이 이번 달에 있으면 날짜순으로 표시됩니다.', 'Returns, anniversaries, and deadlines falling this month appear here in date order.']);
+
+    /* 장소 유형 분포: 활동 중 순의 주차별 패턴(집·교회·순회·온라인) 집계 */
+    var placeTypes = ['교회', '집', '온라인', '순회'];
+    var placeGroups = {}, placeSlots = {};
+    placeTypes.forEach(function (t) { placeGroups[t] = {}; placeSlots[t] = 0; });
+    var activeCount = 0;
+    members.filter(function (m) { return m.serving_status === '활동 중'; }).forEach(function (m) {
+      activeCount++;
+      var pat = null;
+      try { pat = m.meeting_pattern ? JSON.parse(m.meeting_pattern) : null; } catch (e) { pat = null; }
+      if (!pat) return;
+      Object.keys(pat).forEach(function (wk) {
+        var t = pat[wk];
+        if (placeGroups[t]) { placeGroups[t][m.id] = true; placeSlots[t]++; }
+      });
+    });
+    var placeRows = [];
+    placeTypes.forEach(function (t) {
+      var n = Object.keys(placeGroups[t]).length;
+      if (!n) return;
+      placeRows.push(insRow(t, L(n + '개 순 · 주차 지정 ' + placeSlots[t] + '건', n + ' groups · ' + placeSlots[t] + ' weekly slots')));
+    });
+    if (placeRows.length) {
+      placeRows.push(insRow(L('집계 기준', 'Basis'), L('활동 중 ' + activeCount + '개 순의 주차별 패턴', 'weekly patterns of ' + activeCount + ' active groups')));
+    }
+    insSet('insPlaceDist', placeRows,
+      ['아직 집계할 모임 방식 기록이 없습니다', 'No meeting-format records yet',
+       '활동 중인 순장이 가입하면 장소·방식 분포가 표시됩니다.', 'The place and format distribution appears once active leaders sign up.']);
+
+    /* 시간대 분포: 활동 중 순의 요일 · 시간대(오전/오후/저녁) 집계 */
+    var dayOrder = ['월', '화', '수', '목', '금', '토', '일', '미정'];
+    var buckets = {};
+    members.filter(function (m) { return m.serving_status === '활동 중' && m.meeting_day; }).forEach(function (m) {
+      var slot = L('시간 미정', 'time not set');
+      var tm = /^(\d{1,2}):/.exec(m.meeting_time || '');
+      if (tm) {
+        var h = +tm[1];
+        slot = h < 12 ? L('오전', 'morning') : (h < 18 ? L('오후', 'afternoon') : L('저녁', 'evening'));
+      }
+      var key = m.meeting_day + '|' + slot;
+      buckets[key] = (buckets[key] || 0) + 1;
+    });
+    var timeRows = Object.keys(buckets).sort(function (a, b) {
+      var da = dayOrder.indexOf(a.split('|')[0]), db = dayOrder.indexOf(b.split('|')[0]);
+      return (da - db) || (a < b ? -1 : 1);
+    }).map(function (key) {
+      var parts = key.split('|');
+      return insRow(L(parts[0] + '요일 · ' + parts[1], parts[0] + ' · ' + parts[1]), buckets[key] + L('개 순', ' groups'));
+    });
+    insSet('insTimeDist', timeRows,
+      ['아직 집계할 모임 시간 기록이 없습니다', 'No meeting-time records yet',
+       '활동 중인 순장이 가입하면 요일·시간대 분포가 표시됩니다.', 'The weekday and time-slot distribution appears once active leaders sign up.']);
+
+    renderCommBalance();
+  }
+
+  /* 지역 분포: 공식 공동체 안내의 담당 지역 기준. 겹침은 같은 지명이
+     2개 이상 공동체에 나타날 때만 표시하고, 빈 지역은 지어내지 않는다. */
+  function renderRegionDist() {
+    var el = document.getElementById('insRegionDist');
+    if (!el || typeof COMM_DATA === 'undefined') return;
+    var rows = [], tokenMap = {};
+    Object.keys(COMM_DATA).forEach(function (c) {
+      var cd = COMM_DATA[c];
+      if (!cd || !cd.region) return;
+      rows.push(insRow(c + L(' 공동체', ''), cd.region + ' · ' + L('순 ', 'groups ') + (cd.groups != null ? cd.groups : '—')));
+      cd.region.split(/[·,]/).map(function (t) { return t.replace(/\s*\d{5}\b.*$/, '').trim(); }).filter(Boolean).forEach(function (t) {
+        if (/^(Senior|씨니어)$/i.test(t)) return;
+        if (!tokenMap[t]) tokenMap[t] = [];
+        if (tokenMap[t].indexOf(c) < 0) tokenMap[t].push(c);
+      });
+    });
+    Object.keys(tokenMap).forEach(function (t) {
+      if (tokenMap[t].length >= 2) {
+        rows.push(insRow(L('겹치는 지역', 'Shared area'), t + ' — ' + tokenMap[t].join(' · ')));
+      }
+    });
+    insSet('insRegionDist', rows,
+      ['지역 정보를 불러오지 못했습니다', 'Region data unavailable',
+       '앱에서 열면 지역별로 묶어 보여줍니다.', 'Open in the app to see communities grouped by area.']);
+  }
+
+  /* 공동체 균형표: 순 개수·순장 미정은 공식 명단 기준, 경력 분포는
+     가입 명단(service_start) 기준임을 행마다 구분해 표시한다. */
+  function renderCommBalance() {
+    var el = document.getElementById('insCommBalance');
+    if (!el || typeof COMM_DATA === 'undefined') return;
+    var members = insightsCache && !insightsCache.failed ? (insightsCache.members || []) : [];
+    var nowY = new Date().getFullYear();
+    var rows = [];
+    var seen = {};
+    Object.keys(COMM_DATA).forEach(function (c) {
+      var cd = COMM_DATA[c];
+      if (!cd) return;
+      seen[c] = true;
+      var parts = [];
+      if (cd.groups != null) parts.push(L('순 ' + cd.groups + '개', cd.groups + ' groups'));
+      var undecided = 0;
+      (cd.rosterList || []).forEach(function (g) { if ((g.d || '').indexOf('(미정)') >= 0) undecided++; });
+      if (undecided) parts.push(L('순장 미정 ' + undecided + '개 순', undecided + ' groups without a decided leader'));
+      var mine = members.filter(function (m) { return m.community === c; });
+      if (mine.length) {
+        var junior = 0, mid = 0, senior = 0;
+        mine.forEach(function (m) {
+          var ym = /^(\d{4})/.exec(m.service_start || '');
+          if (!ym) return;
+          var yrs = nowY - (+ym[1]);
+          if (yrs >= 10) senior++; else if (yrs >= 4) mid++; else junior++;
+        });
+        if (junior + mid + senior) {
+          parts.push(L('가입 순장 경력 — 신규(0-3년) ' + junior + ' · 중간(4-9년) ' + mid + ' · 베테랑(10년+) ' + senior,
+            'signed-up leader tenure — new (0–3y) ' + junior + ' · mid (4–9y) ' + mid + ' · veteran (10y+) ' + senior));
+        }
+      }
+      if (parts.length) rows.push(insRow(c + L(' 공동체', ''), parts.join(' · ')));
+    });
+    members.forEach(function (m) {
+      if (!m.community || seen[m.community]) return;
+      seen[m.community] = true;
+      var n = members.filter(function (x) { return x.community === m.community; }).length;
+      rows.push(insRow(m.community, L('가입 순장 ' + n + '명 (파일럿 내부)', n + ' signed-up leaders (pilot, internal)')));
+    });
+    insSet('insCommBalance', rows,
+      ['균형 정보를 불러오지 못했습니다', 'Balance data unavailable',
+       '앱에서 열면 공동체별로 보여줍니다.', 'Open in the app to see the per-community table.']);
+  }
+
+  function loadMinistryInsights() {
+    if (!document.getElementById('insLeaveBoard')) return;
+    renderRegionDist();
+    renderCommBalance();
+    google.script.run
+      .withSuccessHandler(function (r) { insightsCache = r || { members: [] }; renderInsights(); })
+      .withFailureHandler(function () { insightsCache = { members: [], failed: true }; renderInsights(); })
+      .getMinistryInsights();
+  }
+
+  /* ---------- 소통 기능 초기화 ---------- */
+  refreshWelcome();
+  if (BOOT.role === 'leader') setupMyNotes();
+  if (BOOT.role === 'pastor' || BOOT.role === 'admin') setupWelcomeEditor();
+  if (BOOT.role === 'admin') { setupAdminNotes(); setupBackupCard(); loadMinistryInsights(); }
+
+  /* 웰컴 재시도: 순장 홈은 처음부터 보이는 화면이라 뷰 재진입이 없어, 초기화
+     호출 한 번의 응답이 유실·실패하면 슬롯이 영원히 비어 있게 된다 (담당자
+     미리보기는 탭 클릭 때마다 다시 불러와 살아남는 것과 대조적). 로드 완료
+     시점과 잠시 뒤에도 아직 못 받았으면 다시 불러온다. */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { if (!welcomeLoaded) refreshWelcome(); });
+  }
+  setTimeout(function () { if (!welcomeLoaded) refreshWelcome(); }, 4000);
+
+  /* ---------- 언어 전환 시 동적 문구 갱신 ---------- */
+  if (typeof setLang === 'function') {
+    var prevSetLang = setLang;
+    setLang = function (l) {
+      prevSetLang(l);
+      renderUserBar();
+      renderPreviewBanner();
+      pinPastorHero();
+      renderViewAsBar();
+      pinLeaderHero();
+      renderWelcomeSlot();
+      if (document.getElementById('ymApprovalCard')) renderApprovalTexts();
+      renderProfileTexts();
+      if (document.getElementById('ymNoteCard')) renderNoteTexts();
+      if (document.getElementById('ymAdminNotesCard')) renderAdminNotesTexts();
+      if (document.getElementById('ymBackupCard')) renderBackupTexts();
+    };
+  }
+  if (typeof setLang === 'function') {
+    var prevSetLangInsights = setLang;
+    setLang = function (l) { prevSetLangInsights(l); renderInsights(); renderRegionDist(); renderCommBalance(); };
+  }
+
+  /* ---------- 뷰 전환 시 동적 상태 재적용 ---------- */
+  if (typeof showView === 'function') {
+    var prevShowView = showView;
+    showView = function (v) {
+      prevShowView(v);
+      // 순장 홈에 들어올 때마다 웰컴 슬롯을 서버 상태로 다시 그린다.
+      if (v === 'leader') refreshWelcome();
+      // 목사님 뷰에 들어올 때마다 이번 주 저장본을 편집 칸에 다시 불러온다.
+      if (v === 'pastor' && (BOOT.role === 'pastor' || BOOT.role === 'admin')) {
+        if (pastorViewAs) loadWelcomeReadonly(); else loadWelcomeForEdit();
+      }
+      if (BOOT.role === 'pastor') applyPreviewDisabled();
+    };
+  }
+  /* ---------- 본인 정보 수정 (순장 셀프 수정) ----------
+     가입 폼과 같은 항목·분기 규칙으로 본인 행만 고친다. 서버(updateMyProfile)가
+     호출자 본인 확인과 검증을 맡고, 공동체·역할 변경은 재승인 대기로 분리된다. */
+  var PF_HELP_AREAS = ['순원 돌봄', '모임 인도', '보고서·행정', '가정 심방', '기도 지원', '멘토 연결'];
+  var PF_BURDENS = ['여유 있음', '보통', '버거움', '도움이 필요함'];
+  var pfBuilt = false;
+
+  function pfEl(id) { return document.getElementById(id); }
+  function pfChecked(name) {
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+  function pfSetRadio(name, val) {
+    document.querySelectorAll('input[name="' + name + '"]').forEach(function (r) {
+      r.checked = (r.value === val);
+    });
+  }
+  function pfFillYears(sel, allowEmpty, yMax, yMin) {
+    sel.innerHTML = '';
+    if (allowEmpty) {
+      var o = document.createElement('option');
+      o.value = ''; o.textContent = L('연도 선택', 'Year');
+      sel.appendChild(o);
+    }
+    for (var y = (yMax || 2026); y >= (yMin || 1990); y--) {
+      var op = document.createElement('option');
+      op.value = String(y); op.textContent = y + (en() ? '' : '년');
+      sel.appendChild(op);
+    }
+  }
+  function pfFillMonths(sel, allowUnknown) {
+    sel.innerHTML = '';
+    if (allowUnknown) {
+      var o = document.createElement('option');
+      o.value = ''; o.textContent = L('월 모름', 'Unknown');
+      sel.appendChild(o);
+    }
+    for (var m = 1; m <= 12; m++) {
+      var op = document.createElement('option');
+      op.value = (m < 10 ? '0' : '') + m; op.textContent = m + (en() ? '' : '월');
+      sel.appendChild(op);
+    }
+  }
+  function pfFillTimes(sel) {
+    sel.innerHTML = '';
+    var o = document.createElement('option');
+    o.value = ''; o.textContent = L('선택해 주세요', 'Select');
+    sel.appendChild(o);
+    for (var t = 5 * 60; t <= 23 * 60 + 30; t += 30) {
+      var hh = Math.floor(t / 60), mm = t % 60;
+      var v = (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
+      var op = document.createElement('option');
+      op.value = v;
+      if (en()) { var h12 = hh % 12; if (h12 === 0) h12 = 12; op.textContent = h12 + ':' + (mm < 10 ? '0' : '') + mm + ' ' + (hh < 12 ? 'AM' : 'PM'); }
+      else op.textContent = v;
+      sel.appendChild(op);
+    }
+  }
+  function pfSetYM(ySel, mSel, ym) {
+    if (!ym) return;
+    var parts = String(ym).split('-');
+    if (parts[0]) {
+      var has = false;
+      for (var i = 0; i < ySel.options.length; i++) if (ySel.options[i].value === parts[0]) has = true;
+      if (!has) {
+        var op = document.createElement('option');
+        op.value = parts[0]; op.textContent = parts[0] + (en() ? '' : '년');
+        ySel.appendChild(op);
+      }
+      ySel.value = parts[0];
+    }
+    if (parts[1] && mSel) mSel.value = parts[1];
+  }
+
+  function pfBuild() {
+    if (pfBuilt) return;
+    pfBuilt = true;
+    var modal = document.createElement('div');
+    modal.className = 'ym-modal'; modal.id = 'ymProfileModal';
+    var helpChecks = PF_HELP_AREAS.map(function (a) {
+      return '<label><input type="checkbox" class="pf-care-help" value="' + a + '"> ' + a + '</label>';
+    }).join('');
+    var burdenRadios = [''].concat(PF_BURDENS).map(function (b) {
+      return '<label><input type="radio" name="pfBurden" value="' + b + '"> ' + (b || L('선택 안 함', 'Not selected')) + '</label>';
+    }).join('');
+    var weekRows = '';
+    for (var w = 1; w <= 5; w++) {
+      weekRows += '<div class="week-row"><span class="wk">' + w + (en() ? '' : '주차') + '</span>' +
+        '<select id="pfWeek' + w + '"><option value="">' + L('선택 안 함', 'Not selected') + '</option>' +
+        ['집', '교회', '순회', '온라인'].map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select></div>';
+    }
+    modal.innerHTML =
+      '<div class="ym-modal-card ym-pf">' +
+      '<h3>' + L('내 정보 수정', 'Edit my info') + '</h3>' +
+      '<p class="hint">' + L('가입할 때 제출한 내용을 직접 고칠 수 있습니다. 공동체와 역할(겸임) 변경은 관리자 승인 후 반영되고, 그 전까지는 지금 공동체·역할이 유지됩니다.',
+                             'You can edit what you submitted at sign-up. Community and role changes apply after an admin approves them; your current community and role stay in place until then.') + '</p>' +
+      '<div class="ym-pf-pending" id="pfPendingNote"></div>' +
+      '<form id="pfForm" novalidate>' +
+      '<fieldset style="border-top:0;margin-top:0;padding-top:2px"><legend>' + L('기본 정보', 'Basic info') + '</legend>' +
+      '<div class="frow"><label class="lb" for="pfName">' + L('이름 (실명)', 'Name') + ' *</label><input type="text" id="pfName"></div>' +
+      '<div class="frow"><label class="lb" for="pfNameEn">' + L('이름 (영어)', 'Name (English)') + ' *</label><input type="text" id="pfNameEn"></div>' +
+      '<div class="frow"><label class="lb" for="pfCommunity">' + L('소속 공동체', 'Community') + ' *</label>' +
+      '<select id="pfCommunity"><option value="훈련부">' + L('훈련부 (내부 테스트)', 'Training Dept.') + '</option><option value="8B">' + L('제8B 공동체', 'Community 8B') + '</option><option value="8A">' + L('제8A 공동체', 'Community 8A') + '</option></select></div>' +
+      '<div class="frow"><label class="lb">' + L('순장 섬김 시작', 'Started serving') + ' *</label><div class="inline">' +
+      '<select id="pfSvcYear"></select></div></div>' +
+      '</fieldset>' +
+      '<fieldset><legend>' + L('지금 섬김 상태', 'Current status') + ' *</legend><div class="radios">' +
+      '<label><input type="radio" name="pfServing" value="활동 중"> ' + L('활동 중', 'Active') + '</label>' +
+      '<label><input type="radio" name="pfServing" value="휴직 중"> ' + L('휴직 중', 'On leave') + '</label></div>' +
+      '<p class="hint" id="pfServingHint" style="display:none">' + L('아직 선택되지 않았습니다. 지금 섬김 상태를 선택하면 그에 맞는 입력 항목이 열립니다.', 'Not selected yet. Choose your current status and the matching fields will open below.') + '</p></fieldset>' +
+      '<fieldset id="pfGroupRoleBlock" style="display:none"><legend>' + L('순 이름 · 역할 (활동 중)', 'Group · role (active)') + '</legend>' +
+      '<div class="frow"><label class="lb" for="pfGroup">' + L('순 이름', 'Group name') + ' *</label><input type="text" id="pfGroup"></div>' +
+      '<div class="frow"><label class="lb">' + L('역할 (겸임)', 'Role (additional)') + '</label><div class="checks">' +
+      '<label><input type="checkbox" id="pfRoleUnion" value="연합순장"> ' + L('연합순장 겸임', 'Union leader') + '</label>' +
+      '<label><input type="checkbox" id="pfRoleCoord" value="총무"> ' + L('총무 겸임', 'Coordinator') + '</label></div></div>' +
+      '</fieldset>' +
+      '<fieldset><legend>' + L('연락처', 'Contact') + '</legend>' +
+      '<div class="frow"><label class="lb" for="pfPhone">' + L('전화번호', 'Phone') + ' *</label><input type="tel" id="pfPhone">' +
+      '<p class="hint">' + L('사역원 연락용으로만 쓰며 공개하지 않습니다.', 'Used only for ministry contact. Never made public.') + '</p></div></fieldset>' +
+      '<fieldset id="pfActiveBlock"><legend>' + L('정기 순모임 · 사역 부담 (활동 중)', 'Meetings · Burden (active)') + '</legend>' +
+      '<div class="frow"><label class="lb" for="pfMeetDay">' + L('모임 요일', 'Meeting day') + ' *</label>' +
+      '<select id="pfMeetDay"><option value="">' + L('선택해 주세요', 'Select') + '</option>' +
+      ['월', '화', '수', '목', '금', '토', '일', '미정'].map(function (d) { return '<option>' + d + '</option>'; }).join('') + '</select></div>' +
+      '<div class="frow inline"><div><label class="lb" for="pfMeetTime">' + L('시작 시간', 'Start time') + ' *</label><select id="pfMeetTime"></select></div>' +
+      '<div><label class="lb" for="pfMeetCycle">' + L('주기', 'Cycle') + ' *</label>' +
+      '<select id="pfMeetCycle"><option value="">' + L('선택해 주세요', 'Select') + '</option><option>매주</option><option>격주</option><option>월 1회</option></select></div></div>' +
+      '<div class="frow"><label class="lb">' + L('주차별 모임 장소·방식 (선택)', 'Place/format by week (optional)') + '</label>' + weekRows + '</div>' +
+      '<div class="frow"><label class="lb">' + L('지금 사역 부담 (선택)', 'Current burden (optional)') + '</label><div class="radios">' + burdenRadios + '</div></div>' +
+      '</fieldset>' +
+      '<fieldset id="pfLeaveBlock"><legend>' + L('휴직 정보 (휴직 중)', 'Leave info (on leave)') + '</legend>' +
+      '<div class="frow"><label class="lb">' + L('쉬기 시작한 때', 'Leave started') + ' *</label><div class="inline">' +
+      '<select id="pfLeaveYear"></select><select id="pfLeaveMonth"></select></div></div>' +
+      '<div class="frow"><label class="lb">' + L('복귀 예정이 정해져 있나요?', 'Is a return planned?') + ' *</label><div class="radios">' +
+      '<label><input type="radio" name="pfRetPlan" value="있음"> ' + L('있음', 'Yes') + '</label>' +
+      '<label><input type="radio" name="pfRetPlan" value="미정"> ' + L('미정', 'Not yet') + '</label></div></div>' +
+      '<div class="frow" id="pfRetYmRow"><label class="lb">' + L('복귀 예정 시기', 'Planned return') + '</label><div class="inline">' +
+      '<select id="pfRetYear"></select><select id="pfRetMonth"></select></div></div>' +
+      '</fieldset>' +
+      '<fieldset><legend>' + L('제자훈련 이수 상태', 'Discipleship training') + ' *</legend><div class="radios">' +
+      '<label><input type="radio" name="pfTraining" value="수료"> ' + L('수료', 'Completed') + '</label>' +
+      '<label><input type="radio" name="pfTraining" value="수강 중"> ' + L('수강 중', 'In progress') + '</label>' +
+      '<label><input type="radio" name="pfTraining" value="아직 안 받음"> ' + L('아직 안 받음', 'Not yet') + '</label></div>' +
+      '<div class="frow" id="pfTrainYearRow" style="margin-top:10px"><label class="lb" for="pfTrainYear">' + L('수료 연도 (선택)', 'Completion year (optional)') + '</label>' +
+      '<input type="number" id="pfTrainYear" min="1990" max="2026"></div></fieldset>' +
+      '<fieldset><legend>' + L('도움이 필요한 영역 (선택)', 'Areas where you need help (optional)') + '</legend>' +
+      '<div class="checks">' + helpChecks + '</div></fieldset>' +
+      '<fieldset><legend>' + L('쉬었던 기간', 'Past breaks') + ' *</legend>' +
+      '<div class="frow"><div class="radios">' +
+      '<label><input type="radio" name="pfHasBreak" value="no"> ' + L('쉬었던 기간 없음', 'No breaks') + '</label>' +
+      '<label><input type="radio" name="pfHasBreak" value="yes"> ' + L('쉬었던 기간 있음', 'Had a break') + '</label></div></div>' +
+      '<div id="pfBreakSets"></div>' +
+      '<button type="button" class="mini-btn" id="pfAddBreak">+ ' + L('기간 추가', 'Add period') + '</button></fieldset>' +
+      '<div class="ym-pf-msg" id="pfMsg"></div>' +
+      '<div class="ym-pf-actions"><button type="button" class="close" id="pfClose">' + L('닫기', 'Close') + '</button>' +
+      '<button type="submit" class="save" id="pfSave">' + L('저장', 'Save') + '</button></div>' +
+      '</form></div>';
+    document.body.appendChild(modal);
+
+    pfFillTimes(pfEl('pfMeetTime'));
+    pfFillYears(pfEl('pfSvcYear'), true);
+    pfFillYears(pfEl('pfLeaveYear'), true); pfFillMonths(pfEl('pfLeaveMonth'), false);
+    pfFillYears(pfEl('pfRetYear'), true, 2032, 2024); pfFillMonths(pfEl('pfRetMonth'), false);
+
+    document.querySelectorAll('input[name="pfServing"]').forEach(function (r) {
+      r.addEventListener('change', pfApplyServing);
+    });
+    document.querySelectorAll('input[name="pfRetPlan"]').forEach(function (r) {
+      r.addEventListener('change', pfApplyRetPlan);
+    });
+    document.querySelectorAll('input[name="pfTraining"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        pfEl('pfTrainYearRow').style.display = pfChecked('pfTraining') === '수료' ? 'block' : 'none';
+      });
+    });
+    document.querySelectorAll('input[name="pfHasBreak"]').forEach(function (r) {
+      r.addEventListener('change', pfApplyGate);
+    });
+    pfEl('pfAddBreak').addEventListener('click', function () { pfAddBreakSet('', ''); });
+    pfEl('pfClose').addEventListener('click', function () { modal.classList.remove('open'); });
+    modal.addEventListener('click', function (ev) { if (ev.target === modal) modal.classList.remove('open'); });
+    pfEl('pfForm').addEventListener('submit', pfSubmit);
+  }
+
+  function pfApplyServing() {
+    var v = pfChecked('pfServing');
+    pfEl('pfGroupRoleBlock').style.display = v === '활동 중' ? 'block' : 'none';
+    pfEl('pfActiveBlock').style.display = v === '활동 중' ? 'block' : 'none';
+    pfEl('pfLeaveBlock').style.display = v === '휴직 중' ? 'block' : 'none';
+    var hint = pfEl('pfServingHint');
+    if (hint) hint.style.display = v ? 'none' : 'block';
+  }
+  function pfApplyRetPlan() {
+    pfEl('pfRetYmRow').style.display = pfChecked('pfRetPlan') === '있음' ? 'block' : 'none';
+  }
+  function pfApplyGate() {
+    var yes = pfChecked('pfHasBreak') === 'yes';
+    pfEl('pfBreakSets').style.display = yes ? 'block' : 'none';
+    pfEl('pfAddBreak').style.display = yes ? 'inline-block' : 'none';
+    if (yes && !pfEl('pfBreakSets').children.length) pfAddBreakSet('', '');
+  }
+  var pfBreakCount = 0;
+  function pfAddBreakSet(startYm, endYm) {
+    pfBreakCount++;
+    var box = document.createElement('div');
+    box.className = 'break-set'; box.setAttribute('data-pf-break', '');
+    var head = document.createElement('div'); head.className = 'bs-head';
+    var b = document.createElement('b'); b.textContent = L('쉰 기간', 'Break') + ' ' + pfBreakCount;
+    var del = document.createElement('button');
+    del.type = 'button'; del.className = 'mini-btn danger'; del.textContent = L('삭제', 'Remove');
+    del.addEventListener('click', function () { box.remove(); });
+    head.appendChild(b); head.appendChild(del);
+    var r1 = document.createElement('div'); r1.className = 'inline';
+    var lab1 = document.createElement('span'); lab1.className = 'bs-lab'; lab1.setAttribute('data-role', 'start'); lab1.textContent = L('시작', 'Start');
+    r1.appendChild(lab1);
+    var sY = document.createElement('select'); sY.setAttribute('data-k', 'sy'); pfFillYears(sY, true);
+    var sM = document.createElement('select'); sM.setAttribute('data-k', 'sm'); pfFillMonths(sM, false);
+    r1.appendChild(sY); r1.appendChild(sM);
+    var r2 = document.createElement('div'); r2.className = 'inline'; r2.style.marginTop = '8px';
+    var lab2 = document.createElement('span'); lab2.className = 'bs-lab'; lab2.setAttribute('data-role', 'end'); lab2.textContent = L('끝', 'End');
+    r2.appendChild(lab2);
+    var eY = document.createElement('select'); eY.setAttribute('data-k', 'ey'); pfFillYears(eY, true);
+    var eM = document.createElement('select'); eM.setAttribute('data-k', 'em'); pfFillMonths(eM, false);
+    r2.appendChild(eY); r2.appendChild(eM);
+    var r3 = document.createElement('div'); r3.style.marginTop = '8px';
+    var og = document.createElement('label');
+    og.style.cssText = 'display:inline-flex;align-items:center;gap:6px;font-size:14px;cursor:pointer';
+    var ogc = document.createElement('input');
+    ogc.type = 'checkbox'; ogc.setAttribute('data-k', 'ongoing');
+    ogc.addEventListener('change', function () { eY.disabled = ogc.checked; eM.disabled = ogc.checked; });
+    og.appendChild(ogc);
+    og.appendChild(document.createTextNode(L('아직 쉬는 중입니다 (진행 중)', 'Still on break (ongoing)')));
+    r3.appendChild(og);
+    box.appendChild(head); box.appendChild(r1); box.appendChild(r2); box.appendChild(r3);
+    pfEl('pfBreakSets').appendChild(box);
+    if (startYm) pfSetYM(sY, sM, startYm);
+    if (endYm === '진행 중') { ogc.checked = true; eY.disabled = true; eM.disabled = true; }
+    else if (endYm) pfSetYM(eY, eM, endYm);
+  }
+
+  function pfMsg(text, ok) {
+    var m = pfEl('pfMsg');
+    m.textContent = text;
+    m.className = 'ym-pf-msg ' + (ok ? 'ok' : 'err');
+    m.style.display = 'block';
+  }
+
+  function openProfileModal() {
+    pfBuild();
+    var modal = pfEl('ymProfileModal');
+    modal.classList.add('open');
+    pfEl('pfMsg').style.display = 'none';
+    pfEl('pfPendingNote').style.display = 'none';
+    google.script.run
+      .withSuccessHandler(function (p) { pfFill(p || {}); })
+      .withFailureHandler(function (err) {
+        pfMsg(L('내 정보를 불러오지 못했습니다: ', 'Failed to load your info: ') + (err && err.message ? err.message : ''), false);
+      })
+      .getMyProfile();
+  }
+
+  function pfFill(p) {
+    pfEl('pfName').value = p.name || '';
+    pfEl('pfNameEn').value = p.name_en || '';
+    pfEl('pfCommunity').value = p.community || '훈련부';
+    pfEl('pfGroup').value = p.group_name || '';
+    var extras = String(p.role_extra || '').split(',');
+    pfEl('pfRoleUnion').checked = extras.indexOf('연합순장') >= 0;
+    pfEl('pfRoleCoord').checked = extras.indexOf('총무') >= 0;
+    pfSetYM(pfEl('pfSvcYear'), null, p.service_start || '');
+    pfSetRadio('pfServing', p.serving_status || '');
+    pfEl('pfPhone').value = p.phone || '';
+    pfEl('pfMeetDay').value = p.meeting_day || '';
+    pfEl('pfMeetTime').value = p.meeting_time || '';
+    pfEl('pfMeetCycle').value = p.meeting_cycle || '';
+    var pattern = {};
+    try { pattern = JSON.parse(p.meeting_pattern || '{}'); } catch (e) { pattern = {}; }
+    for (var w = 1; w <= 5; w++) {
+      var sel = pfEl('pfWeek' + w);
+      if (sel) sel.value = pattern[String(w)] || '';
+    }
+    pfSetRadio('pfBurden', p.care_burden || '');
+    var helps = String(p.care_help || '').split(',');
+    document.querySelectorAll('.pf-care-help').forEach(function (c) {
+      c.checked = helps.indexOf(c.value) >= 0;
+    });
+    pfSetRadio('pfTraining', p.training_status || '');
+    pfEl('pfTrainYear').value = p.training_year || '';
+    pfEl('pfTrainYearRow').style.display = p.training_status === '수료' ? 'block' : 'none';
+    // 휴직: 진행 중 breaks 행이 현재 휴직의 시작을 담는다
+    var past = [], ongoing = null;
+    (p.breaks || []).forEach(function (br) {
+      if (br.end_ym === '진행 중') ongoing = br; else past.push(br);
+    });
+    if (p.serving_status === '휴직 중' && ongoing) {
+      pfSetYM(pfEl('pfLeaveYear'), pfEl('pfLeaveMonth'), ongoing.start_ym);
+    } else if (ongoing) {
+      past.push(ongoing);
+    }
+    pfSetRadio('pfRetPlan', p.return_plan || '');
+    if (p.return_ym) pfSetYM(pfEl('pfRetYear'), pfEl('pfRetMonth'), p.return_ym);
+    pfEl('pfBreakSets').innerHTML = '';
+    pfBreakCount = 0;
+    if (past.length) {
+      pfSetRadio('pfHasBreak', 'yes');
+      past.forEach(function (br) { pfAddBreakSet(br.start_ym, br.end_ym); });
+    } else {
+      pfSetRadio('pfHasBreak', 'no');
+    }
+    pfApplyServing(); pfApplyRetPlan(); pfApplyGate();
+    if (p.pending_change) {
+      var ch = null;
+      try { ch = JSON.parse(p.pending_change); } catch (e) { ch = null; }
+      if (ch) {
+        var parts = [];
+        if (ch.community) parts.push(L('공동체', 'Community') + ' → ' + ch.community + (ch.group_name ? ' (' + ch.group_name + ')' : ''));
+        if (typeof ch.role_extra === 'string') parts.push(L('겸임 역할', 'Extra role') + ' → ' + (ch.role_extra || L('없음', 'none')));
+        var note = pfEl('pfPendingNote');
+        note.textContent = L('공동체·역할 변경이 관리자 승인 대기 중입니다: ', 'A community/role change is waiting for admin approval: ') + parts.join(' · ');
+        note.style.display = 'block';
+      }
+    }
+  }
+
+  function pfSubmit(ev) {
+    ev.preventDefault();
+    var trim = function (x) { return String(x == null ? '' : x).replace(/^\s+|\s+$/g, ''); };
+    var name = trim(pfEl('pfName').value);
+    var nameEn = trim(pfEl('pfNameEn').value);
+    var community = pfEl('pfCommunity').value;
+    var group = trim(pfEl('pfGroup').value);
+    var svcY = pfEl('pfSvcYear').value;
+    if (!name) return pfMsg(L('이름을 입력해 주세요.', 'Please enter your name.'), false);
+    if (!nameEn) return pfMsg(L('영어 이름을 입력해 주세요.', 'Please enter your name in English.'), false);
+    if (!community) return pfMsg(L('소속 공동체를 선택해 주세요.', 'Please select your community.'), false);
+    if (!svcY) return pfMsg(L('순장 섬김 시작 연도를 선택해 주세요.', 'Please select the year you started serving.'), false);
+    var serving = pfChecked('pfServing');
+    if (!serving) return pfMsg(L('지금 섬김 상태를 선택해 주세요.', 'Please select your current status.'), false);
+    var onLeave = serving === '휴직 중';
+    if (!onLeave && !group) return pfMsg(L('순 이름을 입력해 주세요.', 'Please enter your group name.'), false);
+    var phone = trim(pfEl('pfPhone').value);
+    if (!phone) return pfMsg(L('전화번호를 입력해 주세요.', 'Please enter your phone number.'), false);
+    var roleExtra = [];
+    if (pfEl('pfRoleUnion').checked) roleExtra.push('연합순장');
+    if (pfEl('pfRoleCoord').checked) roleExtra.push('총무');
+    var meetingDay = '', meetingTime = '', meetingCycle = '', pattern = {}, burden = '';
+    var leaveStart = '', retPlan = '', retYm = '';
+    if (!onLeave) {
+      meetingDay = pfEl('pfMeetDay').value;
+      meetingTime = pfEl('pfMeetTime').value;
+      meetingCycle = pfEl('pfMeetCycle').value;
+      if (!meetingDay || !meetingTime || !meetingCycle) {
+        return pfMsg(L('정기 순모임 요일·시작 시간·주기를 선택해 주세요.', 'Please select the meeting day, start time and cycle.'), false);
+      }
+      for (var w = 1; w <= 5; w++) {
+        var v = pfEl('pfWeek' + w).value;
+        if (v) pattern[String(w)] = v;
+      }
+      burden = pfChecked('pfBurden');
+    } else {
+      var ly = pfEl('pfLeaveYear').value, lm = pfEl('pfLeaveMonth').value;
+      if (!ly) return pfMsg(L('쉬기 시작한 연도를 선택해 주세요.', 'Please select when your leave started.'), false);
+      leaveStart = ly + '-' + lm;
+      retPlan = pfChecked('pfRetPlan');
+      if (!retPlan) return pfMsg(L('복귀 예정이 있는지 선택해 주세요.', 'Please say whether a return is planned.'), false);
+      if (retPlan === '있음') {
+        var ry = pfEl('pfRetYear').value, rm = pfEl('pfRetMonth').value;
+        retYm = ry ? (ry + '-' + rm) : '';
+      }
+    }
+    var training = pfChecked('pfTraining');
+    if (!training) return pfMsg(L('제자훈련 이수 상태를 선택해 주세요.', 'Please select your training status.'), false);
+    var careHelp = [];
+    document.querySelectorAll('.pf-care-help').forEach(function (c) { if (c.checked) careHelp.push(c.value); });
+    var gate = pfChecked('pfHasBreak');
+    if (!gate) return pfMsg(L('쉬었던 기간이 있는지 선택해 주세요.', 'Please say whether you had a break.'), false);
+    var breaks = [], badBreak = false;
+    if (gate === 'yes') {
+      document.querySelectorAll('[data-pf-break]').forEach(function (box) {
+        var sy = box.querySelector('[data-k="sy"]').value, sm = box.querySelector('[data-k="sm"]').value;
+        var ongoing = box.querySelector('[data-k="ongoing"]').checked;
+        var ey = box.querySelector('[data-k="ey"]').value, em = box.querySelector('[data-k="em"]').value;
+        if (!sy || (!ongoing && !ey)) { badBreak = true; return; }
+        breaks.push({ start_ym: sy + '-' + sm, end_ym: ongoing ? '진행 중' : (ey + '-' + em) });
+      });
+      if (badBreak || !breaks.length) {
+        return pfMsg(L('쉬었던 기간의 시작 연도와 종료(또는 진행 중)를 선택해 주세요.', 'Please complete each break period.'), false);
+      }
+    }
+    var payload = {
+      name: name, name_en: nameEn, community: community, group_name: group, role_extra: roleExtra,
+      service_start: svcY,
+      serving_status: serving, phone: phone,
+      meeting_day: meetingDay, meeting_time: meetingTime, meeting_cycle: meetingCycle,
+      meeting_pattern: pattern, care_burden: burden, care_help: careHelp,
+      training_status: training,
+      training_year: training === '수료' ? trim(pfEl('pfTrainYear').value) : '',
+      breaks_gate: gate, breaks: breaks,
+      leave_start_ym: leaveStart, return_plan: retPlan, return_ym: retYm
+    };
+    var btn = pfEl('pfSave');
+    btn.disabled = true;
+    google.script.run
+      .withSuccessHandler(function (res) {
+        btn.disabled = false;
+        if (res && res.reapproval) {
+          pfMsg(L('저장되었습니다. 공동체·역할 변경은 관리자 승인 후 반영됩니다. 화면 반영을 위해 잠시 후 새로고침합니다.',
+                  'Saved. Community/role changes will apply after admin approval. The page will refresh shortly.'), true);
+        } else {
+          pfMsg(L('저장되었습니다. 화면 반영을 위해 잠시 후 새로고침합니다.', 'Saved. The page will refresh shortly.'), true);
+        }
+        setTimeout(function () { location.reload(); }, 1600);
+      })
+      .withFailureHandler(function (err) {
+        btn.disabled = false;
+        pfMsg(L('저장에 실패했습니다: ', 'Save failed: ') + (err && err.message ? err.message : ''), false);
+      })
+      .updateMyProfile(payload);
+  }
+
+  /* ---------- 공동체·역할 변경 재승인 (관리자 카드 안) ---------- */
+  /* changeCache 선언은 파일 위쪽(pendingCache 옆)에 있다. 초기화 블록이 이 아래
+     섹션보다 먼저 실행되므로, 선언을 여기에 두면 admin 진입 시 undefined를 읽어
+     스크립트 전체가 멈추는 실행 순서 버그가 된다 (v32 결함 1·3·4의 원인). */
+  function renderChangeTexts() {
+    var t = document.getElementById('ymChangeTitle');
+    if (t) t.textContent = L('공동체·역할 변경 승인', 'Community/role change approvals');
+    renderChangeList();
+  }
+  function loadChanges() {
+    google.script.run
+      .withSuccessHandler(function (rows) { changeCache = rows || []; renderChangeList(); })
+      .withFailureHandler(function () { changeCache = []; renderChangeList(); })
+      .getChangeRequests();
+  }
+  function changeTextOf(r) {
+    var parts = [];
+    if (r.change.community) {
+      parts.push(L('공동체', 'Community') + ': ' + r.community + ' → ' + r.change.community +
+        (r.change.group_name ? ' (' + (r.group_name || '') + ' → ' + r.change.group_name + ')' : ''));
+    }
+    if (typeof r.change.role_extra === 'string') {
+      parts.push(L('겸임 역할', 'Extra role') + ': ' + (r.role_extra || L('없음', 'none')) + ' → ' + (r.change.role_extra || L('없음', 'none')));
+    }
+    return parts.join(' · ');
+  }
+  function renderChangeList() {
+    var box = document.getElementById('ymChangeBox');
+    var list = document.getElementById('ymChangeList');
+    if (!box || !list) return;
+    var cnt = document.getElementById('ymChangeCount');
+    if (cnt) cnt.textContent = changeCache.length ? '(' + changeCache.length + ')' : '';
+    box.style.display = 'block';
+    list.innerHTML = '';
+    if (!changeCache.length) {
+      var ce = document.createElement('div');
+      ce.className = 'ym-appr-empty';
+      ce.textContent = L('대기 중인 변경이 없습니다.', 'No change requests are waiting.');
+      list.appendChild(ce);
+      return;
+    }
+    changeCache.forEach(function (r) {
+      var row = document.createElement('div'); row.className = 'ym-appr-row';
+      var info = document.createElement('div'); info.className = 'ym-appr-info';
+      var b = document.createElement('b'); b.textContent = r.name;
+      var meta = document.createElement('div'); meta.className = 'ym-appr-meta';
+      meta.textContent = changeTextOf(r) + ' · ' + r.email;
+      info.appendChild(b); info.appendChild(meta);
+      var ctl = document.createElement('div'); ctl.className = 'ym-appr-ctl';
+      var okBtn = document.createElement('button');
+      okBtn.type = 'button'; okBtn.className = 'ym-appr-btn ok'; okBtn.textContent = L('승인', 'Approve');
+      var noBtn = document.createElement('button');
+      noBtn.type = 'button'; noBtn.className = 'ym-appr-btn no'; noBtn.textContent = L('반려', 'Decline');
+      okBtn.addEventListener('click', function () { decideChangeUi(r.id, true, okBtn, noBtn); });
+      noBtn.addEventListener('click', function () { decideChangeUi(r.id, false, okBtn, noBtn); });
+      ctl.appendChild(okBtn); ctl.appendChild(noBtn);
+      row.appendChild(info); row.appendChild(ctl);
+      list.appendChild(row);
+    });
+  }
+  function decideChangeUi(memberId, approve, okBtn, noBtn) {
+    okBtn.disabled = true; noBtn.disabled = true;
+    google.script.run
+      .withSuccessHandler(function () {
+        var msg = document.getElementById('ymApprMsg');
+        if (msg) {
+          msg.textContent = approve
+            ? L('변경 요청을 승인했습니다.', 'The change request was approved.')
+            : L('변경 요청을 반려했습니다.', 'The change request was declined.');
+          msg.style.display = 'block';
+        }
+        loadChanges();
+      })
+      .withFailureHandler(function (err) {
+        okBtn.disabled = false; noBtn.disabled = false;
+        var msg2 = document.getElementById('ymApprMsg');
+        if (msg2) {
+          msg2.textContent = L('처리에 실패했습니다: ', 'Failed: ') + (err && err.message ? err.message : '');
+          msg2.style.display = 'block';
+        }
+      })
+      .decideChange(memberId, approve);
+  }
+})();
+</script>

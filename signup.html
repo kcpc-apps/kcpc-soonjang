@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-ko="순장 서포트 대시보드 · 가입 신청" data-en="Leader Support Dashboard · Sign-up Request">순장 서포트 대시보드 · 가입 신청</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: #F4F5FA; color: #1B2140; min-height: 100vh;
+    display: flex; flex-direction: column;
+  }
+  header { background: #0D1333; color: #FFFFFF; padding: 18px 20px; position: relative; }
+  .lang-toggle {
+    position: absolute; top: 18px; right: 20px;
+    background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.40);
+    color: #FFF; border-radius: 999px; padding: 6px 14px;
+    font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+
+  header .org { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+  header .org-en { font-size: 12px; color: #C6CDFF; margin-top: 2px; }
+  main { flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 32px 16px 48px; }
+  .card {
+    background: #FFFFFF; border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(13, 19, 51, 0.10);
+    max-width: 640px; width: 100%; padding: 30px 28px;
+  }
+  .card h1 { font-size: 22px; font-weight: 700; color: #0D1333; margin-bottom: 8px; }
+  .card .lead { font-size: 14.5px; line-height: 1.65; color: #3A4160; margin-bottom: 22px; }
+  fieldset { border: 0; border-top: 1px solid #E3E6F2; padding: 18px 0 4px; margin-top: 18px; }
+  fieldset.first { border-top: 0; margin-top: 0; padding-top: 0; }
+  legend { font-size: 14px; font-weight: 800; color: #0D1333; padding: 0; margin-bottom: 4px; }
+  .hint { font-size: 12.5px; color: #5F6B7A; line-height: 1.55; margin-bottom: 10px; }
+  .frow { margin-bottom: 14px; }
+  label.lb { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 6px; }
+  label.lb .req { color: #D43A2F; }
+  label.lb .opt { color: #8A93A6; font-weight: 600; font-size: 12px; }
+  input[type="text"], input[type="tel"], input[type="number"], input[type="time"], select {
+    width: 100%; font: inherit; font-size: 15px; color: #1B2140;
+    border: 1px solid #C9CFDF; border-radius: 6px; padding: 10px 12px; background: #FFF;
+  }
+  select:disabled { background: #F1F3F9; color: #8A93A6; }
+  .inline { display: flex; gap: 8px; flex-wrap: wrap; }
+  .inline > * { flex: 1 1 120px; }
+  .checks { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14.5px; }
+  .checks label, .radios label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 14.5px; }
+  .radios { display: flex; gap: 16px; flex-wrap: wrap; }
+  .week-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .week-row .wk { width: 44px; font-size: 13.5px; font-weight: 700; flex: none; }
+  .week-row select { flex: 1; }
+  .break-set { border: 1px solid #E3E6F2; border-radius: 8px; padding: 12px; margin-bottom: 10px; }
+  .break-set .bs-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .break-set .bs-head b { font-size: 13.5px; }
+  .break-set .bs-lab { display: flex; align-items: center; font-size: 13px; font-weight: 700; flex: 0 0 34px; }
+  .mini-btn {
+    border: 1px solid #C9CFDF; background: #FFF; color: #0D1333; font: inherit;
+    font-size: 13px; font-weight: 700; border-radius: 999px; padding: 7px 14px; cursor: pointer;
+  }
+  .mini-btn.danger { color: #D43A2F; border-color: #EFC5C1; }
+  .submit-btn {
+    display: block; width: 100%; border: 0; cursor: pointer;
+    background: #0D1333; color: #FFF; font: inherit; font-size: 16px; font-weight: 700;
+    border-radius: 999px; padding: 16px 20px; margin-top: 24px;
+  }
+  .submit-btn:disabled { opacity: .55; cursor: wait; }
+  .error-box {
+    display: none; background: #FDF0EF; border: 1px solid #F0C6C2; color: #8F231B;
+    border-radius: 8px; padding: 12px 14px; font-size: 14px; line-height: 1.55; margin-top: 16px;
+  }
+  .email-line { font-size: 13.5px; color: #5F6B7A; margin-bottom: 4px; }
+  .email-line b { color: #0D1333; }
+  #doneBox { display: none; text-align: left; }
+  #doneBox h1 { margin-bottom: 12px; }
+  #doneBox p { font-size: 15px; line-height: 1.7; margin-bottom: 12px; }
+  footer { text-align: center; padding: 18px 16px 22px; font-size: 12px; color: #8A93A6; }
+</style>
+</head>
+<body>
+  <header>
+    <button type="button" class="lang-toggle" id="langToggle">EN</button>
+    <div class="org">목양사역원 Dashboard</div>
+    <div class="org-en">Pastoral Ministry Dashboard</div>
+  </header>
+  <main>
+    <div class="card">
+      <div id="formBox">
+        <h1 data-ko="순장 서포트 대시보드 가입 신청" data-en="Leader Support Dashboard — Sign-up Request">순장 서포트 대시보드 가입 신청</h1>
+        <p class="lead" data-ko="파일럿 참여를 위한 가입 신청서입니다. 아래 정보를 입력해 주시면 목양사역원 관리자가 명단과 대조해 승인해 드립니다. 승인되면 같은 주소로 접속해 바로 이용하실 수 있습니다." data-en="Sign-up form for the pilot. Enter the information below and a Pastoral Ministry admin will verify it against the roster and approve it. Once approved, open the same address to use the dashboard right away.">파일럿 참여를 위한 가입 신청서입니다. 아래 정보를 입력해 주시면 목양사역원 관리자가 명단과 대조해 승인해 드립니다. 승인되면 같은 주소로 접속해 바로 이용하실 수 있습니다.</p>
+        <p class="email-line"><span data-ko="로그인 계정:" data-en="Signed-in account:">로그인 계정:</span> <b id="userEmail"></b> <span data-ko="(이 이메일로 등록됩니다)" data-en="(you will be registered with this email)">(이 이메일로 등록됩니다)</span></p>
+
+        <form id="signupForm" novalidate>
+          <fieldset class="first">
+            <legend data-ko="기본 정보" data-en="Basic information">기본 정보</legend>
+            <div class="frow">
+              <label class="lb" for="fName"><span data-ko="이름 (실명)" data-en="Name (legal name)">이름 (실명)</span> <span class="req">*</span></label>
+              <input type="text" id="fName" autocomplete="name" placeholder="예: 홍길동" data-ko-ph="예: 홍길동" data-en-ph="e.g., Gildong Hong">
+            </div>
+            <div class="frow">
+              <label class="lb" for="fNameEn"><span data-ko="이름 (영어)" data-en="Name (English)">이름 (영어)</span> <span class="req">*</span></label>
+              <input type="text" id="fNameEn" autocomplete="name" placeholder="예: Gildong Hong" data-ko-ph="예: Gildong Hong" data-en-ph="e.g., Gildong Hong">
+            </div>
+            <div class="frow">
+              <label class="lb" for="fCommunity"><span data-ko="소속 공동체" data-en="Community">소속 공동체</span> <span class="req">*</span></label>
+              <select id="fCommunity">
+                <option value="" data-ko="선택해 주세요" data-en="Please select">선택해 주세요</option>
+                <option value="훈련부" data-ko="훈련부 (내부 테스트)" data-en="Training Dept (internal test)">훈련부 (내부 테스트)</option>
+                <option value="8B" data-ko="제8B 공동체" data-en="Community 8B">제8B 공동체</option>
+                <option value="8A" data-ko="제8A 공동체" data-en="Community 8A">제8A 공동체</option>
+              </select>
+            </div>
+            <div class="frow">
+              <label class="lb"><span data-ko="순장 섬김 시작" data-en="Started serving as a leader">순장 섬김 시작</span> <span class="req">*</span></label>
+              <div class="inline">
+                <select id="fSvcYear" aria-label="섬김 시작 연도"></select>
+              </div>
+              <p class="hint" data-ko="장년 공동체에서 순장으로 섬기기 시작한 해입니다 (청년부 제외). 섬김 년수와 안식년 자격 계산에 쓰입니다." data-en="The year you began serving as a leader in an adult community (youth ministry not included). Used to calculate years of service and sabbatical eligibility.">장년 공동체에서 순장으로 섬기기 시작한 해입니다 (청년부 제외). 섬김 년수와 안식년 자격 계산에 쓰입니다.</p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span data-ko="지금 섬김 상태" data-en="Current serving status">지금 섬김 상태</span> <span class="req" style="color:#D43A2F">*</span></legend>
+            <p class="hint" data-ko="지금 상태에 따라 다음 질문이 달라집니다." data-en="The next questions change based on your current status.">지금 상태에 따라 다음 질문이 달라집니다.</p>
+            <div class="radios">
+              <label><input type="radio" name="serving" value="활동 중"> <span data-ko="활동 중" data-en="Active">활동 중</span></label>
+              <label><input type="radio" name="serving" value="휴직 중"> <span data-ko="휴직 중" data-en="On leave">휴직 중</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset id="groupRoleBlock" style="display:none">
+            <legend data-ko="순 이름 · 역할 (활동 중)" data-en="Group · role (active)">순 이름 · 역할 (활동 중)</legend>
+            <div class="frow">
+              <label class="lb" for="fGroup"><span data-ko="순 이름" data-en="Group name">순 이름</span> <span class="req">*</span></label>
+              <div id="groupWrap"><input type="text" id="fGroup" placeholder="소속 순 이름을 입력해 주세요" data-ko-ph="소속 순 이름을 입력해 주세요" data-en-ph="Enter your group name"></div>
+              <p class="hint" id="groupHint" style="display:none" data-ko="제8A 공동체 순 명단에서 골라 주세요." data-en="Please choose from the Community 8A group list.">제8A 공동체 순 명단에서 골라 주세요.</p>
+            </div>
+            <div class="frow">
+              <label class="lb"><span data-ko="역할" data-en="Role">역할</span></label>
+              <p class="hint" data-ko="기본 역할은 순장입니다. 겸임하는 역할이 있으면 함께 체크해 주세요." data-en="The base role is small-group leader. Check any additional roles you also serve in.">기본 역할은 순장입니다. 겸임하는 역할이 있으면 함께 체크해 주세요.</p>
+              <div class="checks">
+                <label><input type="checkbox" id="fRoleUnion" value="연합순장"> <span data-ko="연합순장 겸임" data-en="Also serves as a combined-group leader">연합순장 겸임</span></label>
+                <label><input type="checkbox" id="fRoleCoord" value="총무"> <span data-ko="총무 겸임" data-en="Also serves as coordinator">총무 겸임</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend data-ko="연락처" data-en="Contact">연락처</legend>
+            <div class="frow">
+              <label class="lb" for="fPhone"><span data-ko="전화번호" data-en="Phone number">전화번호</span> <span class="req">*</span></label>
+              <input type="tel" id="fPhone" autocomplete="tel" placeholder="예: 703-000-0000" data-ko-ph="예: 703-000-0000" data-en-ph="e.g., 703-000-0000">
+              <p class="hint" data-ko="사역원 연락용으로만 쓰며 공개하지 않습니다." data-en="Used only for ministry contact; never shared publicly.">사역원 연락용으로만 쓰며 공개하지 않습니다.</p>
+            </div>
+          </fieldset>
+
+          <fieldset id="activeBlock" style="display:none">
+            <legend data-ko="정기 순모임 · 사역 부담 (활동 중)" data-en="Regular meetings · serving load (active)">정기 순모임 · 사역 부담 (활동 중)</legend>
+            <div class="frow">
+              <label class="lb" for="fMeetDay"><span data-ko="모임 요일" data-en="Meeting day">모임 요일</span> <span class="req">*</span></label>
+              <select id="fMeetDay">
+                <option value="" data-ko="선택해 주세요" data-en="Please select">선택해 주세요</option>
+                <option data-ko="월" data-en="Mon">월</option><option data-ko="화" data-en="Tue">화</option><option data-ko="수" data-en="Wed">수</option><option data-ko="목" data-en="Thu">목</option>
+                <option data-ko="금" data-en="Fri">금</option><option data-ko="토" data-en="Sat">토</option><option data-ko="일" data-en="Sun">일</option><option data-ko="미정" data-en="Undecided">미정</option>
+              </select>
+            </div>
+            <div class="frow inline">
+              <div>
+                <label class="lb" for="fMeetTime"><span data-ko="시작 시간" data-en="Start time">시작 시간</span> <span class="req">*</span></label>
+                <select id="fMeetTime"></select>
+                <p class="hint" data-ko="30분 단위로 골라 주세요." data-en="Please choose in 30-minute steps.">30분 단위로 골라 주세요.</p>
+              </div>
+              <div>
+                <label class="lb" for="fMeetCycle"><span data-ko="주기" data-en="Frequency">주기</span> <span class="req">*</span></label>
+                <select id="fMeetCycle">
+                  <option value="" data-ko="선택해 주세요" data-en="Please select">선택해 주세요</option>
+                  <option data-ko="매주" data-en="Weekly">매주</option><option data-ko="격주" data-en="Every other week">격주</option><option data-ko="월 1회" data-en="Once a month">월 1회</option>
+                </select>
+              </div>
+            </div>
+            <div class="frow">
+              <label class="lb"><span data-ko="주차별 모임 장소·방식" data-en="Meeting place/format by week">주차별 모임 장소·방식</span> <span class="opt" data-ko="(선택)" data-en="(optional)">(선택)</span></label>
+              <p class="hint" data-ko="주마다 장소나 방식이 다르면 주차별로 골라 주세요. (예: 1·3주는 교회, 2·4주는 온라인) 주소는 묻지 않습니다." data-en="If the place or format differs by week, choose per week. (e.g., weeks 1 &amp; 3 at church, weeks 2 &amp; 4 online) We do not ask for addresses.">주마다 장소나 방식이 다르면 주차별로 골라 주세요. (예: 1·3주는 교회, 2·4주는 온라인) 주소는 묻지 않습니다.</p>
+              <div id="weekPattern"></div>
+            </div>
+            <div class="frow">
+              <label class="lb"><span data-ko="지금 사역 부담은 어느 정도인가요?" data-en="How heavy is your current serving load?">지금 사역 부담은 어느 정도인가요?</span> <span class="opt" data-ko="(선택)" data-en="(optional)">(선택)</span></label>
+              <p class="hint" data-ko="사역원이 무리 없는 섬김을 돕기 위한 자기 신고입니다. 솔직하게 골라 주세요." data-en="A self-report so the ministry can help you serve sustainably. Please answer honestly.">사역원이 무리 없는 섬김을 돕기 위한 자기 신고입니다. 솔직하게 골라 주세요.</p>
+              <div class="radios">
+                <label><input type="radio" name="burden" value="" checked> <span data-ko="선택 안 함" data-en="No answer">선택 안 함</span></label>
+                <label><input type="radio" name="burden" value="여유 있음"> <span data-ko="여유 있음" data-en="Manageable">여유 있음</span></label>
+                <label><input type="radio" name="burden" value="보통"> <span data-ko="보통" data-en="Normal">보통</span></label>
+                <label><input type="radio" name="burden" value="버거움"> <span data-ko="버거움" data-en="Stretched">버거움</span></label>
+                <label><input type="radio" name="burden" value="도움이 필요함"> <span data-ko="도움이 필요함" data-en="Need help">도움이 필요함</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset id="leaveBlock" style="display:none">
+            <legend data-ko="휴직 정보 (휴직 중)" data-en="Leave details (on leave)">휴직 정보 (휴직 중)</legend>
+            <div class="frow">
+              <label class="lb"><span data-ko="쉬기 시작한 때" data-en="When the leave started">쉬기 시작한 때</span> <span class="req">*</span></label>
+              <div class="inline">
+                <select id="fLeaveYear" aria-label="쉬기 시작한 연도"></select>
+                <select id="fLeaveMonth" aria-label="쉬기 시작한 월"></select>
+              </div>
+            </div>
+            <div class="frow">
+              <label class="lb"><span data-ko="복귀 예정이 정해져 있나요?" data-en="Is a return planned?">복귀 예정이 정해져 있나요?</span> <span class="req">*</span></label>
+              <div class="radios">
+                <label><input type="radio" name="retPlan" value="있음"> <span data-ko="있음" data-en="Yes, planned">있음</span></label>
+                <label><input type="radio" name="retPlan" value="미정"> <span data-ko="미정" data-en="Not decided yet">미정</span></label>
+              </div>
+            </div>
+            <div class="frow" id="retYmRow" style="display:none">
+              <label class="lb" data-ko="복귀 예정 시기" data-en="Planned return">복귀 예정 시기</label>
+              <div class="inline">
+                <select id="fRetYear" aria-label="복귀 예정 연도"></select>
+                <select id="fRetMonth" aria-label="복귀 예정 월"></select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span data-ko="제자훈련 이수 상태" data-en="Discipleship training status">제자훈련 이수 상태</span> <span class="req" style="color:#D43A2F">*</span></legend>
+            <p class="hint" data-ko="이력 기록과 다음 제자훈련 안내를 위한 질문입니다." data-en="For your record and for guidance on the next discipleship training.">이력 기록과 다음 제자훈련 안내를 위한 질문입니다.</p>
+            <div class="radios">
+              <label><input type="radio" name="training" value="수료"> <span data-ko="수료" data-en="Completed">수료</span></label>
+              <label><input type="radio" name="training" value="수강 중"> <span data-ko="수강 중" data-en="In progress">수강 중</span></label>
+              <label><input type="radio" name="training" value="아직 안 받음"> <span data-ko="아직 안 받음" data-en="Not yet taken">아직 안 받음</span></label>
+            </div>
+            <div class="frow" id="trainYearRow" style="display:none;margin-top:12px">
+              <label class="lb" for="fTrainYear"><span data-ko="수료 연도" data-en="Completion year">수료 연도</span> <span class="opt" data-ko="(선택)" data-en="(optional)">(선택)</span></label>
+              <input type="number" id="fTrainYear" min="1990" max="2026" placeholder="예: 2019" data-ko-ph="예: 2019" data-en-ph="e.g., 2019">
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span data-ko="도움이 필요한 영역" data-en="Areas where you need help">도움이 필요한 영역</span> <span style="color:#8A93A6;font-size:12px;font-weight:600" data-ko="(선택)" data-en="(optional)">(선택)</span></legend>
+            <p class="hint" data-ko="섬기면서 도움이 필요한 영역이 있으면 골라 주세요. 사역원이 연결해 드립니다." data-en="Select any areas where you need help while serving. The ministry will connect you with support.">섬기면서 도움이 필요한 영역이 있으면 골라 주세요. 사역원이 연결해 드립니다.</p>
+            <div class="checks" id="careHelpBox">
+              <label><input type="checkbox" class="care-help" value="순원 돌봄"> <span data-ko="순원 돌봄" data-en="Member care">순원 돌봄</span></label>
+              <label><input type="checkbox" class="care-help" value="모임 인도"> <span data-ko="모임 인도" data-en="Leading meetings">모임 인도</span></label>
+              <label><input type="checkbox" class="care-help" value="보고서·행정"> <span data-ko="보고서·행정" data-en="Reports &amp; admin">보고서·행정</span></label>
+              <label><input type="checkbox" class="care-help" value="가정 심방"> <span data-ko="가정 심방" data-en="Home visits">가정 심방</span></label>
+              <label><input type="checkbox" class="care-help" value="기도 지원"> <span data-ko="기도 지원" data-en="Prayer support">기도 지원</span></label>
+              <label><input type="checkbox" class="care-help" value="멘토 연결"> <span data-ko="멘토 연결" data-en="Mentor connection">멘토 연결</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span data-ko="쉬었던 기간" data-en="Past breaks">쉬었던 기간</span> <span class="req" style="color:#D43A2F">*</span></legend>
+            <p class="hint" data-ko="연속 섬김 년수와 안식년 자격 계산에 쓰입니다." data-en="Used to calculate consecutive years of service and sabbatical eligibility.">연속 섬김 년수와 안식년 자격 계산에 쓰입니다.</p>
+            <div class="frow">
+              <label class="lb" data-ko="순장으로 섬기면서 중간에 쉬었던 기간이 있나요?" data-en="Have you taken a break while serving as a leader?">순장으로 섬기면서 중간에 쉬었던 기간이 있나요?</label>
+              <div class="radios">
+                <label><input type="radio" name="hasBreak" value="no"> <span data-ko="아니오" data-en="No">아니오</span></label>
+                <label><input type="radio" name="hasBreak" value="yes"> <span data-ko="예" data-en="Yes">예</span></label>
+              </div>
+            </div>
+            <div id="breakSets" style="display:none"></div>
+            <button type="button" class="mini-btn" id="addBreakBtn" style="display:none" data-ko="+ 기간 추가" data-en="+ Add period">+ 기간 추가</button>
+          </fieldset>
+
+          <div class="error-box" id="errorBox"></div>
+          <button type="submit" class="submit-btn" id="submitBtn" data-ko="가입 신청 제출" data-en="Submit sign-up request">가입 신청 제출</button>
+        </form>
+      </div>
+
+      <div id="doneBox">
+        <h1 id="doneTitle" data-ko="신청이 접수되었습니다" data-en="Your request has been received">신청이 접수되었습니다</h1>
+        <p id="doneText" data-ko="목양사역원 관리자가 명단과 대조해 승인하면 이메일로 안내해 드립니다. 승인 후에는 같은 주소로 접속하시면 바로 대시보드를 이용하실 수 있습니다." data-en="A Pastoral Ministry admin will verify your request against the roster and email you once it is approved. After approval, open the same address to use the dashboard right away.">목양사역원 관리자가 명단과 대조해 승인하면 이메일로 안내해 드립니다. 승인 후에는 같은 주소로 접속하시면 바로 대시보드를 이용하실 수 있습니다.</p>
+        <p class="en en-note" id="doneEn" style="font-size:13.5px;color:#5F6B7A;line-height:1.65">Your sign-up request has been received. We will email you once it is approved.</p>
+      </div>
+    </div>
+  </main>
+  <footer>© 2026 Young Ma Studio</footer>
+
+<script>
+(function () {
+  var info = window.__SIGNUP__ || {};
+  var GROUPS_8A = info.groups8a || [];
+  var $ = function (id) { return document.getElementById(id); };
+  var trim = function (s) { return String(s == null ? '' : s).replace(/^\s+|\s+$/g, ''); };
+  var checkedVal = function (name) {
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  };
+
+  /* 한/영 토글: 메인 앱과 같은 localStorage 키(ym14-lang)를 공유한다.
+     입력값(value)은 서버 검증 때문에 항상 한국어로 유지하고, 화면 표시만 바꾼다. */
+  var lang = 'ko';
+  try { lang = localStorage.getItem('ym14-lang') || 'ko'; } catch (e) {}
+  if (lang !== 'en' && lang !== 'ko') lang = 'ko';
+  function L(ko, en) { return lang === 'en' ? en : ko; }
+  var EMPTY_EN = { '선택': 'Select', '연도 선택': 'Select year', '시작 연도': 'Start year', '종료 연도': 'End year' };
+  var MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function placeLabel(pl) {
+    return L(pl, { '집': 'Home', '교회': 'Church', '순회': 'Rotating', '온라인': 'Online' }[pl] || pl);
+  }
+  function applyLang() {
+    document.querySelectorAll('[data-ko]').forEach(function (el) {
+      var v = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-ko');
+      if (v == null) return;
+      if (el.tagName === 'OPTION' || el.tagName === 'TITLE') el.textContent = v;
+      else el.innerHTML = v;
+    });
+    document.querySelectorAll('[data-ko-ph]').forEach(function (el) {
+      el.setAttribute('placeholder', lang === 'en' ? el.getAttribute('data-en-ph') : el.getAttribute('data-ko-ph'));
+    });
+    document.querySelectorAll('.en-note').forEach(function (el) {
+      el.style.display = lang === 'en' ? 'none' : '';
+    });
+    var b = document.getElementById('langToggle');
+    if (b) b.textContent = lang === 'en' ? '한국어' : 'EN';
+    document.documentElement.lang = lang === 'en' ? 'en' : 'ko';
+    refreshDynamic();
+  }
+  document.getElementById('langToggle').addEventListener('click', function () {
+    lang = lang === 'en' ? 'ko' : 'en';
+    try { localStorage.setItem('ym14-lang', lang); } catch (e) {}
+    applyLang();
+  });
+
+  $('userEmail').textContent = info.email || '';
+
+  function fillYears(sel, allowEmpty, emptyLabel, yMax, yMin) {
+    sel.innerHTML = '';
+    if (allowEmpty) {
+      var o = document.createElement('option');
+      o.value = ''; o.textContent = L(emptyLabel || '선택', EMPTY_EN[emptyLabel] || 'Select');
+      sel.appendChild(o);
+    }
+    for (var y = (yMax || 2026); y >= (yMin || 1990); y--) {
+      var op = document.createElement('option');
+      op.value = String(y); op.textContent = L(y + '년', String(y));
+      sel.appendChild(op);
+    }
+  }
+  function fillMonths(sel, allowUnknown) {
+    sel.innerHTML = '';
+    if (allowUnknown) {
+      var o = document.createElement('option');
+      o.value = ''; o.textContent = L('월 모름', 'Not sure');
+      sel.appendChild(o);
+    }
+    for (var m = 1; m <= 12; m++) {
+      var op = document.createElement('option');
+      op.value = (m < 10 ? '0' : '') + m; op.textContent = L(m + '월', MONTHS_EN[m - 1]);
+      sel.appendChild(op);
+    }
+  }
+  fillYears($('fSvcYear'), true, '연도 선택');
+  fillYears($('fLeaveYear'), true, '연도 선택');
+  fillMonths($('fLeaveMonth'), false);
+  fillYears($('fRetYear'), true, '연도 선택', 2032, 2024);
+  fillMonths($('fRetMonth'), false);
+
+  // 시작 시간은 30분 단위 선택지로만 받는다 (2026-11-14 개정)
+  function timeLabel(v) {
+    if (lang !== 'en') return v;
+    var p = v.split(':'); var h = parseInt(p[0], 10);
+    var ap = h < 12 ? 'AM' : 'PM'; var h12 = h % 12; if (h12 === 0) h12 = 12;
+    return h12 + ':' + p[1] + ' ' + ap;
+  }
+  function fillTimes(sel, allowEmpty) {
+    sel.innerHTML = '';
+    if (allowEmpty) {
+      var o = document.createElement('option');
+      o.value = ''; o.textContent = L('선택해 주세요', 'Please select');
+      sel.appendChild(o);
+    }
+    for (var t = 5 * 60; t <= 23 * 60 + 30; t += 30) {
+      var hh = Math.floor(t / 60), mm = t % 60;
+      var v = (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
+      var op = document.createElement('option');
+      op.value = v; op.textContent = timeLabel(v);
+      sel.appendChild(op);
+    }
+  }
+  fillTimes($('fMeetTime'), true);
+
+  // 주차별 패턴 선택지
+  var places = ['', '집', '교회', '순회', '온라인'];
+  var wp = $('weekPattern');
+  for (var w = 1; w <= 5; w++) {
+    var row = document.createElement('div');
+    row.className = 'week-row';
+    var lab = document.createElement('span');
+    lab.className = 'wk'; lab.textContent = L(w + '주차', 'Week ' + w);
+    var sel = document.createElement('select');
+    sel.id = 'fWeek' + w; sel.setAttribute('aria-label', w + '주차 모임 장소·방식');
+    places.forEach(function (p) {
+      var op = document.createElement('option');
+      op.value = p; op.textContent = p === '' ? L('선택 안 함', 'Not selected') : placeLabel(p);
+      sel.appendChild(op);
+    });
+    row.appendChild(lab); row.appendChild(sel);
+    wp.appendChild(row);
+  }
+
+  // 공동체에 따라 순 이름 입력 방식 전환 (8A는 명단 선택)
+  $('fCommunity').addEventListener('change', function () {
+    var wrap = $('groupWrap');
+    var hint = $('groupHint');
+    if (this.value === '8A') {
+      var sel2 = document.createElement('select');
+      sel2.id = 'fGroup';
+      var o0 = document.createElement('option');
+      o0.value = ''; o0.textContent = L('순을 선택해 주세요', 'Select your group');
+      sel2.appendChild(o0);
+      GROUPS_8A.forEach(function (g) {
+        var op = document.createElement('option');
+        op.value = g; op.textContent = g; sel2.appendChild(op);
+      });
+      wrap.innerHTML = ''; wrap.appendChild(sel2);
+      hint.style.display = 'block';
+    } else {
+      wrap.innerHTML = '';
+      var inp = document.createElement('input');
+      inp.type = 'text'; inp.id = 'fGroup';
+      inp.placeholder = L('소속 순 이름을 입력해 주세요', 'Enter your group name');
+      inp.setAttribute('data-ko-ph', '소속 순 이름을 입력해 주세요');
+      inp.setAttribute('data-en-ph', 'Enter your group name');
+      wrap.appendChild(inp);
+      hint.style.display = 'none';
+    }
+  });
+
+  // 섬김 상태 분기: 활동 중이면 모임·부담 블록, 휴직 중이면 휴직 블록만
+  function applyServing() {
+    var v = checkedVal('serving');
+    $('groupRoleBlock').style.display = v === '활동 중' ? 'block' : 'none';
+    $('activeBlock').style.display = v === '활동 중' ? 'block' : 'none';
+    $('leaveBlock').style.display = v === '휴직 중' ? 'block' : 'none';
+  }
+  document.querySelectorAll('input[name="serving"]').forEach(function (r) {
+    r.addEventListener('change', applyServing);
+  });
+
+  // 복귀 예정: '있음'일 때만 시기 칸 표시
+  function applyRetPlan() {
+    $('retYmRow').style.display = checkedVal('retPlan') === '있음' ? 'block' : 'none';
+  }
+  document.querySelectorAll('input[name="retPlan"]').forEach(function (r) {
+    r.addEventListener('change', applyRetPlan);
+  });
+
+  // 제자훈련: 수료 선택 시에만 연도 칸 표시
+  document.querySelectorAll('input[name="training"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      $('trainYearRow').style.display = checkedVal('training') === '수료' ? 'block' : 'none';
+    });
+  });
+
+  // 쉬었던 기간 세트 (종료는 '진행 중' 선택 가능)
+  var breakCount = 0;
+  function addBreakSet() {
+    breakCount++;
+    var box = document.createElement('div');
+    box.className = 'break-set'; box.setAttribute('data-break-set', '');
+    var head = document.createElement('div');
+    head.className = 'bs-head';
+    var b = document.createElement('b'); b.textContent = L('쉰 기간 ' + breakCount, 'Break ' + breakCount);
+    var del = document.createElement('button');
+    del.type = 'button'; del.className = 'mini-btn danger'; del.textContent = L('이 기간 삭제', 'Remove');
+    del.addEventListener('click', function () { box.remove(); });
+    head.appendChild(b); head.appendChild(del);
+    var r1 = document.createElement('div'); r1.className = 'inline';
+    var lab1 = document.createElement('span'); lab1.className = 'bs-lab'; lab1.setAttribute('data-role', 'start'); lab1.textContent = L('시작', 'Start');
+    r1.appendChild(lab1);
+    var sY = document.createElement('select'); sY.setAttribute('data-k', 'sy'); fillYears(sY, true, '시작 연도');
+    var sM = document.createElement('select'); sM.setAttribute('data-k', 'sm'); fillMonths(sM, false);
+    r1.appendChild(sY); r1.appendChild(sM);
+    var r2 = document.createElement('div'); r2.className = 'inline'; r2.style.marginTop = '8px';
+    var lab2 = document.createElement('span'); lab2.className = 'bs-lab'; lab2.setAttribute('data-role', 'end'); lab2.textContent = L('끝', 'End');
+    r2.appendChild(lab2);
+    var eY = document.createElement('select'); eY.setAttribute('data-k', 'ey'); fillYears(eY, true, '종료 연도');
+    var eM = document.createElement('select'); eM.setAttribute('data-k', 'em'); fillMonths(eM, false);
+    r2.appendChild(eY); r2.appendChild(eM);
+    var r3 = document.createElement('div'); r3.style.marginTop = '8px';
+    var og = document.createElement('label');
+    og.style.cssText = 'display:inline-flex;align-items:center;gap:6px;font-size:14px;cursor:pointer';
+    var ogc = document.createElement('input');
+    ogc.type = 'checkbox'; ogc.setAttribute('data-k', 'ongoing');
+    ogc.addEventListener('change', function () {
+      eY.disabled = ogc.checked; eM.disabled = ogc.checked;
+    });
+    og.appendChild(ogc);
+    var ogt = document.createElement('span');
+    ogt.className = 'og-text';
+    ogt.textContent = L('아직 쉬는 중입니다 (진행 중)', 'Still on leave (ongoing)');
+    og.appendChild(ogt);
+    r3.appendChild(og);
+    box.appendChild(head); box.appendChild(r1); box.appendChild(r2); box.appendChild(r3);
+    $('breakSets').appendChild(box);
+  }
+  document.querySelectorAll('input[name="hasBreak"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      var yes = checkedVal('hasBreak') === 'yes';
+      $('breakSets').style.display = yes ? 'block' : 'none';
+      $('addBreakBtn').style.display = yes ? 'inline-block' : 'none';
+      if (yes && !$('breakSets').children.length) addBreakSet();
+    });
+  });
+  $('addBreakBtn').addEventListener('click', addBreakSet);
+
+  function refillSelect(sel, fillFn) {
+    if (!sel) return;
+    var v = sel.value, dis = sel.disabled;
+    fillFn(sel);
+    if (v) sel.value = v;
+    sel.disabled = dis;
+  }
+  function refreshDynamic() {
+    refillSelect($('fSvcYear'), function (x) { fillYears(x, true, '연도 선택'); });
+    refillSelect($('fLeaveYear'), function (x) { fillYears(x, true, '연도 선택'); });
+    refillSelect($('fLeaveMonth'), function (x) { fillMonths(x, false); });
+    refillSelect($('fRetYear'), function (x) { fillYears(x, true, '연도 선택', 2032, 2024); });
+    refillSelect($('fRetMonth'), function (x) { fillMonths(x, false); });
+    refillSelect($('fMeetTime'), function (x) { fillTimes(x, true); });
+    for (var w = 1; w <= 5; w++) {
+      var sel = $('fWeek' + w);
+      if (!sel) continue;
+      var v = sel.value;
+      Array.prototype.forEach.call(sel.options, function (op) {
+        op.textContent = op.value === '' ? L('선택 안 함', 'Not selected') : placeLabel(op.value);
+      });
+      sel.value = v;
+      var lab = sel.parentNode ? sel.parentNode.querySelector('.wk') : null;
+      if (lab) lab.textContent = L(w + '주차', 'Week ' + w);
+    }
+    var g = $('fGroup');
+    if (g && g.tagName === 'SELECT' && g.options.length) {
+      g.options[0].textContent = L('순을 선택해 주세요', 'Select your group');
+    }
+    document.querySelectorAll('[data-break-set]').forEach(function (box, i) {
+      var b = box.querySelector('.bs-head b');
+      if (b) b.textContent = L('쉰 기간 ' + (i + 1), 'Break ' + (i + 1));
+      var del = box.querySelector('.mini-btn.danger');
+      if (del) del.textContent = L('이 기간 삭제', 'Remove');
+      var ogt = box.querySelector('.og-text');
+      if (ogt) ogt.textContent = L('아직 쉬는 중입니다 (진행 중)', 'Still on leave (ongoing)');
+      var ls = box.querySelector('[data-role="start"]');
+      if (ls) ls.textContent = L('시작', 'Start');
+      var le = box.querySelector('[data-role="end"]');
+      if (le) le.textContent = L('끝', 'End');
+      refillSelect(box.querySelector('[data-k="sy"]'), function (x) { fillYears(x, true, '시작 연도'); });
+      refillSelect(box.querySelector('[data-k="sm"]'), function (x) { fillMonths(x, false); });
+      refillSelect(box.querySelector('[data-k="ey"]'), function (x) { fillYears(x, true, '종료 연도'); });
+      refillSelect(box.querySelector('[data-k="em"]'), function (x) { fillMonths(x, false); });
+    });
+    var btn = $('submitBtn');
+    if (btn && !btn.disabled) btn.textContent = L('가입 신청 제출', 'Submit sign-up request');
+  }
+
+  function showError(msg) {
+    var box = $('errorBox');
+    box.textContent = msg;
+    box.style.display = 'block';
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  $('signupForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    $('errorBox').style.display = 'none';
+
+    var name = trim($('fName').value);
+    var nameEn = trim($('fNameEn').value);
+    var community = $('fCommunity').value;
+    var groupEl = $('fGroup');
+    var svcY = $('fSvcYear').value;
+    if (!name) return showError(L('이름을 입력해 주세요.', 'Please enter your name.'));
+    if (!nameEn) return showError(L('영어 이름을 입력해 주세요.', 'Please enter your name in English.'));
+    if (!community) return showError(L('소속 공동체를 선택해 주세요.', 'Please select your community.'));
+    if (!svcY) return showError(L('순장 섬김 시작 연도를 선택해 주세요.', 'Please select the year you started serving as a leader.'));
+
+    var serving = checkedVal('serving');
+    if (!serving) return showError(L('지금 섬김 상태(활동 중/휴직 중)를 선택해 주세요.', 'Please select your current status (active / on leave).'));
+    var onLeave = serving === '휴직 중';
+    // 순 이름은 활동 중일 때만 받는다. 휴직 중이면 지금 맡은 순이 없을 수 있기 때문이다.
+    var group = onLeave ? '' : (groupEl ? trim(groupEl.value) : '');
+    if (!onLeave && !group) return showError(L('순 이름을 입력(선택)해 주세요.', 'Please enter (or select) your group name.'));
+
+    var phone = trim($('fPhone').value);
+    if (!phone) return showError(L('전화번호를 입력해 주세요. (사역원 연락용으로만 쓰며 공개하지 않습니다)', 'Please enter your phone number. (Used only for ministry contact; never shared.)'));
+
+    var roleExtra = [];
+    if ($('fRoleUnion').checked) roleExtra.push('연합순장');
+    if ($('fRoleCoord').checked) roleExtra.push('총무');
+
+    // 활동 중: 모임 문항 필수 + 주차 패턴·부담 수집 / 휴직 중: 모임 문항은 보내지 않음
+    var meetingDay = '', meetingTime = '', meetingCycle = '', pattern = {}, burden = '';
+    var leaveStart = '', retPlan = '', retYm = '';
+    if (!onLeave) {
+      meetingDay = $('fMeetDay').value;
+      meetingTime = $('fMeetTime').value;
+      meetingCycle = $('fMeetCycle').value;
+      if (!meetingDay || !meetingTime || !meetingCycle) {
+        return showError(L('정기 순모임 요일·시작 시간·주기를 선택해 주세요.', 'Please select your regular meeting day, start time, and frequency.'));
+      }
+      for (var w2 = 1; w2 <= 5; w2++) {
+        var v2 = $('fWeek' + w2).value;
+        if (v2) pattern[String(w2)] = v2;
+      }
+      burden = checkedVal('burden');
+    } else {
+      var ly = $('fLeaveYear').value, lm = $('fLeaveMonth').value;
+      if (!ly) return showError(L('쉬기 시작한 연도를 선택해 주세요.', 'Please select the year your leave started.'));
+      leaveStart = ly + '-' + lm;
+      retPlan = checkedVal('retPlan');
+      if (!retPlan) return showError(L('복귀 예정이 있는지(있음/미정) 선택해 주세요.', 'Please say whether a return is planned (planned / not decided).'));
+      if (retPlan === '있음') {
+        var ry = $('fRetYear').value, rm = $('fRetMonth').value;
+        retYm = ry ? (ry + '-' + rm) : '';
+      }
+    }
+
+    var training = checkedVal('training');
+    if (!training) return showError(L('제자훈련 이수 상태를 선택해 주세요.', 'Please select your discipleship-training status.'));
+
+    var careHelp = [];
+    document.querySelectorAll('.care-help').forEach(function (c) {
+      if (c.checked) careHelp.push(c.value);
+    });
+
+    var gate = checkedVal('hasBreak');
+    if (!gate) return showError(L('쉬었던 기간이 있는지(예/아니오) 선택해 주세요.', 'Please say whether you have taken a break (yes / no).'));
+    var breaks = [];
+    var badBreak = false;
+    if (gate === 'yes') {
+      document.querySelectorAll('[data-break-set]').forEach(function (box) {
+        var sy = box.querySelector('[data-k="sy"]').value, sm = box.querySelector('[data-k="sm"]').value;
+        var ongoing = box.querySelector('[data-k="ongoing"]').checked;
+        var ey = box.querySelector('[data-k="ey"]').value, em = box.querySelector('[data-k="em"]').value;
+        if (!sy) { badBreak = true; return; }
+        if (!ongoing && !ey) { badBreak = true; return; }
+        breaks.push({ start_ym: sy + '-' + sm, end_ym: ongoing ? '진행 중' : (ey + '-' + em) });
+      });
+      if (badBreak || !breaks.length) {
+        return showError(L('쉬었던 기간의 시작 연도와 종료(또는 진행 중)를 선택해 주세요.', 'Please select the start and the end (or ongoing) of each break period.'));
+      }
+    }
+
+    var payload = {
+      name: name, name_en: nameEn, community: community, group_name: group,
+      role_extra: roleExtra,
+      service_start: svcY,
+      serving_status: serving,
+      phone: phone,
+      meeting_day: meetingDay, meeting_time: meetingTime, meeting_cycle: meetingCycle,
+      meeting_pattern: pattern,
+      care_burden: burden, care_help: careHelp,
+      training_status: training,
+      training_year: training === '수료' ? trim($('fTrainYear').value) : '',
+      breaks_gate: gate, breaks: breaks,
+      leave_start_ym: leaveStart, return_plan: retPlan, return_ym: retYm
+    };
+
+    var btn = $('submitBtn');
+    btn.disabled = true; btn.textContent = L('제출 중…', 'Submitting…');
+    google.script.run
+      .withSuccessHandler(function (res) {
+        btn.disabled = false; btn.textContent = L('가입 신청 제출', 'Submit sign-up request');
+        if (res && res.ok) {
+          $('formBox').style.display = 'none';
+          $('doneBox').style.display = 'block';
+          window.scrollTo({ top: 0 });
+        } else if (res && res.reason === 'pending') {
+          $('formBox').style.display = 'none';
+          $('doneTitle').setAttribute('data-ko', '이미 신청이 접수되어 있습니다');
+          $('doneTitle').setAttribute('data-en', 'Your request was already submitted');
+          $('doneText').setAttribute('data-ko', '같은 계정으로 이미 가입 신청이 접수되어 승인 대기 중입니다. 승인이 완료되면 이메일로 안내해 드립니다.');
+          $('doneText').setAttribute('data-en', 'A sign-up request with this account has already been received and is waiting for approval. We will email you once it is approved.');
+          applyLang();
+          $('doneEn').textContent = 'Your sign-up request has already been submitted with this account and is waiting for approval. We will email you once it is approved.';
+          $('doneBox').style.display = 'block';
+          window.scrollTo({ top: 0 });
+        } else if (res && res.reason === 'already') {
+          $('formBox').style.display = 'none';
+          $('doneTitle').setAttribute('data-ko', '이미 승인된 계정입니다');
+          $('doneTitle').setAttribute('data-en', 'This account is already approved');
+          $('doneText').setAttribute('data-ko', '이 계정은 이미 승인되어 있습니다. 페이지를 새로고침하면 대시보드가 열립니다.');
+          $('doneText').setAttribute('data-en', 'This account is already approved. Refresh the page to open the dashboard.');
+          applyLang();
+          $('doneEn').textContent = 'This account is already approved. Refresh the page to open the dashboard.';
+          $('doneBox').style.display = 'block';
+          window.scrollTo({ top: 0 });
+        } else {
+          showError(L('제출 중 문제가 생겼습니다. 다시 시도해 주세요.', 'Something went wrong while submitting. Please try again.'));
+        }
+      })
+      .withFailureHandler(function (err) {
+        btn.disabled = false; btn.textContent = L('가입 신청 제출', 'Submit sign-up request');
+        showError(L('제출에 실패했습니다: ', 'Submission failed: ') + (err && err.message ? err.message : L('알 수 없는 오류', 'unknown error')));
+      })
+      .submitSignup(payload);
+  });
+
+  applyLang();
+})();
+</script>
+</body>
+</html>

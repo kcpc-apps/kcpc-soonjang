@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-ko="순장 서포트 대시보드 · 목양사역원" data-en="Leader Support Dashboard · Pastoral Ministry">순장 서포트 대시보드 · 목양사역원</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: #F4F5FA;
+    color: #1B2140;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header { background: #0D1333; color: #FFFFFF; padding: 18px 20px; position: relative; }
+  .lang-toggle {
+    position: absolute; top: 18px; right: 20px;
+    background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.40);
+    color: #FFF; border-radius: 999px; padding: 6px 14px;
+    font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+
+  header .org { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+  header .org-en { font-size: 12px; color: #C6CDFF; margin-top: 2px; }
+  main { flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px; }
+  .card {
+    background: #FFFFFF; border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(13, 19, 51, 0.10);
+    max-width: 560px; width: 100%; padding: 32px 28px;
+  }
+  .card h1 { font-size: 22px; font-weight: 700; color: #0D1333; margin-bottom: 16px; }
+  .card p { font-size: 15px; line-height: 1.7; margin-bottom: 14px; }
+  .card p strong { color: #0D1333; }
+  .btn {
+    display: block; width: 100%; text-align: center;
+    background: #0D1333; color: #FFFFFF; font-size: 16px; font-weight: 700;
+    text-decoration: none; border-radius: 999px; padding: 16px 20px; margin-bottom: 12px;
+  }
+  .card .en { border-top: 1px solid #E3E6F2; padding-top: 16px; font-size: 13.5px; line-height: 1.65; color: #5F6B7A; }
+  footer { text-align: center; padding: 18px 16px 22px; font-size: 12px; color: #8A93A6; }
+  .gate-block { display: none; }
+</style>
+</head>
+<body>
+  <header>
+    <button type="button" class="lang-toggle" id="langToggle">EN</button>
+    <div class="org">목양사역원 Dashboard</div>
+    <div class="org-en">Pastoral Ministry Dashboard</div>
+  </header>
+  <main>
+    <div class="card">
+      <div class="gate-block" id="gate-pending">
+        <h1 data-ko="가입 승인 대기 중입니다" data-en="Your sign-up is waiting for approval">가입 승인 대기 중입니다</h1>
+        <p><strong id="gatePendingName"></strong><span data-ko="님의 가입 신청이 접수되어 목양사역원 관리자의 승인을 기다리고 있습니다." data-en="'s sign-up request has been received and is waiting for approval from the Pastoral Ministry team.">님의 가입 신청이 접수되어 목양사역원 관리자의 승인을 기다리고 있습니다.</span></p>
+        <p data-ko="승인이 완료되면 이메일로 안내해 드립니다. 승인 후에는 같은 주소로 접속하시면 바로 대시보드를 이용하실 수 있습니다." data-en="We will email you when the approval is complete. After that, open the same address to use the dashboard right away.">승인이 완료되면 이메일로 안내해 드립니다. 승인 후에는 같은 주소로 접속하시면 바로 대시보드를 이용하실 수 있습니다.</p>
+        <a class="btn" id="gatePendingRetry" href="#" data-ko="다시 확인하기" data-en="Check again">다시 확인하기</a>
+        <p class="en en-note">Your sign-up request has been received and is waiting for approval from the Pastoral Ministry team. We will email you when it is approved.</p>
+      </div>
+      <div class="gate-block" id="gate-rejected">
+        <h1 data-ko="가입 신청이 승인되지 않았습니다" data-en="Your sign-up request was not approved">가입 신청이 승인되지 않았습니다</h1>
+        <p data-ko="보내주신 가입 신청이 이번에는 승인되지 않았습니다. 신청 내용에 확인이 필요한 부분이 있으면 목양사역원(<strong>soon@kcpc.org</strong>)으로 문의해 주세요." data-en="Your sign-up request was not approved this time. If anything in your request needs checking, please contact the Pastoral Ministry (<strong>soon@kcpc.org</strong>).">보내주신 가입 신청이 이번에는 승인되지 않았습니다. 신청 내용에 확인이 필요한 부분이 있으면 목양사역원(<strong>soon@kcpc.org</strong>)으로 문의해 주세요.</p>
+        <p class="en en-note">Your sign-up request was not approved this time. If you have questions, please contact the Pastoral Ministry at soon@kcpc.org.</p>
+      </div>
+      <div class="gate-block" id="gate-setup">
+        <h1 data-ko="파일럿 준비 중입니다" data-en="The pilot is being prepared">파일럿 준비 중입니다</h1>
+        <p data-ko="순장 서포트 대시보드 파일럿을 준비하고 있습니다. 잠시 후 다시 접속해 주세요." data-en="The Leader Support Dashboard pilot is being prepared. Please check back shortly.">순장 서포트 대시보드 파일럿을 준비하고 있습니다. 잠시 후 다시 접속해 주세요.</p>
+        <a class="btn" id="gateSetupRetry" href="#" data-ko="다시 확인하기" data-en="Check again">다시 확인하기</a>
+        <p class="en en-note">The Leader Support Dashboard pilot is being prepared. Please check back shortly.</p>
+      </div>
+    </div>
+  </main>
+  <footer>© 2026 Young Ma Studio</footer>
+<script>
+(function () {
+  var lang = 'ko';
+  try { lang = localStorage.getItem('ym14-lang') || 'ko'; } catch (e) {}
+  if (lang !== 'en' && lang !== 'ko') lang = 'ko';
+  function applyLang() {
+    document.querySelectorAll('[data-ko]').forEach(function (el) {
+      var v = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-ko');
+      if (v == null) return;
+      if (el.tagName === 'OPTION' || el.tagName === 'TITLE') el.textContent = v;
+      else el.innerHTML = v;
+    });
+    document.querySelectorAll('.en-note').forEach(function (el) {
+      el.style.display = lang === 'en' ? 'none' : '';
+    });
+    var b = document.getElementById('langToggle');
+    if (b) b.textContent = lang === 'en' ? '한국어' : 'EN';
+    document.documentElement.lang = lang === 'en' ? 'en' : 'ko';
+  }
+  var lt = document.getElementById('langToggle');
+  if (lt) lt.addEventListener('click', function () {
+    lang = lang === 'en' ? 'ko' : 'en';
+    try { localStorage.setItem('ym14-lang', lang); } catch (e) {}
+    applyLang();
+  });
+  var g = window.__GATE__ || { status: 'setup' };
+  var block = document.getElementById('gate-' + g.status) || document.getElementById('gate-setup');
+  if (block) block.style.display = 'block';
+  if (g.name) {
+    var n = document.getElementById('gatePendingName');
+    if (n) n.textContent = g.name;
+  }
+  applyLang();
+  ['gatePendingRetry', 'gateSetupRetry'].forEach(function (id) {
+    var a = document.getElementById(id);
+    if (a && g.appUrl) a.href = g.appUrl;
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-ko="순장 서포트 대시보드 · 목양사역원" data-en="Leader Support Dashboard · Pastoral Ministry">순장 서포트 대시보드 · 목양사역원</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: #F4F5FA;
+    color: #1B2140;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background: #0D1333;
+    color: #FFFFFF;
+    padding: 18px 20px;
+    position: relative;
+  }
+  .lang-toggle {
+    position: absolute; top: 18px; right: 20px;
+    background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.40);
+    color: #FFF; border-radius: 999px; padding: 6px 14px;
+    font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+
+  header .org {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  header .org-en {
+    font-size: 12px;
+    color: #C6CDFF;
+    margin-top: 2px;
+  }
+  main {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 16px;
+  }
+  .card {
+    background: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(13, 19, 51, 0.10);
+    max-width: 560px;
+    width: 100%;
+    padding: 32px 28px;
+  }
+  .card h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0D1333;
+    margin-bottom: 16px;
+  }
+  .card p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+  .card p strong { color: #0D1333; }
+  .card .steps {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+  .card .apology {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+  }
+  .btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: #0D1333;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+  }
+  .btn:last-of-type { margin-bottom: 24px; }
+  .card .en {
+    border-top: 1px solid #E3E6F2;
+    padding-top: 16px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #5F6B7A;
+  }
+  footer {
+    text-align: center;
+    padding: 18px 16px 22px;
+    font-size: 12px;
+    color: #8A93A6;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <button type="button" class="lang-toggle" id="langToggle">EN</button>
+    <div class="org">목양사역원 Dashboard</div>
+    <div class="org-en">Pastoral Ministry Dashboard</div>
+  </header>
+  <main>
+    <div class="card">
+      <h1 data-ko="순장 서포트 대시보드에 오신 것을 환영합니다" data-en="Welcome to the Leader Support Dashboard">순장 서포트 대시보드에 오신 것을 환영합니다</h1>
+      <p data-ko="이곳은 KCPC 순장과 목양사역원만 이용할 수 있는 공간입니다. 교회 계정(kcpc.org)으로 로그인해 주시면 바로 이용하실 수 있습니다. 아래 순서대로 계정을 바꾸어 다시 접속해 주세요." data-en="This space is only for KCPC small-group leaders and the Pastoral Ministry team. Sign in with your church account (kcpc.org) to use it right away. Please switch accounts in the order below and come back.">이곳은 KCPC 순장과 목양사역원만 이용할 수 있는 공간입니다. 교회 계정(kcpc.org)으로 로그인해 주시면 바로 이용하실 수 있습니다. 아래 순서대로 계정을 바꾸어 다시 접속해 주세요.</p>
+      <p data-ko="교회 계정이 없으신 순장님은 먼저 <strong>ithelpdesk@kcpc.org</strong>로 문의해 교회 계정을 만드신 뒤, 목양사역원(<strong>soon@kcpc.org</strong>)으로 연락해 주세요." data-en="If you do not have a church account yet, first contact <strong>ithelpdesk@kcpc.org</strong> to create one, then let the Pastoral Ministry (<strong>soon@kcpc.org</strong>) know.">교회 계정이 없으신 순장님은 먼저 <strong>ithelpdesk@kcpc.org</strong>로 문의해 교회 계정을 만드신 뒤, 목양사역원(<strong>soon@kcpc.org</strong>)으로 연락해 주세요.</p>
+      <p class="steps" data-ko="1. 아래 '계정 전환하기'를 눌러 교회 계정(kcpc.org)으로 전환하세요.<br>2. 이 페이지로 돌아와 '다시 시도하기'를 눌러 주세요." data-en="1. Tap 'Switch Google account' below to switch to your church account (kcpc.org).<br>2. Come back to this page and tap 'Try again'.">1. 아래 'Switch Google account'를 눌러 교회 계정(kcpc.org)으로 전환하세요.<br>2. 이 페이지로 돌아와 'Try again'을 눌러 주세요.</p>
+      <p class="apology" data-ko="불편을 드려서 죄송합니다." data-en="Sorry for the inconvenience.">불편을 드려서 죄송합니다.</p>
+      <a class="btn" href="https://myaccount.google.com/" target="_blank" rel="noopener" data-ko="계정 전환하기" data-en="Switch Google account">Switch Google account</a>
+      <a class="btn" href="https://script.google.com/a/macros/kcpc.org/s/AKfycbzOEo_9QOLGqgPiWxsn2r7_yvMJn7uWPTkX0ZYanIgm4w69guDDfT8SUZyIkOcAfEAF/exec" data-ko="다시 시도하기" data-en="Try again">Try again</a>
+      <p class="en en-note">This dashboard is for KCPC small-group leaders and the Pastoral Ministry team. Please sign in with your kcpc.org account.</p>
+    </div>
+  </main>
+  <footer>© 2026 Young Ma Studio</footer>
+<script>
+(function () {
+  var lang = 'ko';
+  try { lang = localStorage.getItem('ym14-lang') || 'ko'; } catch (e) {}
+  if (lang !== 'en' && lang !== 'ko') lang = 'ko';
+  function applyLang() {
+    document.querySelectorAll('[data-ko]').forEach(function (el) {
+      var v = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-ko');
+      if (v == null) return;
+      if (el.tagName === 'OPTION' || el.tagName === 'TITLE') el.textContent = v;
+      else el.innerHTML = v;
+    });
+    document.querySelectorAll('.en-note').forEach(function (el) {
+      el.style.display = lang === 'en' ? 'none' : '';
+    });
+    var b = document.getElementById('langToggle');
+    if (b) b.textContent = lang === 'en' ? '한국어' : 'EN';
+    document.documentElement.lang = lang === 'en' ? 'en' : 'ko';
+  }
+  var lt = document.getElementById('langToggle');
+  if (lt) lt.addEventListener('click', function () {
+    lang = lang === 'en' ? 'ko' : 'en';
+    try { localStorage.setItem('ym14-lang', lang); } catch (e) {}
+    applyLang();
+  });
+  applyLang();
+})();
+</script>
+</body>
+</html>
