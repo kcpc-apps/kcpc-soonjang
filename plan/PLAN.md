@@ -8,7 +8,8 @@
 이 절이 현재 상태의 정본이다. 아래 본문에는 초기안과 종료된 항목이 섞여 있어, 해당 절마다 표시를 달아 뒀다.
 
 **현재 상태**
-- 라이브: 배포 버전 68, https://tinyurl.com/kcpc-soonjang (Google Apps Script 웹앱, 배포 계정 youngmin.ma@kcpc.org, 소스 ~/workspace/clasp-soonjang/, 배포는 clasp push → 새 버전 생성 → 같은 배포 ID 갱신)
+- 라이브: 배포 버전 69, https://tinyurl.com/kcpc-soonjang (Google Apps Script 웹앱, 배포 계정 youngmin.ma@kcpc.org, 소스 ~/workspace/clasp-soonjang/, 배포는 deploy.sh 사용: 1단계 백업+diff, --push로 clasp 배포+md5 검증+GitHub 동기화)
+- 시스템 다크 모드 (2026-12-24, v69): 안수집사회 대시보드 v84와 맞춘 변경. 메인 화면은 기존 수동 테마(라이트/다크 차콜)가 있고, 저장된 선택이 없으면 기기 시스템 설정을 따라 자동 선택한다. 게이트·안내·가입 화면은 @media (prefers-color-scheme: dark) 오버라이드, 게이트 클라이언트 고정 색상 컴포넌트는 다크 차콜 오버라이드로 대응. 라이트 화면은 기존과 동일. 교회 앱 한쪽을 바꾸면 다른 쪽에도 같은 변경을 적용한다는 상시 규칙(2026-12-24)의 첫 적용 사례.
 - 저장소: 구글 시트 "순장 서포트 파일럿 시트" (탭 5개: members·breaks·messages·notes·backup_log, members 전체 28열, name_en 포함 확장 컬럼 9개)
 - 게이트: kcpc.org 도메인 확인 + members 명단 대조 (가입 폼 → 승인 대기 → 승인). 역할은 순장·목사님·관리자 3종이며, 목양사역원 11명은 관리자로 개방 완료
 - 백업: 매일 03시 자동 실행 (데이터가 바뀐 날만 복사하며, 시트가 안 바뀐 날은 로그 없이 건너뜀. 마지막 백업 2026-11-15이며 이후 시트 무변경이라 건너뜀이 정상 동작임이 2026-12-20 코드·로그 대조로 확인됨), 소유자 내 드라이브 전용 폴더에 열람자 3명
@@ -54,7 +55,7 @@
 - 파일럿 연결: 휴직자 경로 검증 과제는 폐기한다. 1단계는 현직 참여자 검증에 집중한다.
 
 **플랜 추가 항목 (2026-12-20 GitHub·DB 이전)**
-- GitHub 코드 이전 (2026-12-20 사용자 승인으로 실행 시작, 2026-12-21 인도 방향으로 소유 형태 갱신): 상시 허락 범위 확정 (비공개 저장소에 코드와 플랜 문서만, 배포가 나갈 때마다 자동 동기화, 허락 재요청 없음). 완료된 것: 로컬 clasp-soonjang에 git 초기화, .gitignore·README(식별자·배포 절차·동기화 규칙) 작성, plan/ 사본(PLAN·USE_CASES·DASHBOARD_CANDIDATES) 포함, v66 상태로 첫 로컬 커밋, 개인 계정에 빈 private 저장소 youngmma/kcpc-soonjang 생성 (2026-12-20, 아직 push 없음). 소유 형태 변경: 개인 계정 + collaborator 초대는 임시방편이라, 최종 소유는 GitHub Organization kcpc-apps (2026-12-21 이름 확정, 임원 공동 소유)로 한다. **이전 완료 (2026-12-24 사용자 시작 지시로 실행)**: 조직 저장소 kcpc-apps/kcpc-soonjang (Private) 생성, 라이브 v68 소스와 이어받기 패키지(START-HERE·SOP·AI-INSTRUCTIONS·CHANGELOG) 포함 전 파일 첫 push 완료 (원격 커밋 a9cb32e로 확인). 조직부터 만드는 쪽으로 확정돼 개인 계정의 빈 저장소 youngmma/kcpc-soonjang은 쓰지 않으며, 삭제 여부는 사용자 결정으로 남긴다. 매일 체크 크론에 배포 회차 자동 동기화 단계(GitHub 커넥터 snapshot push)를 추가했다. GitHub 앱 커넥터는 저장소 생성이 403으로 막혀 조직 저장소는 브라우저로 만들었고, 파일 push는 커넥터로 한다 (앱 설치에서 이 저장소를 선택해야 접근된다). 이전은 코드 사본 이전일 뿐 배포·운영 계정(교회 구글 계정)은 바뀌지 않는다.
+- GitHub 코드 이전 (2026-12-20 사용자 승인으로 실행 시작, 2026-12-21 인도 방향으로 소유 형태 갱신): 상시 허락 범위 확정 (비공개 저장소에 코드와 플랜 문서만, 배포가 나갈 때마다 자동 동기화, 허락 재요청 없음). 완료된 것: 로컬 clasp-soonjang에 git 초기화, .gitignore·README(식별자·배포 절차·동기화 규칙) 작성, plan/ 사본(PLAN·USE_CASES·DASHBOARD_CANDIDATES) 포함, v66 상태로 첫 로컬 커밋, 개인 계정에 빈 private 저장소 youngmma/kcpc-soonjang 생성 (2026-12-20, 아직 push 없음). 소유 형태 변경: 개인 계정 + collaborator 초대는 임시방편이라, 최종 소유는 GitHub Organization kcpc-apps (2026-12-21 이름 확정, 임원 공동 소유)로 한다. **이전 완료 (2026-12-24 사용자 시작 지시로 실행)**: 조직 저장소 kcpc-apps/kcpc-soonjang (Private) 생성, 라이브 v68 소스와 이어받기 패키지(START-HERE·SOP·AI-INSTRUCTIONS·CHANGELOG) 포함 전 파일 첫 push 완료 (원격 커밋 a9cb32e로 확인). 개인 계정의 빈 저장소 youngmma/kcpc-soonjang은 쓰지 않으며 2026-12-24 삭제 완료했다 (빈 저장소임을 확인한 뒤 삭제, 삭제 후 404 확인). 매일 체크 크론에 배포 회차 자동 동기화 단계(GitHub 커넥터 snapshot push)를 추가했다. GitHub 앱 커넥터는 저장소 생성이 403으로 막혀 조직 저장소는 브라우저로 만들었고, 파일 push는 커넥터로 한다 (앱 설치에서 이 저장소를 선택해야 접근된다). 이전은 코드 사본 이전일 뿐 배포·운영 계정(교회 구글 계정)은 바뀌지 않는다.
 - DB 이전은 보류 유지 (2026-12-20 재확인): 저장소는 구글 시트가 정본이며, DB 전환 신호 3개(공동체별 열람 범위 분리 요구 / 승인·관리 노동 과다 / 앱이 눈에 띄게 느려질 때) 중 하나가 켜질 때만 재검토한다. 현재 어느 신호도 켜지지 않았다. 신호가 켜져도, 데이터가 순장 개인정보이고 교회 구글 계정 안에 있으므로 이전 대상 DB의 소유 계정과 보관 방식을 먼저 결정한 뒤에 진행한다.
 
 **플랜 추가 항목 (2026-12-24 앱 리뷰 + 교회 홈페이지 클릭 실측, 사용자 지시로 반영)**
