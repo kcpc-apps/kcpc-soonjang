@@ -41,6 +41,15 @@
   .card .en { border-top: 1px solid #E3E6F2; padding-top: 16px; font-size: 13.5px; line-height: 1.65; color: #5F6B7A; }
   footer { text-align: center; padding: 18px 16px 22px; font-size: 12px; color: #8A93A6; }
   .gate-block { display: none; }
+  /* System dark mode (2026-12-24) */
+  @media (prefers-color-scheme: dark) {
+    body { background: #0E1122; color: #E6E9F5; }
+    header { background: #0A0E24; }
+    .card { background: #1B2140; box-shadow: 0 2px 12px rgba(0,0,0,.45); }
+    .card h1, .card p strong { color: #FFFFFF; }
+    .btn { background: #EDEFF7; color: #0D1333; }
+    .card .en { border-top-color: #2E3554; color: #A6ADC4; }
+  }
 </style>
 </head>
 <body>

@@ -114,6 +114,34 @@
   .ym-pf-actions{display:flex;gap:8px;margin-top:18px}
   .ym-pf-actions .save{flex:1;background:#0D1333;color:#fff;border:0;border-radius:999px;padding:13px;font:inherit;font-weight:700;cursor:pointer}
   .ym-pf-actions .close{background:#fff;border:1px solid #C9CFDF;border-radius:999px;padding:13px 20px;font:inherit;font-weight:700;cursor:pointer}
+  /* Dark (blackboard) overrides for fixed-color components (2026-12-24, system dark mode support) */
+  :root[data-theme="blackboard"] .ym-preview-banner{background:rgba(232,163,61,.16);color:#F2D98C}
+  :root[data-theme="blackboard"] .ym-appr-btn.ok{background:#E7C46B;color:#241E12}
+  :root[data-theme="blackboard"] .ym-appr-btn.no{background:transparent;color:#F0A868;border-color:rgba(240,168,104,.55)}
+  :root[data-theme="blackboard"] .ym-appr-btn.sub{background:transparent;color:#F5EFE3}
+  :root[data-theme="blackboard"] .ym-appr-msg{color:#7BD8A4}
+  :root[data-theme="blackboard"] .ym-chip.open{background:rgba(232,163,61,.18);color:#E8A33D}
+  :root[data-theme="blackboard"] .ym-chip.done{background:rgba(123,216,164,.16);color:#7BD8A4}
+  :root[data-theme="blackboard"] .ym-viewas-bar{background:rgba(232,163,61,.13);border-color:rgba(232,163,61,.45)}
+  :root[data-theme="blackboard"] .ym-viewas-bar label{color:#F2D98C}
+  :root[data-theme="blackboard"] .ym-viewas-bar select{background:#2B2721;color:#F5EFE3;border-color:rgba(240,230,214,.35)}
+  :root[data-theme="blackboard"] .ym-viewas-badge{background:rgba(232,122,40,.20);color:#F0A868;border-color:rgba(240,168,104,.5)}
+  :root[data-theme="blackboard"] .ym-viewas-back{background:rgba(120,160,255,.14);color:#A9C6F5;border-color:rgba(120,160,255,.4)}
+  :root[data-theme="blackboard"] .ym-modal-card{background:#2B2721;color:#F5EFE3}
+  :root[data-theme="blackboard"] .ym-modal-card h3{color:#F5EFE3}
+  :root[data-theme="blackboard"] .ym-pf fieldset{border-top-color:rgba(240,230,214,.20)}
+  :root[data-theme="blackboard"] .ym-pf legend{color:#F5EFE3}
+  :root[data-theme="blackboard"] .ym-pf .hint{color:#CFC4AE}
+  :root[data-theme="blackboard"] .ym-pf input[type="text"],:root[data-theme="blackboard"] .ym-pf input[type="tel"],:root[data-theme="blackboard"] .ym-pf input[type="time"],:root[data-theme="blackboard"] .ym-pf input[type="number"],:root[data-theme="blackboard"] .ym-pf select{background:#211D18;color:#F5EFE3;border-color:rgba(240,230,214,.30)}
+  :root[data-theme="blackboard"] .ym-pf select:disabled{background:#211D18;color:#9C9081}
+  :root[data-theme="blackboard"] .ym-pf .break-set{border-color:rgba(240,230,214,.20)}
+  :root[data-theme="blackboard"] .ym-pf .mini-btn{background:transparent;color:#F5EFE3;border-color:rgba(240,230,214,.35)}
+  :root[data-theme="blackboard"] .ym-pf .mini-btn.danger{color:#F0A868;border-color:rgba(240,168,104,.5)}
+  :root[data-theme="blackboard"] .ym-pf-pending{background:rgba(232,163,61,.14);border-color:rgba(232,163,61,.45);color:#F2D98C}
+  :root[data-theme="blackboard"] .ym-pf-msg.ok{color:#7BD8A4}
+  :root[data-theme="blackboard"] .ym-pf-msg.err{color:#F0A868}
+  :root[data-theme="blackboard"] .ym-pf-actions .save{background:#E7C46B;color:#241E12}
+  :root[data-theme="blackboard"] .ym-pf-actions .close{background:transparent;color:#F5EFE3;border-color:rgba(240,230,214,.35)}
 </style>
 <script>
 (function () {

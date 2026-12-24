@@ -75,6 +75,26 @@
   #doneBox h1 { margin-bottom: 12px; }
   #doneBox p { font-size: 15px; line-height: 1.7; margin-bottom: 12px; }
   footer { text-align: center; padding: 18px 16px 22px; font-size: 12px; color: #8A93A6; }
+  /* System dark mode (2026-12-24) */
+  @media (prefers-color-scheme: dark) {
+    body { background: #0E1122; color: #E6E9F5; }
+    header { background: #0A0E24; }
+    .card { background: #1B2140; box-shadow: 0 2px 12px rgba(0,0,0,.45); }
+    .card h1, legend { color: #FFFFFF; }
+    .card .lead { color: #C3C9DE; }
+    .hint, .email-line { color: #A6ADC4; }
+    .email-line b { color: #FFFFFF; }
+    fieldset { border-top-color: #2E3554; }
+    input[type="text"], input[type="tel"], input[type="number"], input[type="time"], select { background: #141830; color: #EDEFF7; border-color: #3A4160; }
+    select:disabled { background: #10142B; color: #6E7690; }
+    label.lb .opt { color: #8A93A6; }
+    .req { color: #F0857D !important; }
+    .mini-btn { background: transparent; color: #EDEFF7; border-color: #3A4160; }
+    .mini-btn.danger { color: #F0857D; border-color: rgba(240,133,125,.45); }
+    .submit-btn { background: #EDEFF7; color: #0D1333; }
+    .break-set { border-color: #2E3554; }
+    .error-box { background: #3A1D1A; border-color: #7A3B32; color: #F5B8B0; }
+  }
 </style>
 </head>
 <body>

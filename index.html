@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
-<script>(function(){var t='whiteboard';try{var s=localStorage.getItem('ym14-theme');if(s==='blackboard'||s==='whiteboard')t=s;}catch(e){}document.documentElement.setAttribute('data-theme',t);try{var l=localStorage.getItem('ym14-lang');if(l==='en'||l==='ko')document.documentElement.lang=l;}catch(e){}})();</script>
+<script>(function(){var t='whiteboard';try{var s=localStorage.getItem('ym14-theme');if(s==='blackboard'||s==='whiteboard')t=s;else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='blackboard';}catch(e){}document.documentElement.setAttribute('data-theme',t);try{var l=localStorage.getItem('ym14-lang');if(l==='en'||l==='ko')document.documentElement.lang=l;}catch(e){}})();</script>
 <link rel="icon" href="data:,"/>
 <script>
 /* Storage scrub + click rescue — second line of defense for the UAT click
