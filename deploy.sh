@@ -70,10 +70,10 @@ done
 [ "$FAIL" = "0" ] && echo "전 파일 md5 일치" || { echo "검증 실패 — 배포 상태를 직접 확인하세요"; exit 1; }
 
 echo "== GitHub 동기화 (kcpc-apps/kcpc-soonjang) =="
-git add $CODE_FILES plan/PLAN.md plan/DASHBOARD_CANDIDATES.md plan/USE_CASES.md README.md START-HERE.md HANDOVER.md SOP.md DAILY-CHECK.md AI-INSTRUCTIONS.md CHANGELOG.md deploy.sh snapshot.sh 2>/dev/null || true
+git add $CODE_FILES plan/PLAN.md plan/DASHBOARD_CANDIDATES.md plan/USE_CASES.md plan/PILOT-ANNOUNCEMENT.md plan/LEADERS-SUBDOMAIN-REQUEST.md plan/ENTRANCE-SPLIT-DESIGN.md README.md START-HERE.md START-HERE-ALL.md HANDOVER.md SOP.md DAILY-CHECK.md AI-INSTRUCTIONS.md CHANGELOG.md deploy.sh snapshot.sh 2>/dev/null || true
 git commit -m "$V $DESC" >/dev/null 2>&1 || echo "(로컬 커밋: 변경 없음)"
 PATHS_FILE=$(mktemp)
-for f in $CODE_FILES README.md START-HERE.md HANDOVER.md SOP.md DAILY-CHECK.md AI-INSTRUCTIONS.md CHANGELOG.md deploy.sh snapshot.sh plan/PLAN.md plan/DASHBOARD_CANDIDATES.md plan/USE_CASES.md; do
+for f in $CODE_FILES README.md START-HERE.md START-HERE-ALL.md HANDOVER.md SOP.md DAILY-CHECK.md AI-INSTRUCTIONS.md CHANGELOG.md deploy.sh snapshot.sh plan/PLAN.md plan/DASHBOARD_CANDIDATES.md plan/USE_CASES.md plan/PILOT-ANNOUNCEMENT.md plan/LEADERS-SUBDOMAIN-REQUEST.md plan/ENTRANCE-SPLIT-DESIGN.md; do
   [ -f "$WORK/$f" ] && printf '%s\0' "$f" >> "$PATHS_FILE"
 done
 OUT=$(/opt/hatch/bin/github push-files --owner kcpc-apps --repo kcpc-soonjang --branch main \

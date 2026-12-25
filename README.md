@@ -1,6 +1,6 @@
 # KCPC 순장 서포트 앱 (kcpc-soonjang)
 
-와싱톤중앙장로교회(KCPC) 목양사역원이 순장들을 서포트하는 Google Apps Script 웹앱의 **코드 사본과 플랜 문서**를 보관하는 저장소입니다. 버전 이력과 백업이 목적이며, 실제 배포와 운영은 아래 Apps Script 프로젝트에서 이뤄집니다.
+와싱톤중앙장로교회(KCPC) 목양사역원이 순장들을 서포트하는 Google Apps Script 웹앱의 **코드와 플랜 문서의 정본**을 보관하는 저장소입니다. 버전 이력과 백업이 목적이며, 실제 배포와 운영은 아래 Apps Script 프로젝트에서 이뤄집니다.
 
 **처음 맡은 사람은 `START-HERE.md`부터 읽으세요.** 필요한 계정, 읽는 순서, AI 도구로 시작하는 법이 거기 있습니다. 이 저장소는 GitHub 조직 **kcpc-apps** 아래 임원 공동 소유입니다 (2026-12-24 개인 계정에서 이전).
 
@@ -36,7 +36,7 @@
 - `signup.html` — 가입 폼
 - `notice.html` — 안내 화면
 - `appsscript.json`, `.clasp.json` — Apps Script / clasp 설정
-- `plan/` — 플랜 문서 사본 (아래 "문서 정본" 참조)
+- `plan/` — 플랜 문서 정본 (아래 "문서 정본" 참조)
 
 ## 배포 절차
 
@@ -49,8 +49,8 @@
 
 ## 문서 정본
 
-- 플랜의 정본은 에이전트 워크스페이스의 `~/workspace/church-leader-app/` (PLAN.md, USE_CASES.md, DASHBOARD_CANDIDATES.md) 입니다.
-- 이 저장소의 `plan/` 은 그 사본으로, 배포가 나갈 때마다 정본으로 갱신해 함께 커밋합니다. 내용이 어긋나면 정본이 우선합니다.
+- 플랜의 정본은 이 저장소의 `plan/` 입니다 (PLAN.md, USE_CASES.md, DASHBOARD_CANDIDATES.md와 준비 문서들). 승계 기준은 "이 저장소만 보고 이어받을 수 있어야 한다"이며, 그래서 정본을 저장소에 둡니다.
+- 운영 에이전트의 작업 폴더(`~/workspace/church-leader-app/`)에 같은 문서의 미러가 있을 수 있습니다. 내용이 어긋나면 저장소가 우선합니다. 미러에서 수정했으면 배포·커밋 전에 저장소 `plan/`으로 복사해 맞추고, `deploy.sh`가 배포 회차에 `plan/`을 GitHub에 동기화합니다.
 
 ## 동기화 규칙 (2026-12-20 사용자 상시 허락)
 

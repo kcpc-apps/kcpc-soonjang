@@ -10,6 +10,25 @@
 - 기준 상태 파일에 소스별 마지막 확인값(주보 날짜, 설교 영상 ID·제목, 교재 최신 문서, 알리는 말씀 최신 항목, 회의록 최신 회차, 소스별 연속 확인 불가 횟수)을 기록합니다. 파일이 없으면 현재 배포 소스에 반영된 내용을 기준으로 초기값을 만든 뒤, 같은 회차에서 평소와 같이 소스 대조를 진행합니다 (기준만 잡고 끝내지 않습니다). 매 회차 끝에 확인한 값으로 상태 파일을 갱신합니다
 - 지도자 편지와 리더십 편지의 마지막 확인 호수도 상태 파일에 함께 기록합니다
 
+## 소스 주소와 기준 상태 파일
+
+매일 대조하는 공식 출처의 주소입니다.
+
+- 주보: https://main.kcpc.org/주보-갤러리/ (갤러리에서 최신호를 책자 뷰어로 직접 읽는다)
+- 알리는 말씀: https://main.kcpc.org/알리는-말씀/
+- 순모임 허브: https://main.kcpc.org/순모임/ , 순모임 교재 페이지: https://main.kcpc.org/순모임-교재/
+- 교재 공개 API: https://main.kcpc.org/wp-json/wp/v2/dlp_document (WordPress REST, dlp_document 목록·상세. 문서 ID: 순모임 교재 192, 소그룹 사역 가이드북 193, 순장 자료 194)
+- 설교 영상: KCPC 공식 유튜브 https://www.youtube.com/@TheKCPC/videos (최신순 Videos 탭)
+- 지도자 편지: http://www.disciplen.com/List.asp?MenuID=121 (국제제자훈련원)
+- 리더십 편지: https://www.disciplen.com 의 '[리더십]' 최신 항목 (시리즈명 '목회자의 리더십 개발을 위한 편지', 앱 카드에는 올리지 않고 점검·보고만)
+- 회의록: FY2027 목양사역원 임원모임 회의록 https://docs.google.com/document/d/1tX0biSBHPL5XNx39iVJ416m9QWol9OMrz-BPBrXy0rU/edit (교회 계정으로 로그인한 브라우저로만 읽힌다)
+
+기준 상태 파일 (운영 에이전트 작업 폴더에 두는 상태 파일이며 저장소에는 올리지 않습니다. 후임이 다른 환경에서 시작하면 아래 이름으로 새로 만들고, 첫 회차에 배포 소스의 현재 반영값을 초기값으로 채웁니다):
+
+- `~/workspace/goals/kcpc/hidden_files/daily_content_state.json` — 소스별 마지막 확인값(주보 날짜, 설교 영상 ID·제목, 교재 최신 문서, 알리는 말씀 최신 항목, 회의록 최신 회차, 배포 버전, 소스별 연속 확인 불가 횟수)
+- `~/workspace/goals/kcpc/hidden_files/last_leader_letter.json` — 지도자 편지 마지막 확인 호수와 리더십 편지 leadership_latest_confirmed
+- `~/workspace/goals/kcpc/hidden_files/last_summary.md` — 가장 최근 설교 요약 전문 (파일 최상단에 실행 날짜·영상 제목·날짜·설교자·본문·영상 URL)
+
 ## 배포 절차 (변경이 있는 날만)
 
 `deploy.sh vNN "변경 설명" --push` 를 씁니다. 스크립트가 라이브 백업, 차이 확인, clasp push, 버전 생성, 배포 갱신, 배포본 pull md5 대조, GitHub 동기화까지 수행합니다. 스크립트를 쓰지 않는 환경에서는 같은 순서를 손으로 밟습니다: 소스 반영과 자체 확인 후 clasp로 push --force, create-version, update-deployment(Deployment ID는 README 참조), 배포 후 임시 폴더에 pull 해서 바뀐 파일의 md5가 로컬 소스와 일치하는지 대조.
