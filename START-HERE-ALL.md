@@ -1,42 +1,44 @@
 # KCPC 대시보드 전체 시작 안내 (START-HERE-ALL)
 
-이 문서는 KCPC의 대시보드 두 개를 한곳에서 시작하기 위한 안내입니다. 사람이 직접 해도 되고, AI 도구(Muse, Claude, 그 외 어떤 AI든)의 도움을 받아도 됩니다. 두 대시보드 중 하나만 다룰 때도 시작점은 이 문서이고, 앱별 자세한 절차는 각 앱의 START-HERE가 정본입니다.
+## 쓰는 법 — 이 문서 하나로 시작합니다
 
-## 대시보드 목록
+이 문서의 주소를 AI(Muse, Claude, 그 외 어떤 AI든)에게 주고, 아래 한 줄만 붙여 넣으면 됩니다. 나머지는 AI가 이 문서에 적힌 순서대로 알아서 합니다.
+
+```
+이 문서를 읽고, 적힌 순서대로 시작해줘: <START-HERE-ALL 문서 주소>
+```
+
+- 문서 주소는 두 곳에 있습니다. 교회 드라이브 공유 폴더 03_SOP의 Google 문서 "START-HERE-ALL", 그리고 GitHub 저장소 kcpc-deacons-dashboard와 kcpc-soonjang의 루트 파일 START-HERE-ALL.md. 내용은 같습니다.
+- AI가 문서를 열려면 교회 계정(kcpc.org) 로그인이나 저장소 연결이 필요할 수 있습니다. AI가 열지 못한 문서가 있으면, AI는 추측하지 말고 무엇을 열지 못했는지 먼저 말해야 합니다.
+
+## AI가 따라야 할 시작 순서
+
+1. 이 문서를 끝까지 읽습니다.
+2. 다룰 앱을 정합니다. 사용자가 지목하지 않았으면 어느 앱인지 먼저 확인합니다.
+3. 그 앱의 START-HERE → SOP → AI-INSTRUCTIONS를 아래 저장소 주소에서 열어 읽습니다. 순장 앱은 plan/PLAN.md 맨 앞 "현재 상태와 현행 결정 요약" 절이 현재 사실의 정본입니다. 안수집사회 대시보드는 CHANGELOG 문서의 최신 행이 최근 변경의 정본입니다.
+4. 라이브 화면(아래 주소)과 데이터 상태를 확인합니다.
+5. 현재 상태, 라이브 버전, 아직 결정되지 않은 항목을 요약해 보고합니다.
+6. 사용자가 지시할 때까지 아무것도 바꾸지 않습니다. 배포, 발송, 설정 변경도 하지 않습니다.
+
+## 대시보드 목록과 주소
 
 ### 1. 안수집사회 대시보드
 
 - 라이브 주소: https://tinyurl.com/kcpc-deacons
-- 코드 저장소: GitHub 조직 kcpc-apps / kcpc-deacons-dashboard
-- 데이터: 스프레드시트 "안수집사회 대시보드 접근 기록" (공유 드라이브 안수집사회 > 2026-2027 > Dashboard 폴더 안)
-- 운영 패키지: 공유 드라이브 같은 Dashboard 폴더의 03_SOP (START-HERE, SOP, AI-INSTRUCTIONS, CHANGELOG, RESTORE, BACKLOG)와 이 저장소의 문서들
+- 코드 저장소: https://github.com/kcpc-apps/kcpc-deacons-dashboard
+- 데이터: 스프레드시트 "안수집사회 대시보드 접근 기록" — https://docs.google.com/spreadsheets/d/1O2ByDPxbS4e2KhesoTaUtiWJ5G8pmxo7i7ZFm0g_i5A/edit (공유 드라이브 안수집사회 > 2026-2027 > Dashboard 폴더 안)
+- 운영 패키지: 공유 드라이브 Dashboard 폴더 https://drive.google.com/drive/folders/1--gxboDtgwpuqqVFFOwiAOeF1bHm-Yg6 , 그 안의 03_SOP 폴더 https://drive.google.com/drive/folders/14Vbw3xjWPcZi9IQ6oDTTddAeGjPmg_fv (START-HERE, SOP, AI-INSTRUCTIONS, CHANGELOG, RESTORE, BACKLOG)와 저장소의 문서들
+- 변경 기록(CHANGELOG): https://docs.google.com/document/d/18aa-AqmOnafIA_yZHstJYdahoeeClHx6ltekP6uPErs/edit
 - 운영 주체: 안수집사회 임원 (예정)
-- 부속 공개 페이지: https://kcpc-apps.github.io/kcpc-pages/fy2027-report/ (로그인 없는 공개 회계보고, 저장소 kcpc-apps/kcpc-pages, 사진 없음)
+- 부속 공개 페이지: https://kcpc-apps.github.io/kcpc-pages/fy2027-report/ (로그인 없는 공개 회계보고, 저장소 https://github.com/kcpc-apps/kcpc-pages , 사진 없음)
 
 ### 2. 순장 서포트 앱
 
 - 라이브 주소: https://tinyurl.com/kcpc-soonjang
-- 코드 저장소: GitHub 조직 kcpc-apps / kcpc-soonjang
-- 데이터: 운영 시트 (소그룹훈련부 폴더)
+- 코드 저장소: https://github.com/kcpc-apps/kcpc-soonjang
+- 데이터: 교회 구글 시트 "순장 서포트 파일럿 시트" (소그룹훈련부 폴더)
 - 운영 패키지: 저장소 안의 문서 일체 (START-HERE, README, SOP, AI-INSTRUCTIONS, DAILY-CHECK, HANDOVER, plan/PLAN.md)
 - 운영 주체: 목양사역원 소그룹 멤버 (예정)
-
-## AI 도구로 시작하는 법 (Muse, Claude, 그 외 어떤 AI든 동일)
-
-1. 새 대화를 엽니다.
-2. 두 저장소(kcpc-deacons-dashboard, kcpc-soonjang)를 모두 연결하거나, 최소한 다룰 앱 저장소의 문서들을 첨부합니다.
-3. 읽는 순서: 이 문서(START-HERE-ALL)를 먼저 읽고, 다룰 앱의 START-HERE → SOP → AI-INSTRUCTIONS 순서로 읽습니다. 순장 앱은 plan/PLAN.md 맨 앞 "현재 상태와 현행 결정 요약" 절이 현재 사실의 정본입니다. 안수집사회 대시보드는 CHANGELOG 최신 행이 최근 변경의 정본입니다.
-4. 아래 첫 지시문을 그대로 복사해 보냅니다.
-
-```
-첨부한 문서들은 KCPC 교회 대시보드(안수집사회 대시보드와 순장 서포트 앱)의 운영 패키지입니다.
-먼저 START-HERE-ALL.md의 대시보드 목록과 공통 규칙을 기준으로 삼고,
-제가 지목한 앱의 START-HERE와 SOP, AI-INSTRUCTIONS를 읽어 주세요.
-현재 상태, 라이브 버전, 아직 결정되지 않은 항목을 요약해 주세요.
-제가 지시할 때까지 아무것도 바꾸지 마세요. 배포, 발송, 설정 변경도 하지 마세요.
-```
-
-5. AI의 요약이 실제 앱 화면과 시트 상태와 맞는지 확인한 뒤에 작업을 지시합니다.
 
 ## 계정과 권한
 
