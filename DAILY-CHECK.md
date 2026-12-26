@@ -23,7 +23,7 @@
 - 리더십 편지: https://www.disciplen.com 의 '[리더십]' 최신 항목 (시리즈명 '목회자의 리더십 개발을 위한 편지', 앱 카드에는 올리지 않고 점검·보고만)
 - 회의록: FY2027 목양사역원 임원모임 회의록 https://docs.google.com/document/d/1tX0biSBHPL5XNx39iVJ416m9QWol9OMrz-BPBrXy0rU/edit (교회 계정으로 로그인한 브라우저로만 읽힌다)
 
-기준 상태 파일 (운영 에이전트 작업 폴더에 두는 상태 파일이며 저장소에는 올리지 않습니다. 후임이 다른 환경에서 시작하면 아래 이름으로 새로 만들고, 첫 회차에 배포 소스의 현재 반영값을 초기값으로 채웁니다):
+기준 상태 파일 (운영 에이전트 작업 폴더에 두는 상태 파일이며 저장소에는 올리지 않습니다. 아래 경로는 현재 운영 환경의 예시이고, 후임이 다른 환경에서 시작하면 SOP의 "작업 환경" 절대로 자기 상태 폴더에 아래 이름으로 새로 만들고, 첫 회차에 배포 소스의 현재 반영값을 초기값으로 채웁니다):
 
 - `~/workspace/goals/kcpc/hidden_files/daily_content_state.json` — 소스별 마지막 확인값(주보 날짜, 설교 영상 ID·제목, 교재 최신 문서, 알리는 말씀 최신 항목, 회의록 최신 회차, 배포 버전, 소스별 연속 확인 불가 횟수)
 - `~/workspace/goals/kcpc/hidden_files/last_leader_letter.json` — 지도자 편지 마지막 확인 호수와 리더십 편지 leadership_latest_confirmed

@@ -6,8 +6,9 @@ set -euo pipefail
 V=${1:?버전 라벨 필요 (예: v69)}
 DESC=${2:?변경 설명 필요}
 PUSH=${3:-}
-WORK=~/workspace/clasp-soonjang
-CLASP=~/workspace/tools/clasp-cli/node_modules/.bin/clasp
+WORK=${WORK_DIR:-~/workspace/clasp-soonjang}
+CLASP=${CLASP:-~/workspace/tools/clasp-cli/node_modules/.bin/clasp}
+if [ ! -x "$CLASP" ]; then CLASP=$(command -v clasp || echo clasp); fi
 DEPLOY_ID=AKfycbzOEo_9QOLGqgPiWxsn2r7_yvMJn7uWPTkX0ZYanIgm4w69guDDfT8SUZyIkOcAfEAF
 STAMP=$(TZ=America/New_York date +%Y%m%d-%H%M)
 CODE_FILES="Code.gs index.html gate.html gateclient.html signup.html notice.html appsscript.json"
@@ -70,10 +71,10 @@ done
 [ "$FAIL" = "0" ] && echo "전 파일 md5 일치" || { echo "검증 실패 — 배포 상태를 직접 확인하세요"; exit 1; }
 
 echo "== GitHub 동기화 (kcpc-apps/kcpc-soonjang) =="
-git add $CODE_FILES plan/PLAN.md plan/DASHBOARD_CANDIDATES.md plan/USE_CASES.md plan/PILOT-ANNOUNCEMENT.md plan/LEADERS-SUBDOMAIN-REQUEST.md plan/ENTRANCE-SPLIT-DESIGN.md README.md START-HERE.md START-HERE-ALL.md HANDOVER.md SOP.md DAILY-CHECK.md AI-INSTRUCTIONS.md CHANGELOG.md deploy.sh snapshot.sh 2>/dev/null || true
+git add $CODE_FILES plan/PLAN.md plan/DASHBOARD_CANDIDATES.md plan/USE_CASES.md plan/HISTORY.md plan/PILOT-ANNOUNCEMENT.md plan/LEADERS-SUBDOMAIN-REQUEST.md plan/ENTRANCE-SPLIT-DESIGN.md README.md START-HERE.md START-HERE-ALL.md HANDOVER.md SOP.md DAILY-CHECK.md AI-INSTRUCTIONS.md CHANGELOG.md deploy.sh snapshot.sh 2>/dev/null || true
 git commit -m "$V $DESC" >/dev/null 2>&1 || echo "(로컬 커밋: 변경 없음)"
 PATHS_FILE=$(mktemp)
-for f in $CODE_FILES README.md START-HERE.md START-HERE-ALL.md HANDOVER.md SOP.md DAILY-CHECK.md AI-INSTRUCTIONS.md CHANGELOG.md deploy.sh snapshot.sh plan/PLAN.md plan/DASHBOARD_CANDIDATES.md plan/USE_CASES.md plan/PILOT-ANNOUNCEMENT.md plan/LEADERS-SUBDOMAIN-REQUEST.md plan/ENTRANCE-SPLIT-DESIGN.md; do
+for f in $CODE_FILES README.md START-HERE.md START-HERE-ALL.md HANDOVER.md SOP.md DAILY-CHECK.md AI-INSTRUCTIONS.md CHANGELOG.md deploy.sh snapshot.sh plan/PLAN.md plan/DASHBOARD_CANDIDATES.md plan/USE_CASES.md plan/HISTORY.md plan/PILOT-ANNOUNCEMENT.md plan/LEADERS-SUBDOMAIN-REQUEST.md plan/ENTRANCE-SPLIT-DESIGN.md; do
   [ -f "$WORK/$f" ] && printf '%s\0' "$f" >> "$PATHS_FILE"
 done
 OUT=$(/opt/hatch/bin/github push-files --owner kcpc-apps --repo kcpc-soonjang --branch main \
