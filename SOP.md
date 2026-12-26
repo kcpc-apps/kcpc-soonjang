@@ -21,6 +21,7 @@
 
 - **clasp** (Apps Script 배포 도구): Node.js가 필요합니다. `npm install -g @google/clasp` 로 설치하거나 작업 폴더 옆에 로컬 설치합니다 (현재 운영 환경: ~/workspace/tools/clasp-cli). 설치 후 `clasp login` 으로 **교회 계정(youngmin.ma@kcpc.org)** 에 로그인합니다. 개인 구글 계정으로 로그인하면 프로젝트를 열 수 없습니다
 - 작업 폴더의 `.clasp.json` 에 Script ID가 들어 있습니다. 클론한 폴더에서 그대로 쓰면 되고, ID가 맞는지 README의 식별자와 대조하세요
+- **스크립트 속성**: Apps Script 프로젝트 설정에 스크립트 속성 EXTRA_ADMIN_EMAIL이 있습니다. 개인 Gmail을 쓰는 관리자 1명의 주소이며, 값은 저장소에 적지 않고 사람에게서 사람으로 인계합니다. 후임 환경(새 프로젝트로 옮기는 경우)에서는 이 속성을 먼저 설정해야 그 관리자의 시드가 동작합니다
 - 배포는 기본적으로 `deploy.sh` 를 씁니다 (아래 배포 절차). deploy.sh는 작업 폴더와 clasp 경로를 환경변수 WORK_DIR와 CLASP로 바꿀 수 있고, 기본 clasp 경로가 없으면 PATH의 clasp를 씁니다
 
 ## 일상 운영: 매일 콘텐츠 체크
