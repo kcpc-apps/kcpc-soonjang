@@ -47,16 +47,20 @@
 
 ## 배포 절차
 
-소스 정본은 로컬 작업 폴더의 배포 소스 7개 파일(Code.gs, index.html, gate.html, gateclient.html, signup.html, notice.html, appsscript.json)입니다.
+소스 정본은 이 저장소 main의 배포 소스 7개 파일(Code.gs, index.html, gate.html, gateclient.html, signup.html, notice.html, appsscript.json)입니다.
 
-기본은 배포 스크립트입니다: `deploy.sh vNN "변경 설명"` 으로 1단계(라이브 백업+diff)를 확인하고, `deploy.sh vNN "변경 설명" --push` 로 배포, 검증, GitHub 동기화까지 수행합니다. 스크립트 없이 손으로 할 때는 아래 순서를 그대로 밟습니다.
+**기본 경로는 PR 병합 → GitHub Actions 자동 배포입니다** (2026-12-26 도입, 안수집사회와 같은 방식).
 
-1. 소스 수정 (목업이나 사본에서 하지 않습니다)
-2. `clasp push --force`
-3. `clasp create-version` 으로 새 버전 생성
-4. 같은 Deployment ID에 `clasp update-deployment` (주소가 바뀌지 않는 이유)
-5. 임시 폴더로 `clasp pull` 해 전 파일 md5가 로컬 소스와 일치하는지 대조
-6. 이 저장소에 변경분을 커밋하고 push (메시지에 배포 버전과 변경 요약), CHANGELOG 기록
+1. 소스 수정은 브랜치에서 합니다. main에 직접 push할 수 없습니다 (브랜치 보호, 소유자 포함)
+2. PR을 만들어 병합합니다. 병합이 곧 승인 기록입니다. 배포 소스 파일이 걸린 PR은 CODEOWNERS로 소유자에게 자동 알림이 갑니다
+3. 병합되면 Actions 워크플로(deploy.yml)가 자동으로 돕니다: clasp push → 새 버전 생성 → 고정 배포 ID에 재배포. 주소는 바뀌지 않습니다
+4. 배포 후에는 임시 폴더로 `clasp pull` 해 전 파일 md5가 main 소스와 일치하는지 대조합니다
+
+운영 환경의 `deploy.sh vNN "변경 설명" --push` 는 이 흐름(브랜치 생성, PR, 병합, Actions 감시, md5 검증)을 자동으로 수행합니다. 후임이 GitHub 웹에서 손으로 해도 결과는 같습니다.
+
+**자동 배포 토큰**: Actions는 CLASPRC_JSON secret의 clasp 토큰을 씁니다. 현재 토큰 주인은 youngmin.ma@kcpc.org이며 임시 상태입니다. 인계 시에는 목양사역원 공용 계정으로 로그인해 받은 토큰으로 교체합니다 (안수집사회 전용 deacon.mng@kcpc.org는 순장에 쓰지 않습니다). 토큰이 만료되면 자동 배포가 실패하니, 그 경우 토큰 주인 계정으로 clasp login을 다시 받아 secret을 교체합니다.
+
+**비상용 로컬 경로**: Actions가 막힌 경우에만 `DEPLOY_LOCAL=1 deploy.sh vNN "변경 설명" --push` 로 clasp 직접 배포를 쓸 수 있습니다. 이 경우에도 소스 변경은 나중에 PR로 GitHub에 반영해야 합니다. 로컬에서 손으로 할 때는 clasp push --force → create-version → update-deployment(고정 배포 ID) 순서를 밟습니다.
 
 주의: 배포 직후 화면이 옛 내용으로 보이는 경우가 있습니다(전파 지연). md5 대조가 일치하면 소스 문제는 아니니, 강제 갱신이 필요하면 같은 절차로 재배포합니다.
 
