@@ -10,7 +10,7 @@ KCPC 순장 서포트 앱을 처음 맡은 사람이 이 문서부터 읽으면 
 
 ## 현재 상태 (이 절이 상태의 정본입니다)
 
-- 라이브 버전: **v71** (2026-12-26 기준). 매일 콘텐츠 점검으로 자주 올라가므로, 최신 버전은 Apps Script 배포 화면과 운영 상태 파일(daily_content_state.json의 deployed_version)로 확인하세요. 다른 문서에 적힌 버전 숫자는 그 문서를 쓴 시점의 값입니다
+- 라이브 버전: **v72** (2026-12-26 기준). 매일 콘텐츠 점검으로 자주 올라가므로, 최신 버전은 Apps Script 배포 화면과 운영 상태 파일(daily_content_state.json의 deployed_version)로 확인하세요. 다른 문서에 적힌 버전 숫자는 그 문서를 쓴 시점의 값입니다
 - Apps Script 프로젝트 "순장 서포트 대시보드": 공유 드라이브 '목양1사역원' > '소그룹훈련부' 폴더에 있습니다 (2026-12-26 전임자 개인 드라이브에서 이전). Script ID는 README.md 참조
 - 배포 계정: youngmin.ma@kcpc.org (웹앱이 이 계정 권한으로 실행됩니다. 계정이 비활성화되면 앱이 멈추므로 승계 방식은 미결정 상태로 HANDOVER.md에 남아 있습니다)
 - 운영 시트 "순장 서포트 파일럿 시트": 소그룹훈련부 폴더, 탭 5개 (members·breaks·messages·notes·backup_log)
