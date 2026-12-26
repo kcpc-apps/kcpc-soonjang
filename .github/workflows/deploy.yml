@@ -1,0 +1,76 @@
+name: Deploy soonjang app (clasp)
+
+# 배포 경로 (SOP 배포 절 참조):
+# - main에 배포 소스 7개 파일 중 하나라도 변경이 병합되면 자동 배포
+# - Actions 탭에서 수동 실행(workflow_dispatch)도 가능
+# clasp 로그인은 CLASPRC_JSON secret 사용 (youngmin.ma@kcpc.org, 임시.
+# 인계 시 목양사역원 공용 계정 토큰으로 교체할 것. 안수집사회 전용
+# deacon.mng@kcpc.org는 순장에 쓰지 않는다)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Code.gs
+      - index.html
+      - gate.html
+      - gateclient.html
+      - signup.html
+      - notice.html
+      - appsscript.json
+  workflow_dispatch:
+
+concurrency: deploy-soonjang
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install clasp
+        run: npm install -g @google/clasp@3.4.1
+
+      - name: Write clasp credentials
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+        run: |
+          if [ -z "$CLASPRC_JSON" ]; then
+            echo "::error::CLASPRC_JSON secret is not set. 배포를 중단합니다."
+            exit 1
+          fi
+          printf '%s' "$CLASPRC_JSON" > ~/.clasprc.json
+          chmod 600 ~/.clasprc.json
+
+      - name: Prepare clasp project
+        run: |
+          mkdir -p clasp-work
+          cp Code.gs index.html gate.html gateclient.html signup.html notice.html appsscript.json clasp-work/
+          printf '%s' '{"scriptId":"1bvErZ92i82Hea5TGn_bVkmMLd-CLUwpyJJa3PQYG7boPp9PsjGrgGyff"}' > clasp-work/.clasp.json
+
+      - name: clasp push
+        working-directory: clasp-work
+        run: clasp push --force
+
+      - name: Create version
+        id: version
+        working-directory: clasp-work
+        run: |
+          DESC="GitHub Actions deploy ${GITHUB_SHA::7}"
+          VEROUT=$(clasp version "$DESC")
+          echo "$VEROUT"
+          VERNUM=$(echo "$VEROUT" | grep -oE 'version [0-9]+' | grep -oE '[0-9]+' | tail -1)
+          if [ -z "$VERNUM" ]; then
+            echo "::error::버전 번호를 파싱하지 못했습니다."
+            exit 1
+          fi
+          echo "vernum=$VERNUM" >> "$GITHUB_OUTPUT"
+          echo "desc=$DESC" >> "$GITHUB_OUTPUT"
+
+      - name: Redeploy web app
+        working-directory: clasp-work
+        run: clasp redeploy AKfycbzOEo_9QOLGqgPiWxsn2r7_yvMJn7uWPTkX0ZYanIgm4w69guDDfT8SUZyIkOcAfEAF -V "${{ steps.version.outputs.vernum }}" -d "${{ steps.version.outputs.desc }}"
