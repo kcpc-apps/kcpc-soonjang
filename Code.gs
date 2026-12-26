@@ -516,7 +516,7 @@ function ensureOwnerSeed(ss, member) {
 /** 목양사역원 소속 관리자 명단 (2026-11-06 사용자 제공).
  *  members에 없는 이메일만 approved/admin 행으로 1회성 시드한다 (멱등).
  *  소유자 마영민은 ensureOwnerSeed가 따로 시드하므로 이 명단에서 제외한다.
- *  김요섭(yoseob2008@gmail.com)은 명단에는 넣지만, doGet의 kcpc.org 도메인
+ *  김요섭(yo***@gmail.com)은 명단에는 넣지만, doGet의 kcpc.org 도메인
  *  판정이 먼저라 현재 게이트에서는 안내 화면을 본다 (도메인 판정은 불변). */
 var MINISTRY_ADMINS = [
   { email: 'william.park@kcpc.org', name: '박병언', role_extra: '사역원장' },
@@ -525,7 +525,7 @@ var MINISTRY_ADMINS = [
   { email: 'heedoo.moon@kcpc.org', name: '문희두', role_extra: '' },
   { email: 'minkyu.song@kcpc.org', name: '송민규', role_extra: '' },
   { email: 'jonghoon.kim@kcpc.org', name: '김종훈', role_extra: '' },
-  { email: 'yoseob2008@gmail.com', name: '김요섭', role_extra: '' },
+  { email: 'yo***@gmail.com', name: '김요섭', role_extra: '' },
   { email: 'jongwoo.park@kcpc.org', name: '박종우', role_extra: '' },
   { email: 'taejun.yun@kcpc.org', name: '', role_extra: '' },
   { email: 'austin.park@kcpc.org', name: '', role_extra: '' }

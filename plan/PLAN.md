@@ -218,7 +218,7 @@
 - 나머지 논의 범주는 판단을 미루고 기록으로만 남긴다: 개인정보가 한곳에 모이는 문제, 여러 사람이 동시에 편집하다 생기는 사고, 규모와 할당량의 한계, 시트 구조가 바뀌면 앱이 깨지는 문제, 지운 정보가 버전 기록과 백업 사본에 남는 문제.
 
 #### 사역원 접근 개방 (2026-11-06)
-- 현재 사이트는 명단에 등록된 사람만 볼 수 있다. 목양사역원 소속 11명을 전원 관리자(admin)·승인으로 등록했다: 박병언 장로 (사역원장, william.park@kcpc.org), 배명훈 목사 (담당교역자, myunghoon.bae@kcpc.org), 이재성 (jaysunglee@kcpc.org), 문희두 (heedoo.moon@kcpc.org), 마영민 (youngmin.ma@kcpc.org), 송민규 (minkyu.song@kcpc.org), 김종훈 (jonghoon.kim@kcpc.org), 김요섭 (yoseob2008@gmail.com), 박종우 (jongwoo.park@kcpc.org), 윤태준 (taejun.yun@kcpc.org — kcpc 메일 발신자 표기로 실명 확정), austin.park@kcpc.org (드라이브 공유 명단 표기 "박응석"으로 확인 — 공유 명단 표기 확인 수준).
+- 현재 사이트는 명단에 등록된 사람만 볼 수 있다. 목양사역원 소속 11명을 전원 관리자(admin)·승인으로 등록했다: 박병언 장로 (사역원장, william.park@kcpc.org), 배명훈 목사 (담당교역자, myunghoon.bae@kcpc.org), 이재성 (jaysunglee@kcpc.org), 문희두 (heedoo.moon@kcpc.org), 마영민 (youngmin.ma@kcpc.org), 송민규 (minkyu.song@kcpc.org), 김종훈 (jonghoon.kim@kcpc.org), 김요섭 (yo***@gmail.com), 박종우 (jongwoo.park@kcpc.org), 윤태준 (taejun.yun@kcpc.org — kcpc 메일 발신자 표기로 실명 확정), austin.park@kcpc.org (드라이브 공유 명단 표기 "박응석"으로 확인 — 공유 명단 표기 확인 수준).
 - 등록 방식은 앱이 실행될 때 자동으로 심는 등록 시드(seedMinistryAdmins)이며, 실제로 11행이 등록된 것을 확인했다.
 - 게이트는 kcpc.org 계정만 허용하기로 사용자가 결정해 그대로 유지한다. 그래서 김요섭의 gmail 주소는 등록은 됐지만, 실제 입장은 kcpc.org 계정이 있을 때만 가능하다.
 - 사역원 뷰 보드 아래에 "왜 구글 시트를 쓰나요?" 설명 카드를 추가했다. 내용은 위 "왜 데이터베이스를 쓰지 않는가"의 6가지 이유와 DB로 넘어갈 신호를 한/영으로 옮긴 것이고, 펼치면 전문이 보이는 구조다. 순장 홈과 목사님 뷰에는 보이지 않는다.
