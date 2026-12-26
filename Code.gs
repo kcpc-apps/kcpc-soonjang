@@ -1305,3 +1305,5 @@ function parseLogTime(s) {
   var d = new Date(String(s).replace(' ', 'T'));
   return isNaN(d.getTime()) ? null : d;
 }
+
+// CODEOWNERS 알림 테스트용 주석 (테스트 후 PR을 병합하지 않고 닫습니다)
