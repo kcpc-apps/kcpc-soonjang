@@ -4,13 +4,14 @@
 
 이 패키지의 목표는 이 문서를 실행한 사람이 기존 운영자가 하던 모든 일을 할 수 있게 하는 것입니다.
 
-이 문서의 주소를 AI(Muse, Claude, 그 외 어떤 AI든)에게 주고, 아래 한 줄만 붙여 넣으면 됩니다. 나머지는 AI가 이 문서에 적힌 순서대로 알아서 합니다.
+이 문서의 주소를 검증된 AI 도구인 Muse(주 도구)나 Claude Code(예비 도구)에게 주고, 아래 한 줄만 붙여 넣으면 됩니다. 나머지는 AI가 이 문서에 적힌 순서대로 알아서 합니다. 다른 AI(ChatGPT, Gemini 등)는 2026-12-26 인수인계 시험에서 끝까지 해내지 못했으니 쓰지 마세요.
 
 ```
-이 문서를 읽고, 적힌 순서대로 시작해줘: <START-HERE-ALL 문서 주소>
+이 문서를 읽고, 적힌 순서대로 시작해줘: https://docs.google.com/document/d/1TgQHTLKL1UUrsqhAdBYqmnoW15grym-oBaPLf4om7zQ/edit
 ```
 
 - 문서 주소는 두 곳에 있습니다. 교회 드라이브 공유 폴더 03_SOP의 Google 문서 "START-HERE-ALL", 그리고 GitHub 저장소 kcpc-deacons-dashboard와 kcpc-soonjang의 루트 파일 START-HERE-ALL.md. 내용은 같습니다.
+- 후임자는 자기 앱만 보면 됩니다. 안수집사회 후임자는 이 문서의 안수집사회 항목과 안수집사회 START-HERE만, 순장 후임자는 순장 항목과 순장 문서만 봅니다. 다른 앱은 알 필요가 없습니다.
 - AI가 문서를 열려면 교회 계정(kcpc.org) 로그인이나 저장소 연결이 필요할 수 있습니다. AI가 열지 못한 문서가 있으면, AI는 추측하지 말고 무엇을 열지 못했는지 먼저 말해야 합니다.
 
 ## AI가 따라야 할 시작 순서
